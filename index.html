@@ -181,7 +181,16 @@ let VV=null;const hasTTS="speechSynthesis" in window;
 function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));VV=vs.find(v=>/google/i.test(v.name))||vs[0]||null}
 if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function utt(t,slow){const u=new SpeechSynthesisUtterance(t);u.lang="vi-VN";if(VV)u.voice=VV;u.rate=slow?.75:S.rate;return u}
-function say(t,slow){if(!hasTTS)return;speechSynthesis.cancel();if(!/\s/.test(t.trim())&&!/[.!?]$/.test(t))t=t+".";speechSynthesis.speak(utt(t,slow))}
+let LOC={},LOCB={},REM={},SR=null,ST={i:0};
+const hx=w=>[...new TextEncoder().encode(w)].map(b=>b.toString(16).padStart(2,"0")).join("");
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("vq-voice",1);r.onupgradeneeded=()=>r.result.createObjectStore("rec");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbPut(k,v){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction("rec","readwrite"),o=tx.objectStore("rec");v===null?o.delete(k):o.put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function idbAll(){const d=await idb();return new Promise((res,rej)=>{const out={},c=d.transaction("rec").objectStore("rec").openCursor();c.onsuccess=()=>{const cu=c.result;if(cu){out[cu.key]=cu.value;cu.continue()}else res(out)};c.onerror=()=>rej(c.error)})}
+try{idbAll().then(o=>{LOCB=o;for(const k in o)LOC[k]=URL.createObjectURL(o[k]);if(view==="studio")render()}).catch(()=>{})}catch(e){}
+if(location.protocol==="https:")fetch("audio/index.json").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.words)return;REM=j.words;Object.values(REM).forEach(f=>fetch("audio/"+f).catch(()=>{}))}).catch(()=>{});
+function voiceSrc(t){const k=t.trim().toLowerCase().replace(/[.!?]+$/,"");return LOC[k]||(REM[hx(k)]?"audio/"+REM[hx(k)]:null)}
+function say(t,slow){const src=voiceSrc(t);if(src){if(hasTTS)speechSynthesis.cancel();const a=new Audio(src);if(slow){a.playbackRate=.85;a.preservesPitch=true}a.play().catch(()=>tts(t,slow));return}tts(t,slow)}
+function tts(t,slow){if(!hasTTS)return;speechSynthesis.cancel();if(!/\s/.test(t.trim())&&!/[.!?]$/.test(t))t=t+".";speechSynthesis.speak(utt(t,slow))}
 const spk=(t,lab="▶",slow)=>`<button data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="Play ${esc(t)}">${lab}</button>`;
 /* progress */
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hide"),2200)}
@@ -304,9 +313,23 @@ return `<div class="card"><h2>Dép</h2><p><b>${BELTS[b][1]}</b> · ${S.xp} XP${B
 ${S.rewards.map((r,i)=>{const p=rwProg(r),ok=p>=r.n;return `<div class="line" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(r.t)}</b><div class="tag">${p}/${r.n} ${RK[r.k]}${r.got?" · received ✓":ok?" · unlocked!":""}</div><div class="xpb" style="background:var(--soft);height:8px"><i style="width:${p/r.n*100}%;background:var(--coral)"></i></div></div><div class="row">${ok&&!r.got?`<button class="gold" data-rg="${i}">Received</button>`:""}<button data-rd="${i}" aria-label="Remove ${esc(r.t)}">✕</button></div></div>`}).join("")||"<p class=tag>No rewards yet.</p>"}
 <details style="margin-top:10px"><summary>Add a reward (for Toanh)</summary><div class="row" style="margin-top:8px"><input id="rt" placeholder="e.g. Ramen at Ichibanken" style="flex:1 1 200px"><input id="rn" type="number" min="1" value="7" style="width:84px" aria-label="Goal"><select id="rk" aria-label="Goal type"><option value="streak">day streak</option><option value="xp">XP</option><option value="boss">bosses beaten</option></select><button class="go" id="radd">Add</button></div></details></div>
 <div class="card"><h3 style="margin-top:0">Sound and speech</h3><p class="tag">${vmsg}</p><div class="row"><label for="rate">Speed</label><select id="rate"><option value="0.6">Slow</option><option value="0.85">Normal</option><option value="1">Natural</option></select>${spk("Xin chào, tôi tên là Jeff.","▶ Test voice")}<button id="mute">${S.mute?"Sound effects: off":"Sound effects: on"}</button></div></div>
+<div class="card"><h3 style="margin-top:0">Voice studio (for Toanh)</h3><p class="tag">Record the Dojo words in a real Northern voice. Recorded words play instead of the robot voice.</p><button class="gold" data-go="studio">Open voice studio</button></div>
 <div class="card"><details><summary>Progress backup</summary><p class="tag">Progress lives in this browser. Copy the code to keep it safe, paste it back on a new phone.</p><textarea id="bk" rows="3" style="width:100%;font-size:14px"></textarea><div class="row"><button id="bkc">Show my code</button><button id="bkr">Load pasted code</button></div><p id="bkm" class="tag"></p></details></div>`}
-function render(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===view||(view==="stage"&&b.dataset.v==="map"))));
-app.innerHTML={map,stage,train,dojo,spirits,me}[view]();const r=$("#rate");if(r)r.value=String(S.rate);hud()}
+function studio(){const w=DW[ST.i],has=!!LOC[w[0]],n=DW.filter(x=>LOC[x[0]]).length;
+return `<button data-go="me">‹ Back</button><div class="card center" style="margin-top:12px"><h2>Voice studio</h2><p class="tag">For Toanh: record each Dojo word in your own Northern voice. Quiet room, phone about 20 cm away, say the word once, clearly. ${n}/${DW.length} done.</p>
+<div class="big">${esc(w[0])}</div><p class="en">${esc(w[1])} · ${TONES[toneOf(w[0])][0]}</p>
+<div class="row" style="justify-content:center"><button id="srec" class="go" style="min-width:150px;min-height:56px">${SR?"■ Stop":"● Record"}</button><button id="splay" ${has?"":"disabled"}>▶ Play</button><button id="sdel" ${has?"":"disabled"}>Delete</button></div><p id="smsg" class="tag">${has?"Recorded ✓ Happy with it? Tap Next.":"Not recorded yet."}</p>
+<div class="row" style="justify-content:center"><button id="sprev">‹ Prev</button><button class="gold" id="snext" style="min-width:140px">Next ›</button></div></div>
+<div class="card"><div class="row" style="gap:6px">${DW.map((x,i)=>`<button data-si="${i}" style="min-width:48px;padding:4px 8px;${i===ST.i?"outline:3px solid var(--coral);":""}" class="${LOC[x[0]]?"ok":""}">${esc(x[0])}</button>`).join("")}</div></div>
+<div class="card"><h3 style="margin-top:0">Send your voice to Dép</h3><p class="tag">When you're done, save the file, then send it to Claude in the chat. Claude adds it to the app so Dép's phone gets your voice.</p><div class="row"><button class="go" id="sexp" ${n?"":"disabled"}>Save file</button><button id="sshare" ${n?"":"disabled"}>Share file</button></div><p id="semsg" class="tag"></p></div>`}
+async function studioRec(){const w=DW[ST.i][0],m=$("#smsg");if(SR){SR.mr.stop();return}
+try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}),ch=[],mr=new MediaRecorder(st);SR={mr};mr.ondataavailable=e=>ch.push(e.data);
+mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());SR=null;const b=new Blob(ch,{type:mr.mimeType||"audio/webm"});try{await idbPut(w,b)}catch(e){}LOCB[w]=b;if(LOC[w])URL.revokeObjectURL(LOC[w]);LOC[w]=URL.createObjectURL(b);render();new Audio(LOC[w]).play().catch(()=>{})};
+mr.start();render();$("#smsg").textContent="Recording… say “"+w+"” now.";setTimeout(()=>{if(SR&&SR.mr===mr)mr.stop()},3000)}catch(e){SR=null;m.textContent="Microphone blocked. Allow the microphone for this app in Chrome, then try again."}}
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(b)});
+async function voiceFile(type){const o={app:"viet-quest-voice",v:1,words:{}};for(const x of DW){const b=LOCB[x[0]];if(b)o.words[x[0]]={type:b.type,data:await b64(b)}}return new File([JSON.stringify(o)],type==="text/plain"?"viet-quest-voice.txt":"viet-quest-voice.json",{type})}
+function render(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===view||(view==="stage"&&b.dataset.v==="map")||(view==="studio"&&b.dataset.v==="me"))));
+app.innerHTML={map,stage,train,dojo,spirits,me,studio}[view]();const r=$("#rate");if(r)r.value=String(S.rate);hud()}
 function openStage(i){stopAll();cur=i;view="stage";sub="learn";B=null;rec=null;spIdx=0;render();scrollTo(0,0)}
 /* chant */
 function chant(withVoice){stopAll();const l=L[cur];beatOn(90);let i=0;const bar=60/90*4*1000;
@@ -327,6 +350,7 @@ if(d.sub){stopAll();sub=d.sub;B=null;render();return}
 if(d.demo!==undefined){say(["ma","má","mà","mả","mã","mạ"][+d.demo],1);return}
 if(d.br!==undefined&&BR&&BR.ans===null){BR.ans=+d.br;if(BR.ans===BR.q.ok){BR.ok++;sfx.ok();gain(Date.now()-BR.t0<8000?8:4)}else sfx.no();render();if(hasTTS){speechSynthesis.cancel();speechSynthesis.speak(utt(BR.q.line))}return}
 if(d.fe!==undefined&&FE&&FE.ans===null){FE.ans=+d.fe;FE.n++;if(FE.ans===FE.ok){FE.c++;FE.combo++;sfx.ok();gain(10)}else{FE.combo=0;sfx.no()}render();return}
+if(d.si!==undefined){ST.i=+d.si;render();return}
 if(d.rg!==undefined){S.rewards[+d.rg].got=1;save();sfx.win();render();return}
 if(d.rd!==undefined){S.rewards.splice(+d.rd,1);save();render();return}
 if(d.g!==undefined){const id=rq.shift(),c=allCards().find(x=>x.id===id);grade(c,+d.g);+d.g===0?(sfx.no(),rq.push(id)):sfx.ok();rshow=false;render();return}
@@ -346,6 +370,12 @@ case"bnext":if(!B.end&&B.hp>0&&B.hearts>0){bossQ();render()}break;
 case"djgo":case"djn":djNew();render();break;
 case"fego":case"fen":feNew();render();break;case"fep":sayFast(FE.w[1]);break;case"fex":FE=null;render();break;
 case"brgo":stopAll();BR={i:0,ok:0};beatOn(90);brNew();render();break;case"brn":BR.i++;brNew();render();break;case"brx":stopAll();render();break;
+case"srec":await studioRec();break;
+case"splay":{const w=DW[ST.i][0];if(LOC[w])new Audio(LOC[w]).play().catch(()=>{});break}
+case"sdel":{const w=DW[ST.i][0];try{await idbPut(w,null)}catch(e){}delete LOCB[w];if(LOC[w])URL.revokeObjectURL(LOC[w]);delete LOC[w];render();break}
+case"snext":ST.i=(ST.i+1)%DW.length;render();say(DW[ST.i][0]);break;case"sprev":ST.i=(ST.i-1+DW.length)%DW.length;render();break;
+case"sexp":{const f=await voiceFile("application/json"),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();$("#semsg").textContent="Saved as "+f.name+" in Downloads. Now send it to Claude in the chat.";break}
+case"sshare":{const f=await voiceFile("text/plain");try{if(!navigator.canShare||!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],title:"Việt Quest voice"})}catch(e){$("#semsg").textContent="Sharing didn't work here. Use Save file instead."}break}
 case"radd":{const t=$("#rt").value.trim(),n=Math.max(1,parseInt($("#rn").value)||1);if(t){S.rewards.push({t,k:$("#rk").value,n});save();render()}break}
 case"pv":spIdx=Math.max(0,spIdx-1);rec=null;render();break;case"nx":spIdx++;rec=null;render();break;
 case"pm":if(rec&&rec.url)new Audio(rec.url).play().catch(()=>{});break;
