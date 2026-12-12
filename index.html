@@ -69,6 +69,28 @@ nav button[aria-current=true]{color:#ff6f97;background:color-mix(in srgb,var(--p
 .pow{position:absolute;left:58%;top:34%;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:34px;color:#fff;-webkit-text-stroke:6px #ff6f97;paint-order:stroke fill;pointer-events:none}
 .stance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stance button{padding:8px 4px;font-size:14px;line-height:1.2;border-radius:20px}.stance svg{width:100%;height:30px;display:block}
 .chant p{margin:6px 0;padding:8px 12px;border-radius:16px}.chant .on{background:var(--lemon);color:#5a4300}
+.stage{position:relative;overflow:hidden;border-radius:28px;padding:14px 14px 16px;margin-bottom:14px;color:#fff;background:radial-gradient(120% 80% at 50% 0,#8a5cc7 0,#4b3380 55%,#2e2152 100%);box-shadow:0 6px 0 #241a40}
+.spot{position:absolute;top:-30px;width:110px;height:300px;background:linear-gradient(rgba(255,236,150,.5),rgba(255,236,150,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0;opacity:.35;pointer-events:none}
+.spot.s1{left:2%;transform:rotate(-18deg)}.spot.s2{left:38%;background:linear-gradient(rgba(255,143,171,.5),rgba(255,143,171,0))}.spot.s3{right:2%;transform:rotate(18deg);background:linear-gradient(rgba(143,220,194,.5),rgba(143,220,194,0))}
+.stage.live .spot{opacity:.8;animation:sway 2.7s ease-in-out infinite alternate}.stage.live .spot.s2{animation-duration:1.36s}.stage.live .spot.s3{animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.stg-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.neon{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:26px;letter-spacing:1px;color:#fff;text-shadow:0 0 6px #ff8fab,0 0 16px #ff8fab}
+.stage.live .neon{animation:flick 1.36s steps(2) infinite}@keyframes flick{50%{text-shadow:0 0 6px #8fdcc2,0 0 20px #8fdcc2}}
+.crew{position:relative;display:flex;justify-content:space-around;align-items:flex-end;margin-top:4px}
+.mc{position:relative;width:130px}.mic{position:absolute;width:34px;right:-4px;top:58px;transform:rotate(-10deg)}
+.dj{width:120px;text-align:center}.djh{margin:0 auto -12px;width:62px}.deck svg{width:120px;display:block}
+.stage.live .spin{animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bump{animation:bump .3s ease-out}@keyframes bump{30%{transform:translateY(-8px) scale(1.04)}}
+.eq{position:relative;display:flex;gap:5px;justify-content:center;height:26px;align-items:flex-end;margin:10px 0 6px}
+.eq i{display:block;width:10px;height:6px;border-radius:4px;background:linear-gradient(#ffd36b,#ff8fab)}.stage.live .eq i{animation:eq .6s ease-in-out infinite alternate}
+@keyframes eq{to{height:26px}}
+.kara{position:relative;background:rgba(255,255,255,.12);border-radius:20px;padding:12px;text-align:center;min-height:74px}
+.kw-line{font-family:Nunito,sans-serif;font-weight:800;font-size:23px;line-height:1.35}.kw{color:rgba(255,255,255,.55);transition:color .1s}
+.kw.lit{color:#ffe27a}.kw.now{color:#fff;text-shadow:0 0 10px #ff8fab;display:inline-block;transform:scale(1.15)}.kw-en{font-size:14px;color:#ffe9f5;margin-top:4px}
+.tap{position:relative;display:block;width:100%;min-height:76px;margin-top:12px;font-size:22px;font-weight:800;border-radius:24px;background:#ff8fab;color:#fff;border:3px solid #fff;touch-action:manipulation}
+.judge{position:relative;text-align:center;font-weight:800;font-size:20px;min-height:28px;margin-top:6px}.judge.pf{color:#ffe27a}.judge.gd{color:#8fdcc2}.judge.ms{color:#ffb3c8}.judge.pulse{animation:bump .25s}
+@media (prefers-reduced-motion:reduce){.stage.live .spot,.stage.live .spin,.stage.live .eq i,.bump,.stage.live .neon{animation:none}}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:22px;padding:10px 18px;font-weight:800;z-index:30;box-shadow:0 6px 0 var(--sh),0 10px 30px rgba(75,58,85,.18);max-width:90vw;text-align:center}
 .note{background:var(--soft);border-radius:16px;padding:10px 12px;font-size:15px}
 select,textarea,input{font:inherit;font-size:16px;border-radius:14px;padding:6px 12px;background:var(--soft);color:var(--ink);border:2px solid transparent}select,input{min-height:44px}
@@ -261,9 +283,17 @@ function beep(f,d,type="square",v=.08,t=0){const c=ac();if(!c||S.mute)return;con
 function noise(d,v=.15,t=0,hp=800){const c=ac();if(!c||S.mute)return;const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),w=c.currentTime+t;s.buffer=b;f.type="highpass";f.frequency.value=hp;g.gain.setValueAtTime(v,w);g.gain.exponentialRampToValueAtTime(.001,w+d);s.connect(f).connect(g).connect(c.destination);s.start(w)}
 function kick(t=0){const c=ac();if(!c||S.mute)return;const o=c.createOscillator(),g=c.createGain(),w=c.currentTime+t;o.frequency.setValueAtTime(140,w);o.frequency.exponentialRampToValueAtTime(40,w+.2);g.gain.setValueAtTime(.5,w);g.gain.exponentialRampToValueAtTime(.001,w+.3);o.connect(g).connect(c.destination);o.start(w);o.stop(w+.3)}
 const sfx={ok(){beep(660,.1);beep(990,.15,"square",.08,.08)},no(){beep(160,.25,"sawtooth",.1)},hit(){noise(.15,.3,0,300);beep(220,.12,"square",.1)},lvl(){[523,659,784,1047].forEach((f,i)=>beep(f,.15,"square",.08,i*.1))},win(){[392,523,659,784,659,784,1047].forEach((f,i)=>beep(f,.16,"square",.08,i*.11))}};
-let beatT=null,step=0;
-function beatOn(bpm=90){beatOff();const c=ac();if(!c)return;const st=60/bpm/4*1000;step=0;beatT=setInterval(()=>{const s=step%16;if(s===0||s===7||s===10)kick();if(s===4||s===12)noise(.18,.22,0,1500);if(s%2===0)noise(.04,.05,0,7000);step++},st)}
-function beatOff(){if(beatT)clearInterval(beatT);beatT=null}
+let beatT=null,step=0,beatCb=null,beatT0=0,beatSt=0;
+const BASS=[55,43.65,65.41,49];
+function snare(){noise(.2,.26,0,1400);beep(185,.09,"triangle",.14)}
+function beatOn(bpm=90,cb){beatOff();const c=ac();if(!c)return;const st=60/bpm/4*1000;step=0;beatCb=cb||null;beatSt=st;beatT0=performance.now();
+const tick=()=>{const s=step%16,bar=(step>>4)%4,r=BASS[bar];
+if(s===0||s===6||s===10)kick();if(s===4||s===12)snare();if(s===15&&bar===3)snare();
+if(s%2===0)noise(.035,s%4?.03:.05,0,7000);if(s===14)noise(.16,.04,0,6000);
+if(s===0||s===6||s===10)beep(r,.32,"triangle",.2);if(s===3||s===13)beep(r*2,.12,"triangle",.1);
+if(s===0)[r*4,r*4*1.19,r*4*1.5].forEach(f=>beep(f,.5,"sine",.025));
+if(beatCb)try{beatCb(step)}catch(e){}step++};tick();beatT=setInterval(tick,st)}
+function beatOff(){if(beatT)clearInterval(beatT);beatT=null;beatCb=null}
 /* speech */
 let VV=null;const hasTTS="speechSynthesis" in window;
 function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));VV=vs.find(v=>/google/i.test(v.name))||vs[0]||null}
@@ -337,10 +367,10 @@ const react=ok=>`<div class="react">${hamster(ok?"happy":"sad")}<span class="bub
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const C=["#ff8fab","#8fdcc2","#9fd3ff","#ffe27a","#cbb8ff","#ffb89a"];for(let i=0;i<22;i++){const e=document.createElement("i");e.className="cf";e.style.left="50%";e.style.top="45%";e.style.background=C[i%6];if(i%3===0)e.style.borderRadius="50%";document.body.appendChild(e);const a=Math.random()*Math.PI*2,d=90+Math.random()*130;e.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900+Math.random()*400,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>e.remove()}}
 function oops(){const a=$("#app");a.classList.remove("wob");void a.offsetWidth;a.classList.add("wob")}
 /* state */
-let RT=null,TS=null,view="map",cur=0,sub="learn",rq=[],rshow=false,B=null,DJ=null,FE=null,BR=null,rec=null,spIdx=0,chantI=-1;
+let CH=null,RT=null,TS=null,view="map",cur=0,sub="learn",rq=[],rshow=false,B=null,DJ=null,FE=null,BR=null,rec=null,spIdx=0,chantI=-1;
 const open=i=>S.free||i===0||S.done.includes(i-1)||!!S.boss[i-1];
 function go(v){stopAll();view=v;if(v==="train"){rq=shuf(due().map(c=>c.id));rshow=false}if(v==="dojo"){DJ=null;FE=null}if(v==="test")TS=null;render();scrollTo(0,0)}
-function stopAll(){beatOff();BR=null;chantI=-1;if(hasTTS)speechSynthesis.cancel()}
+function stopAll(){beatOff();BR=null;chantI=-1;if(CH){if(CH.mr&&CH.mr.state==="recording")CH.mr.stop();CH.on=false;$("#stg")&&$("#stg").classList.remove("live")}if(hasTTS)speechSynthesis.cancel()}
 /* views */
 function map(){const n=L.length+SOON.length,H=n*118+130,pts=[...Array(n)].map((_,i)=>[i%2?250:110,104+i*118+(i>=5?44:0)]);
 let p=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<n;i++){const a=pts[i-1],b=pts[i];p+=` C${a[0]} ${a[1]+74} ${b[0]} ${b[1]-74} ${b[0]} ${b[1]}`}
@@ -351,7 +381,7 @@ return `<g class="${real&&op?"node":""}" ${real&&op?`data-st="${i}" role="button
 ${real&&op?`<circle cx="${q[0]+28}" cy="${q[1]-28}" r="13" fill="${cl?"#ffd36b":"#ff8fab"}" stroke="#fff" stroke-width="3"/><text x="${q[0]+28}" y="${q[1]-22.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${cl?"#5a4300":"#fff"}" font-family="Baloo 2,Nunito,sans-serif">${cl?"★":i+1}</text>`:`<circle cx="${q[0]+28}" cy="${q[1]-28}" r="12" fill="#e2d6e0" stroke="#fff" stroke-width="3"/><path transform="translate(${q[0]+22} ${q[1]-35})" d="M2 6V4a4 4 0 0 1 8 0v2M1 6h10v7H1z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`}
 <text x="${lx}" y="${q[1]-3}" text-anchor="${an}" font-weight="800" font-size="17" font-family="Baloo 2,Nunito,sans-serif" fill="currentColor" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">${esc(real?L[i].place:SOON[i-L.length])}</text><text x="${lx}" y="${q[1]+16}" text-anchor="${an}" font-size="13" fill="currentColor" opacity=".7" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${real?esc(L[i].en)+(cl?" · cleared":dn_?" · boss!":""):"coming soon"}</text></g>`}).join("");
 const d=due().length,nr=S.rewards.find(r=>!r.got);
-return `<div class="card pop" style="overflow:hidden"><div class="row" style="flex-wrap:nowrap;align-items:flex-end"><div class="hero bob">${dep(S.xp?"happy":"neutral",86)}<span style="margin-left:-14px">${hamster("happy",48)}</span></div><div><h2>${S.xp?"Chào Dép!":"Xin chào, Dép!"}</h2><div class="bubble" style="font-weight:700"><b>Bánh Bao:</b> ${esc(pick(TIPS))}</div></div></div>
+return `<div class="card pop" style="overflow:hidden"><div class="row" style="flex-wrap:nowrap;align-items:flex-end"><div class="hero bob">${dep(S.xp?"happy":"neutral",86)}<span style="margin-left:-14px">${hamster("happy",48)}</span></div><div><h2>${S.xp?"Chào Dép!":"Xin chào, Dép!"}</h2><div class="bubble" style="font-weight:700"><b>J:</b> ${esc(pick(TIPS))}</div></div></div>
 <p style="margin:12px 0 6px">${d?`<b>${d}</b> word spirits want training today.`:"Hop on the line. Learn, chant, then beat the boss. Last stop: Nha Trang!"}</p>${nr?`<p class="tag" style="margin-top:0">Next reward from Toanh: <b>${esc(nr.t)}</b> · ${rwProg(nr)}/${nr.n} ${RK[nr.k]}</p>`:""}<div class="row">${d?`<button class="go" data-go="train">Train ${d} spirits</button>`:""}<button class="gold" data-st="${Math.max(0,L.findIndex((l,i)=>open(i)&&!S.boss[i]))}">Continue quest</button>${S.lvl2?"":`<button class="tl" data-go="test">Skip the basics ›</button>`}</div>${S.lvl2?"":`<p class="tag" style="margin:8px 0 0">Already chatting in Vietnamese? Take a 10-question test to jump ahead to Tả Van.</p>`}</div>
 <svg class="map" viewBox="0 0 360 ${H}" role="group" aria-label="Metro map of stages">${deco}<defs><linearGradient id="ln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset=".35" stop-color="#ffd36b"/><stop offset=".7" stop-color="#8fdcc2"/><stop offset="1" stop-color="#9fd3ff"/></linearGradient></defs><path d="${p}" fill="none" stroke="url(#ln)" stroke-width="20" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="1 14" stroke-linecap="round" opacity=".9"/>${[["Tuyến Hà Nội","Hanoi Line",pts[0][1]-70,"#ff8fab"],["Tuyến Xuyên Việt","Across Vietnam",pts[5][1]-74,"#5fbf9f"]].map(t=>`<g><rect x="96" y="${t[2]-17}" width="168" height="34" rx="17" fill="${t[3]}"/><text x="180" y="${t[2]+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Baloo 2,Nunito,sans-serif">${t[0]}</text></g>`).join("")}${nodes}</svg>`}
 function stage(){const l=L[cur];addLesson(cur);
@@ -362,8 +392,7 @@ if(sub==="learn")h+=`<div class="card"><h3 style="margin-top:0">Word spirits</h3
 <div class="card"><h3 style="margin-top:0">Secret scroll: ${esc(l.g.h)}</h3><p>${esc(l.g.p)}</p>${l.g.x.map(x=>`<div class="row line" style="display:flex">${spk(x[0])}<span class="vi">${esc(x[0])}</span><span class="en">${esc(x[1])}</span></div>`).join("")}</div>
 <div class="card"><h3 style="margin-top:0">Tone moves</h3>${l.tg.map(g=>`<div class="row" style="margin:8px 0">${g.map(w=>`<button data-say="${esc(w[0])}" data-slow="1"><span class="vi">${esc(w[0])}</span><br><span class="tag">${esc(w[1])}</span></button>`).join("")}</div>`).join("")}<p class="tag">Train all six tones in the Dojo.</p></div>
 <div class="row"><button class="go" id="fin">${S.done.includes(cur)?"Lesson done ✓":"Finish lesson +50 XP"}</button><button class="gold" data-sub="chant">Next: rap chant ›</button></div>`;
-if(sub==="chant"&&BR)h+=brView();else if(sub==="chant")h+=`<div class="card chant"><h3 style="margin-top:0">Rap chant: ${esc(l.place)}</h3><p class="tag">Original lines for rhythm practice. Listen once over the beat, then rap them yourself.</p>${l.ch.map((x,i)=>`<p class="${chantI===i?"on":""}"><span class="vi">${esc(x[0])}</span><br><span class="en">${esc(x[1])}</span></p>`).join("")}
-<div class="row"><button class="tl" id="brgo">Battle rap</button><button class="go" id="chplay">▶ Listen with beat</button><button class="gold" id="chmine">🎤 My turn (beat only)</button><button id="chstop">■ Stop</button></div></div>`;
+if(sub==="chant"&&BR)h+=brView();else if(sub==="chant")h+=rapStage();
 if(sub==="voice"){const ph=l.d.concat(l.ch.map(x=>["Chant",x[0],x[1]]));spIdx=Math.min(spIdx,ph.length-1);const q=ph[spIdx];
 h+=`<div class="card"><h3 style="margin-top:0">Voice training</h3><p class="tag">Hear the model, record yourself, compare. Exaggerate the tones like a battle cry.</p><div class="row"><button id="pv" aria-label="Previous">‹</button><select id="phs" style="flex:1">${ph.map((x,i)=>`<option value="${i}" ${i===spIdx?"selected":""}>${esc(x[1])}</option>`).join("")}</select><button id="nx" aria-label="Next">›</button></div>
 <div class="big" style="font-size:24px;font-family:Nunito,sans-serif;font-weight:800">${esc(q[1])}</div><p class="center en">${esc(q[2])}</p>
@@ -410,6 +439,42 @@ if(TS.end){const ok=TS.c>=pass;return `<div class="card center pop"><div class="
 const q=TS.qs[TS.i],an=TS.ans!==null;
 return `<div class="card center"><p class="tag">Question ${TS.i+1}/10 · ${TS.c} right</p><div class="xpb" style="background:var(--soft);height:8px"><i style="width:${TS.i*10}%;background:var(--coral)"></i></div><p class="tag" style="margin-top:12px">${esc(q.prompt)}</p><button class="go" id="tsplay" style="min-width:150px">▶ Hear it</button>
 ${an?`<p class="vi" style="margin:10px 0 0">${esc(q.reveal)}</p>${react(TS.ans===q.ok)}`:""}<div class="opts">${q.opts.map((o,i)=>`<button data-ta="${i}" ${an?"disabled":""} class="${!an?"":i===q.ok?"ok":i===TS.ans?"no":""}">${esc(o)}</button>`).join("")}</div>${an?`<button class="gold" id="tsnext" style="margin-top:12px;width:100%">${TS.i<9?"Next ›":"See result"}</button>`:""}</div>`}
+const MIC=`<svg viewBox="0 0 40 70" aria-hidden="true"><g stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"><rect x="13" y="30" width="10" height="36" rx="4" fill="#5b4a8a" transform="rotate(-18 18 48)"/><circle cx="24" cy="18" r="14" fill="#d9d9e8"/><path d="M14 12 h20 M12 18 h24 M14 24 h20" stroke-width="1.6" opacity=".6"/></g></svg>`;
+const DECK=`<svg viewBox="0 0 120 50" aria-hidden="true"><g stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"><rect x="3" y="14" width="114" height="34" rx="9" fill="#ff8fab"/><g class="spin" style="transform-origin:38px 26px"><ellipse cx="38" cy="26" rx="26" ry="9" fill="#3b2f55"/><ellipse cx="38" cy="26" rx="7" ry="2.6" fill="#ffd36b"/></g><circle cx="88" cy="24" r="5" fill="#8fdcc2"/><circle cx="104" cy="24" r="5" fill="#ffd36b"/><rect x="80" y="34" width="30" height="5" rx="2.5" fill="#fff"/></g></svg>`;
+function rapStage(){const l=L[cur],ln=CH&&CH.line>=0?l.ch[CH.line]:null,mode=CH&&CH.mode;
+return `<div class="stage ${CH&&CH.on?"live":""}" id="stg"><i class="spot s1"></i><i class="spot s2"></i><i class="spot s3"></i>
+<div class="stg-top"><span class="neon">MC DÉP</span><span class="tag" style="color:#ffe9f5">feat. DJ J · ${esc(l.place)}</span></div>
+<div class="crew"><div class="mc" id="mc"><div class="mcb">${dep(CH&&CH.on?"happy":"neutral",120)}</div><div class="mic">${MIC}</div></div><div class="dj" id="dj"><div class="djh">${hamster("happy",62)}</div><div class="deck">${DECK}</div></div></div>
+<div class="eq" aria-hidden="true">${[...Array(9)].map((_,i)=>`<i style="animation-delay:${(i*0.11)%0.6}s"></i>`).join("")}</div>
+<div class="kara" id="kara" aria-live="polite">${karaHTML()}</div>
+${mode==="flow"&&CH.on?`<button class="tap" id="tap">TAP on the beat</button><div class="judge" id="judge">${CH.cnt>0?"":"Get ready…"}</div>`:""}
+</div>
+<div class="card"><div class="row"><button class="go" id="rpl">▶ MC Dép raps</button><button class="gold" id="rmine">🎤 My turn + record</button><button class="tl" id="rflow">🥁 Flow game</button><button class="tl" id="brgo">Battle rap</button><button id="chstop">■ Stop</button></div>
+<p class="tag" id="rmsg2">${CH&&CH.msg?esc(CH.msg):"Listen first, then take the mic. One word per half-beat: follow the glowing word."}</p>${CH&&CH.url?`<div class="row"><button class="go" id="rmy">▶ Play my rap</button><a class="tag" href="${CH.url}" download="my-rap.webm">Save it</a></div>`:""}
+${CH&&CH.res?`<div class="center" style="margin-top:8px"><b>Flow score: ${CH.res.p} perfect · ${CH.res.g} good · ${CH.res.m} miss</b><br><span class="tag">${CH.res.p>=20?"Sick flow, MC Dép! 🔥":CH.res.p+CH.res.g>=20?"Nice groove! Go for more perfects.":"Feel the kick drum, nod your head, tap with it."}</span></div>`:""}</div>
+<div class="card chant"><h3 style="margin-top:0">The lyrics</h3>${l.ch.map((x,i)=>`<p class="${CH&&CH.line===i?"on":""}"><span class="vi">${esc(x[0])}</span><br><span class="en">${esc(x[1])}</span></p>`).join("")}<p class="tag">Original lines written for this app.</p></div>`}
+function karaHTML(){const l=L[cur];if(!CH||CH.line<0)return `<div class="kw-line"><span class="kw">${CH&&CH.on?(CH.count||"Ready…"):"Press play, drop the beat"}</span></div>`;
+const x=l.ch[CH.line],ws=x[0].split(" ");return `<div class="kw-line">${ws.map((w,k)=>`<span class="kw ${k<CH.word?"lit":k===CH.word?"now":""}">${esc(w)}</span>`).join(" ")}</div><div class="kw-en">${esc(x[1])}</div>`}
+function karaUp(){const k=$("#kara");if(k)k.innerHTML=karaHTML();document.querySelectorAll(".chant p").forEach((p,i)=>p.classList.toggle("on",CH&&CH.line===i))}
+function bump(){["#mc","#dj"].forEach(q=>{const e=$(q);if(e){e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}})}
+async function rapGo(mode){stopAll();const l=L[cur],bpm=88;CH={mode,on:true,line:-1,word:-1,count:"",p:0,g:0,m:0,cnt:0,hit:{},msg:""};
+if(mode==="mine"){try{if(!navigator.mediaDevices||!window.MediaRecorder)throw 0;const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),ch=[],mr=new MediaRecorder(st);CH.mr=mr;mr.ondataavailable=e=>ch.push(e.data);
+mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(!ch.length)return;const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/webm"}));if(CH){CH.url=url;CH.msg="Recorded! Play it back. Beat and voice are in one take.";if(view==="stage"&&sub==="chant"&&!BR)render()}};mr.start();CH.msg="Recording… rap along with the glowing words!"}
+catch(e){CH.msg="Microphone not available here, so no recording. Rap along anyway!"}}
+render();const total=16+l.ch.length*32;
+beatOn(bpm,s=>{if(view!=="stage"||sub!=="chant"||!CH||!CH.on){beatOff();return}
+if(s%4===0)bump();
+if(s<16){if(s%4===0){CH.count=["4","3","2","1"][s/4];karaUp()}return}
+if(s>=total){const fin=CH;fin.on=false;beatOff();if(fin.mr&&fin.mr.state==="recording")fin.mr.stop();
+if(fin.mode==="flow"){const exp=l.ch.length*8;fin.m=Math.max(0,exp-fin.p-fin.g);fin.res={p:fin.p,g:fin.g,m:fin.m};gain(5+Math.round((fin.p*2+fin.g)/3));(fin.p>=20?(sfx.win(),confetti()):sfx.lvl())}else gain(fin.mode==="mine"?15:5);
+fin.line=-1;render();return}
+const t=s-16,li=t>>5,k=(t%32)>>1;if(t%2)return;
+if(li!==CH.line){CH.line=li;CH.word=0;if(mode==="listen"&&hasTTS){speechSynthesis.cancel();const u=utt(l.ch[li][0]);u.rate=1.15;speechSynthesis.speak(u)}}
+else CH.word=k;karaUp()})}
+function flowTap(){if(!CH||CH.mode!=="flow"||!CH.on)return;const lat=AC?((AC.outputLatency||AC.baseLatency||0)*1000):0,t=performance.now()-beatT0-16*beatSt-lat,q=beatSt*4;if(t<-q/2)return;
+const n=Math.round(t/q),err=Math.abs(t-n*q),j=$("#judge");if(CH.hit[n]){if(j)j.textContent="One tap per beat!";return}
+let r;if(err<90){CH.p++;r="PERFECT!";sfx.ok()}else if(err<180){CH.g++;r="Good";beep(520,.06,"square",.05)}else{r="Off beat";}if(err<180)CH.hit[n]=1;CH.cnt++;
+if(j){j.textContent=r;j.className="judge "+(err<90?"pf":err<180?"gd":"ms");void j.offsetWidth;j.classList.add("pulse")}}
 function bossQ(){const l=L[cur],ty=pick(["hear","hear","read","tone","line"]);let q;
 if(ty==="hear"){const w=pick(l.v),o=shuf([w,...shuf(l.v.filter(x=>x!==w)).slice(0,3)]);q={prompt:"What does it mean?",audio:w[0],opts:o.map(x=>x[1]),ok:o.indexOf(w),reveal:w[0]+" = "+w[1]}}
 if(ty==="read"){const w=pick(l.v),o=shuf([w,...shuf(l.v.filter(x=>x!==w)).slice(0,3)]);q={prompt:"How do you say it in Vietnamese?",show:w[1],opts:o.map(x=>x[0]),ok:o.indexOf(w),reveal:w[0]+" = "+w[1]}}
@@ -472,7 +537,7 @@ const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.re
 async function voiceFile(type){const o={app:"viet-quest-voice",v:1,words:{}};for(const x of DW){const b=LOCB[x[0]];if(b)o.words[x[0]]={type:b.type,data:await b64(b)}}return new File([JSON.stringify(o)],type==="text/plain"?"viet-quest-voice.txt":"viet-quest-voice.json",{type})}
 function render(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===view||(view==="stage"&&b.dataset.v==="map")||(view==="studio"&&b.dataset.v==="me"))));
 app.innerHTML={map,stage,train,dojo,spirits,me,studio,test}[view]();const r=$("#rate");if(r)r.value=String(S.rate);hud()}
-function openStage(i){stopAll();cur=i;view="stage";sub=S.lvl2?"real":"learn";RT=null;B=null;rec=null;spIdx=0;render();scrollTo(0,0)}
+function openStage(i){stopAll();cur=i;view="stage";sub=S.lvl2?"real":"learn";RT=null;CH=null;B=null;rec=null;spIdx=0;render();scrollTo(0,0)}
 /* chant */
 function chant(withVoice){stopAll();const l=L[cur];beatOn(90);let i=0;const bar=60/90*4*1000;
 const nextLine=()=>{if(view!=="stage"||sub!=="chant"||!beatT)return;if(i>=l.ch.length){chantI=-1;render();setTimeout(beatOff,bar);if(withVoice)gain(10);return}
@@ -483,6 +548,7 @@ setTimeout(nextLine,bar)}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ac();go(b.dataset.v)}});
 app.addEventListener("change",e=>{if(e.target.id==="rate"){S.rate=+e.target.value;save()}if(e.target.id==="phs"){spIdx=+e.target.value;rec=null;render()}
 if(e.target.id==="fi"&&e.target.files[0]){const a=$("#au");a.src=URL.createObjectURL(e.target.files[0]);a.classList.remove("hide");a.controls=true;gain(5)}});
+app.addEventListener("pointerdown",e=>{if(e.target.closest("#tap")){e.preventDefault();flowTap()}});
 app.addEventListener("keydown",e=>{const g=e.target.closest("[data-st]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openStage(+g.dataset.st)}});
 app.addEventListener("click",async e=>{ac();const g=e.target.closest("[data-st]");if(g){openStage(+g.dataset.st);return}
 const b=e.target.closest("button");if(!b)return;const d=b.dataset;
@@ -514,7 +580,7 @@ case"show":rshow=true;say(allCards().find(x=>x.id===rq[0]).vi);render();break;
 case"fin":if(!S.done.includes(cur)){S.done.push(cur);sfx.lvl();gain(50);toast("Lesson complete! Boss unlocked.")}sub="chant";render();scrollTo(0,0);break;
 case"tgl":document.querySelectorAll(".tr").forEach(x=>x.classList.toggle("hide"));b.textContent=b.textContent.startsWith("Hide")?"Show English":"Hide English";break;
 case"playall":if(hasTTS){speechSynthesis.cancel();L[cur].d.forEach(x=>speechSynthesis.speak(utt(x[1])))}break;
-case"chplay":chant(true);break;case"chmine":chant(false);gain(10);break;case"chstop":stopAll();render();break;
+case"rpl":rapGo("listen");break;case"rmine":rapGo("mine");break;case"rflow":rapGo("flow");break;case"chstop":stopAll();render();break;case"rmy":if(CH&&CH.url)new Audio(CH.url).play().catch(()=>{});break;
 case"fight":B={hp:8,max:8,hearts:3,combo:0,ans:null,end:null};bossQ();render();break;
 case"bnext":if(!B.end&&B.hp>0&&B.hearts>0){bossQ();render()}break;
 case"djgo":case"djn":djNew();render();break;
