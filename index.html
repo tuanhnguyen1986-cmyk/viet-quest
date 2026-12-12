@@ -69,6 +69,7 @@ nav button[aria-current=true]{color:#ff6f97;background:color-mix(in srgb,var(--p
 .pow{position:absolute;left:58%;top:34%;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:34px;color:#fff;-webkit-text-stroke:6px #ff6f97;paint-order:stroke fill;pointer-events:none}
 .stance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stance button{padding:8px 4px;font-size:14px;line-height:1.2;border-radius:20px}.stance svg{width:100%;height:30px;display:block}
 .chant p{margin:6px 0;padding:8px 12px;border-radius:16px}.chant .on{background:var(--lemon);color:#5a4300}
+.rtl.playing{background:var(--lemon);border-radius:14px;padding-left:6px;padding-right:6px}
 .flagchip{position:fixed;right:12px;bottom:96px;z-index:40;background:#fff;color:var(--ink);border:2.5px solid #ff8fab;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .note{background:#fff4d6;border-radius:14px;padding:8px 10px;font-size:14px;text-align:left}
 .sbig{font-family:Nunito,sans-serif;font-weight:800;font-size:22px;line-height:1.35;margin:10px 0}
@@ -316,11 +317,17 @@ if(location.protocol==="https:")fetch("audio/index.json").then(r=>r.ok?r.json():
 function voiceSrc(t){const k=normK(t);return LOC[k]||(REM[hx(k)]?"audio/"+REM[hx(k)]:null)}
 function say(t,slow){stopSeq();lastSaid(t);const src=voiceSrc(t);if(src){if(hasTTS)speechSynthesis.cancel();const a=new Audio(src);if(slow){a.playbackRate=.7;a.preservesPitch=true}a.play().catch(()=>tts(t,slow));return}tts(t,slow)}
 function ttsOne(t,rate,cb){if(!hasTTS){cb&&cb();return}const u=utt(t);u.rate=rate;u.onend=()=>setTimeout(()=>cb&&cb(),150);u.onerror=()=>cb&&cb();speechSynthesis.speak(u)}
-function stopSeq(){SEQ++;if(CUR_AU){try{CUR_AU.pause()}catch(e){}CUR_AU=null}}
-function playSeq(a,rate=1){stopSeq();if(hasTTS)speechSynthesis.cancel();const my=SEQ;let i=0;
-const next=()=>{if(my!==SEQ||i>=a.length)return;const t=a[i++],src=voiceSrc(t);lastSaid(t);
-if(src){const au=new Audio(src);au.playbackRate=rate<.7?.7:rate<1?.85:rate>1?1.1:1;au.preservesPitch=true;CUR_AU=au;let gone=0;const go_=()=>{if(gone++)return;setTimeout(next,250)};au.onended=go_;au.onerror=()=>{if(!gone){gone=1;ttsOne(t,rate,next)}};au.play().catch(()=>{if(!gone){gone=1;ttsOne(t,rate,next)}})}
-else ttsOne(t,rate,()=>{if(my===SEQ)next()})};next()}
+let PQ=null;
+function stopSeq(){SEQ++;PQ=null;if(CUR_AU){try{CUR_AU.pause()}catch(e){}CUR_AU=null}pqUI()}
+function pqHL(k){document.querySelectorAll(".rtl").forEach((e,n)=>e.classList.toggle("playing",n===k))}
+function pqUI(){const b=document.getElementById("rtpause");if(b){b.disabled=!PQ;b.textContent=PQ&&PQ.paused?"▶ Resume":"⏸ Pause"}if(!PQ)pqHL(-1)}
+function playSeq(a,rate=1,o={}){stopSeq();if(hasTTS)speechSynthesis.cancel();PQ={a,rate,i:0,paused:false,step:!!o.step,hl:!!o.hl,my:SEQ};pqUI();pqRun()}
+function pqRun(){const q=PQ;if(!q||q.my!==SEQ||q.paused)return;if(q.i>=q.a.length){PQ=null;pqUI();return}
+const idx=q.i,t=q.a[idx],my=SEQ,src=voiceSrc(t);lastSaid(t);if(q.hl)pqHL(idx);
+const done=()=>{if(my!==SEQ||PQ!==q)return;q.i=idx+1;if(q.i>=q.a.length){PQ=null;pqUI();return}if(q.step){q.paused=true;pqUI();return}setTimeout(pqRun,250)};
+if(src){const au=new Audio(src);au.playbackRate=q.rate<.7?.7:q.rate<1?.85:q.rate>1?1.1:1;au.preservesPitch=true;CUR_AU=au;let gone=0;const fb=()=>{if(gone++)return;ttsOne(t,q.rate,done)};au.onended=()=>{if(!gone++)done()};au.onerror=fb;au.play().catch(fb)}
+else ttsOne(t,q.rate,done)}
+function pqToggle(){const q=PQ;if(!q)return;if(q.paused){q.paused=false;SEQ++;q.my=SEQ;pqUI();pqRun()}else{q.paused=true;SEQ++;q.my=SEQ;if(CUR_AU){try{CUR_AU.pause()}catch(e){}CUR_AU=null}if(hasTTS)speechSynthesis.cancel();pqUI()}}
 function tts(t,slow){if(!hasTTS)return;speechSynthesis.cancel();if(!/\s/.test(t.trim())&&!/[.!?]$/.test(t))t=t+".";speechSynthesis.speak(utt(t,slow))}
 const spk=(t,lab="▶",slow)=>`<button data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="Play ${esc(t)}">${lab}</button>`;
 /* progress */
@@ -436,8 +443,8 @@ ${an?`<p class="vi" style="margin:10px 0 0">${esc(q.reveal)}</p>${react(B.ans===
 function speakLines(a,rate){playSeq(a,rate)}
 function realV(){const l=L[cur],r=l.r;if(!RT)RT={o:r.q.map(q=>shuf(q[1])),a:r.q.map(()=>null),txt:false};
 const nOk=RT.a.filter((x,i)=>x!==null&&RT.o[i][x]===r.q[i][1][0]).length,all=RT.a.every(x=>x!==null);
-return `<div class="card"><h3 style="margin-top:0">Real talk · ${esc(l.place)}</h3><p class="tag">Natural speed, longer sentences. Listen twice with the text hidden, answer the questions, then check the text.</p><div class="row" style="margin-bottom:6px"><button class="go" id="rtplay">▶ Natural speed</button><button id="rtslow">🐢 Slow</button><button id="rttxt">${RT.txt?"Hide text":"Show text"}</button><button id="rtstop">■</button></div>
-${r.d.map(x=>`<div class="line">${spk(x[1])}<div><span class="who">${esc(x[0])}:</span> ${RT.txt?`<span class="vi">${esc(x[1])}</span><div class="en">${esc(x[2])}</div>`:`<span class="tag">· · · (tap ▶ to hear this line)</span>`}</div></div>`).join("")}</div>
+return `<div class="card"><h3 style="margin-top:0">Real talk · ${esc(l.place)}</h3><p class="tag">Natural speed, longer sentences. Listen twice with the text hidden, answer the questions, then check the text.</p><div class="row" style="margin-bottom:6px"><button class="go" id="rtplay">▶ Natural speed</button><button id="rtslow">🐢 Slow</button><button id="rtpause" ${PQ?"":"disabled"}>${PQ&&PQ.paused?"▶ Resume":"⏸ Pause"}</button><button id="rtstop" aria-label="Stop">■</button><button id="rttxt">${RT.txt?"Hide text":"Show text"}</button></div><label class="tag" style="display:flex;gap:8px;align-items:center;margin:4px 0 8px"><input type="checkbox" id="rtstep" ${S.rtStep?"checked":""} style="width:22px;height:22px;min-height:0;padding:0;flex:none"> Pause after each line (tap Resume for the next one)</label>
+${r.d.map(x=>`<div class="line rtl">${spk(x[1])}<div><span class="who">${esc(x[0])}:</span> ${RT.txt?`<span class="vi">${esc(x[1])}</span><div class="en">${esc(x[2])}</div>`:`<span class="tag">· · · (tap ▶ to hear this line)</span>`}</div></div>`).join("")}</div>
 <div class="card"><h3 style="margin-top:0">Did you catch it?</h3>${r.q.map((q,i)=>{const an=RT.a[i]!==null;return `<p style="margin:12px 0 4px"><b>${i+1}. ${esc(q[0])}</b></p><div class="opts">${RT.o[i].map((o,j)=>`<button data-rq="${i}-${j}" ${an?"disabled":""} class="${!an?"":o===q[1][0]?"ok":j===RT.a[i]?"no":""}">${esc(o)}</button>`).join("")}</div>`}).join("")}
 ${all?`<p class="center"><b>${nOk}/3 right.</b> ${nOk===3?"Sharp ears, Dép!":"Tap Show text and listen again."}</p>`:""}</div>
 <div class="card"><h3 style="margin-top:0">Level-up scroll: ${esc(r.g.h)}</h3><p>${esc(r.g.p)}</p>${r.g.x.map(x=>`<div class="row line" style="display:flex">${spk(x[0])}<span class="vi">${esc(x[0])}</span><span class="en">${esc(x[1])}</span></div>`).join("")}</div>
@@ -564,7 +571,7 @@ mr.start();render();$("#smsg").textContent="Recording… tap Stop when you finis
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(b)});
 async function voiceFile(type){const o={app:"viet-quest-voice",v:2,words:{},fix:FIX};for(const key in LOCB){const b=LOCB[key];if(b)o.words[key]={type:b.type,data:await b64(b)}}return new File([JSON.stringify(o)],type==="text/plain"?"viet-quest-voice.txt":"viet-quest-voice.json",{type})}
 function render(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===view||(view==="stage"&&b.dataset.v==="map")||(view==="studio"&&b.dataset.v==="me"))));
-app.innerHTML={map,stage,train,dojo,spirits,me,studio,test}[view]();const r=$("#rate");if(r)r.value=String(S.rate);hud()}
+app.innerHTML={map,stage,train,dojo,spirits,me,studio,test}[view]();const r=$("#rate");if(r)r.value=String(S.rate);hud();if(PQ&&PQ.hl)pqHL(PQ.i)}
 function openStage(i){stopAll();cur=i;view="stage";sub=S.lvl2?"real":"learn";RT=null;CH=null;B=null;rec=null;spIdx=0;render();scrollTo(0,0)}
 /* chant */
 function chant(withVoice){stopAll();const l=L[cur];beatOn(90);let i=0;const bar=60/90*4*1000;
@@ -574,7 +581,7 @@ if(withVoice&&hasTTS){const u=utt(line[0]);u.onend=()=>setTimeout(nextLine,350);
 setTimeout(nextLine,bar)}
 /* events */
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ac();go(b.dataset.v)}});
-app.addEventListener("change",e=>{if(e.target.id==="rate"){S.rate=+e.target.value;save()}if(e.target.id==="phs"){spIdx=+e.target.value;rec=null;render()}if(e.target.id==="sph"){ST.ph=+e.target.value;ST.i=0;ST.fix=false;render()}if(e.target.id==="sauto"){ST.auto=e.target.checked}
+app.addEventListener("change",e=>{if(e.target.id==="rate"){S.rate=+e.target.value;save()}if(e.target.id==="phs"){spIdx=+e.target.value;rec=null;render()}if(e.target.id==="sph"){ST.ph=+e.target.value;ST.i=0;ST.fix=false;render()}if(e.target.id==="sauto"){ST.auto=e.target.checked}if(e.target.id==="rtstep"){S.rtStep=e.target.checked;save();if(PQ)PQ.step=S.rtStep}
 if(e.target.id==="fi"&&e.target.files[0]){const a=$("#au");a.src=URL.createObjectURL(e.target.files[0]);a.classList.remove("hide");a.controls=true;gain(5)}});
 app.addEventListener("pointerdown",e=>{if(e.target.closest("#tap")){e.preventDefault();flowTap()}});
 app.addEventListener("keydown",e=>{const g=e.target.closest("[data-st]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openStage(+g.dataset.st)}});
@@ -597,7 +604,7 @@ else{B.combo=0;B.hearts--;sfx.no();render();oops();const a=$("#arena");if(a)a.cl
 if(B.hp<=0){setTimeout(()=>{B.end="win";S.boss[cur]=1;if(!S.done.includes(cur))S.done.push(cur);save();sfx.win();gain(100);render()},700)}
 else if(B.hearts<=0)setTimeout(()=>{B.end="lose";gain(10);render()},700);return}
 switch(b.id){
-case"rtplay":speakLines(L[cur].r.d.map(x=>x[1]),1);break;case"rtslow":speakLines(L[cur].r.d.map(x=>x[1]),.6);break;case"rtstop":stopAll();break;
+case"rtplay":playSeq(L[cur].r.d.map(x=>x[1]),1,{hl:1,step:S.rtStep});break;case"rtslow":playSeq(L[cur].r.d.map(x=>x[1]),.6,{hl:1,step:S.rtStep});break;case"rtpause":pqToggle();break;case"rtstop":stopAll();break;
 case"rttxt":RT.txt=!RT.txt;render();break;
 case"rtfin":if(!S.done.includes(cur)){S.done.push(cur);sfx.lvl();gain(50);toast("Station complete! Boss unlocked.")}sub="chant";render();scrollTo(0,0);break;
 case"tsgo":tsNew();render();break;case"tsplay":tsSay();break;
