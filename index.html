@@ -268,7 +268,7 @@ const TIPS=["Hear something that sounds off? Tap 🚩 right after it plays. Toan
 const RK={streak:"day streak",xp:"XP",boss:"bosses beaten"};
 const TONES=[["ngang","Flat Blade","M5 20 L55 20"],["sắc","Rising Tiger","M5 32 L55 6"],["huyền","Falling Leaf","M5 16 L55 32"],["hỏi","Hook Kick","M5 14 Q28 40 55 20"],["ngã","Broken Wave","M5 20 L26 26 M32 16 L55 4"],["nặng","Stone Drop","M5 18 L38 34"]];
 const BELTS=[[0,"White belt","#f4f4f4"],[100,"Yellow belt","#ffd23f"],[250,"Orange belt","#ff9a3c"],[500,"Green belt","#3bbf6a"],[900,"Blue belt","#9fc4ff"],[1500,"Brown belt","#d9b08c"],[2500,"Black belt","#111"]];
-const APPV="v13 · 12 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
+const APPV="v14 · 12 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
 const base={cards:{},days:[],done:[],rate:.85,cnt:{},xp:0,boss:{},caught:{},mute:false,dojoBest:0,rewards:null,lvl2:false,free:false,flags:[]};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
 let S=Object.assign({},base,ld());
@@ -321,13 +321,20 @@ let PQ=null;
 function stopSeq(){SEQ++;PQ=null;if(CUR_AU){try{CUR_AU.pause()}catch(e){}CUR_AU=null}pqUI()}
 function pqHL(k){document.querySelectorAll(".rtl").forEach((e,n)=>e.classList.toggle("playing",n===k))}
 function pqUI(){const b=document.getElementById("rtpause");if(b){b.disabled=!PQ;b.textContent=PQ&&PQ.paused?"▶ Resume":"⏸ Pause"}if(!PQ)pqHL(-1)}
-function playSeq(a,rate=1,o={}){stopSeq();if(hasTTS)speechSynthesis.cancel();PQ={a,rate,i:0,paused:false,step:!!o.step,hl:!!o.hl,my:SEQ};pqUI();pqRun()}
-function pqRun(){const q=PQ;if(!q||q.my!==SEQ||q.paused)return;if(q.i>=q.a.length){PQ=null;pqUI();return}
-const idx=q.i,t=q.a[idx],my=SEQ,src=voiceSrc(t);lastSaid(t);if(q.hl)pqHL(idx);
-const done=()=>{if(my!==SEQ||PQ!==q)return;q.i=idx+1;if(q.i>=q.a.length){PQ=null;pqUI();return}if(q.step){q.paused=true;pqUI();return}setTimeout(pqRun,250)};
-if(src){const au=new Audio(src);au.playbackRate=q.rate<.7?.7:q.rate<1?.85:q.rate>1?1.1:1;au.preservesPitch=true;CUR_AU=au;let gone=0;const fb=()=>{if(gone++)return;ttsOne(t,q.rate,done)};au.onended=()=>{if(!gone++)done()};au.onerror=fb;au.play().catch(fb)}
-else ttsOne(t,q.rate,done)}
-function pqToggle(){const q=PQ;if(!q)return;if(q.paused){q.paused=false;SEQ++;q.my=SEQ;pqUI();pqRun()}else{q.paused=true;SEQ++;q.my=SEQ;if(CUR_AU){try{CUR_AU.pause()}catch(e){}CUR_AU=null}if(hasTTS)speechSynthesis.cancel();pqUI()}}
+function playSeq(a,rate=1,o={}){stopSeq();if(hasTTS)speechSynthesis.cancel();PQ={a,rate,i:0,off:0,uid:0,paused:false,step:!!o.step,hl:!!o.hl,au:null,cur:null};pqUI();pqRun()}
+function pqRun(){const q=PQ;if(!q||q.paused)return;if(q.i>=q.a.length){PQ=null;pqUI();return}
+const idx=q.i,t=q.a[idx],uid=++q.uid;if(q.hl)pqHL(idx);lastSaid(t);
+const done=()=>{if(PQ!==q||q.uid!==uid||q.paused)return;q.off=0;q.au=null;q.cur=null;q.i=idx+1;if(q.i>=q.a.length){PQ=null;pqUI();return}if(q.step){q.paused=true;pqUI();return}setTimeout(()=>{if(PQ===q&&q.uid===uid&&!q.paused)pqRun()},250)};
+const say_=()=>{if(!hasTTS){done();return}const from=q.off||0,txt=t.slice(from),u=utt(txt);u.rate=q.rate;q.cur={from,txt,start:Date.now(),bi:null};u.onboundary=e=>{if(q.cur&&q.uid===uid&&typeof e.charIndex==="number")q.cur.bi=e.charIndex};u.onend=()=>setTimeout(done,150);u.onerror=()=>done();speechSynthesis.speak(u)};
+const src=voiceSrc(t);if(src&&!q.off){const au=new Audio(src);au.playbackRate=q.rate<.7?.7:q.rate<1?.85:q.rate>1?1.1:1;au.preservesPitch=true;q.au=au;CUR_AU=au;au.onended=done;const fb=()=>{if(q.au===au){q.au=null;say_()}};au.onerror=fb;au.play().catch(fb)}else say_()}
+function pqToggle(){const q=PQ;if(!q)return;
+if(q.paused){q.paused=false;pqUI();if(q.au&&!q.au.ended&&q.au.currentTime>0)q.au.play().catch(()=>{q.au=null;pqRun()});else{q.au=null;pqRun()}return}
+q.paused=true;
+if(q.au){q.au.pause()}
+else if(q.cur){const c=q.cur,ws=[];c.txt.replace(/\S+/g,(m,p)=>{ws.push(p);return m});let k;
+if(c.bi!=null){k=c.bi}else{const n=Math.floor((Date.now()-c.start)*q.rate/260)-1;k=ws[Math.max(0,Math.min(ws.length-1,n))]||0}
+q.off=c.from+k;q.uid++;q.cur=null;if(hasTTS)speechSynthesis.cancel()}
+pqUI()}
 function tts(t,slow){if(!hasTTS)return;speechSynthesis.cancel();if(!/\s/.test(t.trim())&&!/[.!?]$/.test(t))t=t+".";speechSynthesis.speak(utt(t,slow))}
 const spk=(t,lab="▶",slow)=>`<button data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="Play ${esc(t)}">${lab}</button>`;
 /* progress */
