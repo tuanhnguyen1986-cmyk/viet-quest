@@ -268,7 +268,7 @@ const TIPS=["Hear something that sounds off? Tap 🚩 right after it plays. Toan
 const RK={streak:"day streak",xp:"XP",boss:"bosses beaten"};
 const TONES=[["ngang","Flat Blade","M5 20 L55 20"],["sắc","Rising Tiger","M5 32 L55 6"],["huyền","Falling Leaf","M5 16 L55 32"],["hỏi","Hook Kick","M5 14 Q28 40 55 20"],["ngã","Broken Wave","M5 20 L26 26 M32 16 L55 4"],["nặng","Stone Drop","M5 18 L38 34"]];
 const BELTS=[[0,"White belt","#f4f4f4"],[100,"Yellow belt","#ffd23f"],[250,"Orange belt","#ff9a3c"],[500,"Green belt","#3bbf6a"],[900,"Blue belt","#9fc4ff"],[1500,"Brown belt","#d9b08c"],[2500,"Black belt","#111"]];
-const K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
+const APPV="v13 · 12 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
 const base={cards:{},days:[],done:[],rate:.85,cnt:{},xp:0,boss:{},caught:{},mute:false,dojoBest:0,rewards:null,lvl2:false,free:false,flags:[]};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
 let S=Object.assign({},base,ld());
@@ -543,6 +543,7 @@ ${S.rewards.map((r,i)=>{const p=rwProg(r),ok=p>=r.n;return `<div class="line" st
 <div class="card"><h3 style="margin-top:0">Sound and speech</h3><p class="tag">${vmsg}</p><div class="row"><label for="rate">Speed</label><select id="rate"><option value="0.6">Slow</option><option value="0.85">Normal</option><option value="1">Natural</option></select>${spk("Xin chào, tôi tên là Jeff.","▶ Test voice")}<button id="mute">${S.mute?"Sound effects: off":"Sound effects: on"}</button></div></div>
 <div class="card"><h3 style="margin-top:0">🚩 Sounds wrong?</h3><p class="tag">Toanh is checking every word and sentence and recording them in her own voice. Until then some lines use a robot voice, which can get tones wrong. If anything you hear sounds strange, tap the <b>🚩 Sounds wrong?</b> button that pops up right after it plays. Then send your list to Toanh here, and she'll get it fixed.</p>${(S.flags||[]).length?`<ul style="margin:6px 0 10px;padding-left:20px">${S.flags.map(f=>`<li class="vi">${esc(f.t)}</li>`).join("")}</ul><div class="row"><button class="go" id="flsend">Send to Toanh</button><button id="flclr">Clear list</button></div>`:"<p class=tag><i>Nothing flagged yet.</i></p>"}<p id="flmsg" class="tag"></p></div>
 <div class="card"><h3 style="margin-top:0">Review & record (for Toanh)</h3><p class="tag">Check every word and sentence and record it in your own Northern voice. Recorded lines play instead of the robot voice everywhere in the app.</p><button class="gold" data-go="studio">Open studio</button></div>
+<div class="card"><h3 style="margin-top:0">App version</h3><p class="tag">This phone runs <b>${APPV}</b>. If someone says there is a new feature and you can't see it, tap the button. Your progress stays.</p><button id="upd">Check for update</button><p id="updm" class="tag"></p></div>
 <div class="card"><details><summary>Progress backup</summary><p class="tag">Progress lives in this browser. Copy the code to keep it safe, paste it back on a new phone.</p><textarea id="bk" rows="3" style="width:100%;font-size:14px"></textarea><div class="row"><button id="bkc">Show my code</button><button id="bkr">Load pasted code</button></div><p id="bkm" class="tag"></p></details></div>`}
 const NOTE={"năm mươi nghìn à? đắt quá, bớt đi liền":"“liền” sounds a bit Southern; Hanoi people say “ngay”. Kept for the rhyme with “tiền”. Fix it if it sounds wrong to you.","một trăm hai mươi nghìn một bó, anh ạ. sen hồ tây thơm nhất hà nội đấy":"The seller calls Dép “anh”, while Dép calls himself “em” with her. Common at markets, but check it sounds natural.","anh nói tiếng việt giỏi thế! anh sống ở hà nội được bao lâu rồi":"Ông Bình calls Dép “anh” and Dép answers as “cháu”. Natural for an old man and a younger foreigner? Fix if not."};
 const IT={};
@@ -629,6 +630,7 @@ case"sjump":{const it=items(ST.ph),n=it.length;for(let q=1;q<=n;q++){const x=(ST
 case"sfix":ST.fix=!ST.fix;render();break;case"sfixx":ST.fix=false;render();break;
 case"sfixok":{const w=items(ST.ph)[ST.i],v=$("#sfixt").value.trim();if(v&&v!==w[0])FIX[w[3]]=v;else delete FIX[w[3]];saveFix();ST.fix=false;render();break}
 case"flsend":{const txt="Việt Quest · sounds wrong:\n"+(S.flags||[]).map(f=>"• "+f.t).join("\n");try{if(!navigator.share)throw 0;await navigator.share({text:txt})}catch(x){try{await navigator.clipboard.writeText(txt);$("#flmsg").textContent="Copied. Paste it to Toanh in a message."}catch(y){$("#flmsg").textContent=txt}}break}
+case"upd":{if(!navigator.onLine){$("#updm").textContent="You are offline. Connect to the internet and try again.";break}$("#updm").textContent="Checking…";try{const rs=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];await Promise.all(rs.map(r=>r.update().catch(()=>{})));if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(x){}location.replace(location.pathname+"?v="+Date.now());break}
 case"flclr":S.flags=[];save();render();break;
 case"sexp":{const f=await voiceFile("application/json"),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();$("#semsg").textContent="Saved as "+f.name+" in Downloads. Now send it to Claude in the chat.";break}
 case"sshare":{const f=await voiceFile("text/plain");try{if(!navigator.canShare||!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],title:"Việt Quest voice"})}catch(e){$("#semsg").textContent="Sharing didn't work here. Use Save file instead."}break}
@@ -648,7 +650,7 @@ const FL=document.createElement("button");FL.id="flag";FL.className="flagchip hi
 FL.addEventListener("click",()=>{if(!LAST)return;S.flags=S.flags||[];if(!S.flags.some(f=>f.t===LAST))S.flags.push({t:LAST,d:dn()});save();FL.classList.add("hide");toast("Saved for Toanh 🚩 Thanks, Dép!")});
 function lastSaid(t){LAST=t;if(view==="studio")return;FL.textContent=(S.flags||[]).length?"🚩 Sounds wrong?":"🚩 Sounds wrong? Tell Toanh";FL.classList.remove("hide");clearTimeout(FL.h);FL.h=setTimeout(()=>FL.classList.add("hide"),7000)}
 render();
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});
 }
 </script>
 </body>
