@@ -335,6 +335,7 @@ $("#xpbar").style.width=(nx?Math.min(100,(S.xp-lo)/(nx[0]-lo)*100):100)+"%"}
 /* cards */
 const allCards=()=>L.flatMap((l,i)=>l.v.map((w,j)=>({id:i+"-"+j,vi:w[0],en:w[1],li:i})));
 function addLesson(i){L[i].v.forEach((w,j)=>{const id=i+"-"+j;if(!S.cards[id])S.cards[id]={b:0,due:dn()}});save()}
+{let fx=0;for(const id in S.cards)if(S.cards[id].b>=2&&!S.caught[id]){S.caught[id]=dn();fx=1}if(fx)save()}
 const due=()=>allCards().filter(c=>S.cards[c.id]&&S.cards[c.id].due<=dn());
 function grade(c,g){const s=S.cards[c.id];if(g===0){s.b=0;s.due=dn()}else{s.b=Math.min(IV.length-1,s.b+(g===2?2:1));s.due=dn()+IV[s.b]}
 if(s.b>=2&&!S.caught[c.id]){S.caught[c.id]=dn();save();sfx.win();toast("New spirit caught: "+c.vi+"!");gain(20)}else gain(g?5:1)}
@@ -445,7 +446,7 @@ function tsNew(){const qs=[];for(let i=0;i<5;i++){const l=L[i],w=pick(l.v),o=shu
 const pl=l.r.d,y=pick(pl),p=shuf([y,...shuf(pl.filter(x=>x!==y)).slice(0,3)]);qs.push({prompt:"What did they say? (natural speed)",audio:y[1],opts:p.map(x=>x[2]),ok:p.indexOf(y),reveal:y[1]})}
 TS={qs:shuf(qs),i:0,c:0,ans:null,end:false};setTimeout(()=>tsSay(),300)}
 function tsSay(){const q=TS&&TS.qs[TS.i];if(!q)return;if(q.audio.includes(" "))playSeq([q.audio],1);else say(q.audio)}
-function tsPass(){for(let i=0;i<5;i++){addLesson(i);L[i].v.forEach((w,j)=>{const c=S.cards[i+"-"+j];if(c.b<3){c.b=3;c.due=dn()+4}});if(!S.done.includes(i))S.done.push(i)}S.lvl2=true;save();gain(150)}
+function tsPass(){for(let i=0;i<5;i++){addLesson(i);L[i].v.forEach((w,j)=>{const c=S.cards[i+"-"+j];if(c.b<3){c.b=3;c.due=dn()+4}if(!S.caught[i+"-"+j])S.caught[i+"-"+j]=dn()});if(!S.done.includes(i))S.done.push(i)}S.lvl2=true;save();gain(150)}
 function test(){const pass=7;
 if(!TS)return `<button data-go="map">‹ Map</button><div class="card center pop" style="margin-top:12px"><div class="hero bob" style="justify-content:center">${dep("happy",90)}<span style="margin-left:-14px">${hamster("happy",50)}</span></div><h2>Skip the basics</h2><p>10 listening questions from the Hanoi Line: words and real-speed sentences. Get <b>${pass} or more</b> right and Tuyến Hà Nội opens up, so you can ride straight to Tả Van. Every station then starts on <b>Real talk</b>.</p><p class="tag">The basics stay in each station if you want to review. No pressure: you can retake it any time.</p><button class="gold" id="tsgo" style="min-width:160px">Start test</button></div>`;
 if(TS.end){const ok=TS.c>=pass;return `<div class="card center pop"><div class="hero bob" style="justify-content:center">${dep(ok?"happy":"sad",90)}</div><h2>${TS.c}/10</h2><p>${ok?"Level up! The Hanoi Line is cleared for you. Real talk is on, and the boss fights now use real-speed lines. +150 XP.":"Close! Ride the Hanoi Line on Real talk first, then try again."}</p><div class="row" style="justify-content:center">${ok?`<button class="gold" data-st="5">Go to Tả Van ›</button>`:`<button class="gold" id="tsgo">Try again</button>`}<button data-go="map">Map</button></div></div>`}
