@@ -302,7 +302,7 @@ function beatOff(){if(beatT)clearInterval(beatT);beatT=null;beatCb=null}
 let VV=null;const hasTTS="speechSynthesis" in window;
 function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));VV=vs.find(v=>/google/i.test(v.name))||vs[0]||null}
 if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function utt(t,slow){const u=new SpeechSynthesisUtterance(t);u.lang="vi-VN";if(VV)u.voice=VV;u.rate=slow?.75:S.rate;return u}
+function utt(t,slow){const u=new SpeechSynthesisUtterance(t);u.lang="vi-VN";if(VV)u.voice=VV;u.rate=slow?.55:S.rate;return u}
 let LOC={},LOCB={},REM={},SR=null,ST={i:0,ph:1,auto:true,fix:false},STREAM=null,SEQ=0,CUR_AU=null,LAST="";
 const normK=t=>t.trim().toLowerCase().replace(/[.!?]+$/,"");
 let FIX={};try{FIX=JSON.parse(localStorage.getItem("vq-fix"))||{}}catch(e){}
@@ -314,12 +314,12 @@ async function idbAll(){const d=await idb();return new Promise((res,rej)=>{const
 try{idbAll().then(o=>{LOCB=o;for(const k in o)LOC[k]=URL.createObjectURL(o[k]);if(view==="studio")render()}).catch(()=>{})}catch(e){}
 if(location.protocol==="https:")fetch("audio/index.json").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.words)return;REM=j.words;Object.values(REM).forEach(f=>fetch("audio/"+f).catch(()=>{}))}).catch(()=>{});
 function voiceSrc(t){const k=normK(t);return LOC[k]||(REM[hx(k)]?"audio/"+REM[hx(k)]:null)}
-function say(t,slow){stopSeq();lastSaid(t);const src=voiceSrc(t);if(src){if(hasTTS)speechSynthesis.cancel();const a=new Audio(src);if(slow){a.playbackRate=.85;a.preservesPitch=true}a.play().catch(()=>tts(t,slow));return}tts(t,slow)}
+function say(t,slow){stopSeq();lastSaid(t);const src=voiceSrc(t);if(src){if(hasTTS)speechSynthesis.cancel();const a=new Audio(src);if(slow){a.playbackRate=.7;a.preservesPitch=true}a.play().catch(()=>tts(t,slow));return}tts(t,slow)}
 function ttsOne(t,rate,cb){if(!hasTTS){cb&&cb();return}const u=utt(t);u.rate=rate;u.onend=()=>setTimeout(()=>cb&&cb(),150);u.onerror=()=>cb&&cb();speechSynthesis.speak(u)}
 function stopSeq(){SEQ++;if(CUR_AU){try{CUR_AU.pause()}catch(e){}CUR_AU=null}}
 function playSeq(a,rate=1){stopSeq();if(hasTTS)speechSynthesis.cancel();const my=SEQ;let i=0;
 const next=()=>{if(my!==SEQ||i>=a.length)return;const t=a[i++],src=voiceSrc(t);lastSaid(t);
-if(src){const au=new Audio(src);au.playbackRate=rate<1?.85:rate>1?1.1:1;au.preservesPitch=true;CUR_AU=au;let gone=0;const go_=()=>{if(gone++)return;setTimeout(next,250)};au.onended=go_;au.onerror=()=>{if(!gone){gone=1;ttsOne(t,rate,next)}};au.play().catch(()=>{if(!gone){gone=1;ttsOne(t,rate,next)}})}
+if(src){const au=new Audio(src);au.playbackRate=rate<.7?.7:rate<1?.85:rate>1?1.1:1;au.preservesPitch=true;CUR_AU=au;let gone=0;const go_=()=>{if(gone++)return;setTimeout(next,250)};au.onended=go_;au.onerror=()=>{if(!gone){gone=1;ttsOne(t,rate,next)}};au.play().catch(()=>{if(!gone){gone=1;ttsOne(t,rate,next)}})}
 else ttsOne(t,rate,()=>{if(my===SEQ)next()})};next()}
 function tts(t,slow){if(!hasTTS)return;speechSynthesis.cancel();if(!/\s/.test(t.trim())&&!/[.!?]$/.test(t))t=t+".";speechSynthesis.speak(utt(t,slow))}
 const spk=(t,lab="▶",slow)=>`<button data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="Play ${esc(t)}">${lab}</button>`;
@@ -436,7 +436,7 @@ ${an?`<p class="vi" style="margin:10px 0 0">${esc(q.reveal)}</p>${react(B.ans===
 function speakLines(a,rate){playSeq(a,rate)}
 function realV(){const l=L[cur],r=l.r;if(!RT)RT={o:r.q.map(q=>shuf(q[1])),a:r.q.map(()=>null),txt:false};
 const nOk=RT.a.filter((x,i)=>x!==null&&RT.o[i][x]===r.q[i][1][0]).length,all=RT.a.every(x=>x!==null);
-return `<div class="card"><h3 style="margin-top:0">Real talk · ${esc(l.place)}</h3><p class="tag">Natural speed, longer sentences. Listen twice with the text hidden, answer the questions, then check the text.</p><div class="row" style="margin-bottom:6px"><button class="go" id="rtplay">▶ Natural speed</button><button id="rtslow">▶ A bit slower</button><button id="rttxt">${RT.txt?"Hide text":"Show text"}</button><button id="rtstop">■</button></div>
+return `<div class="card"><h3 style="margin-top:0">Real talk · ${esc(l.place)}</h3><p class="tag">Natural speed, longer sentences. Listen twice with the text hidden, answer the questions, then check the text.</p><div class="row" style="margin-bottom:6px"><button class="go" id="rtplay">▶ Natural speed</button><button id="rtslow">🐢 Slow</button><button id="rttxt">${RT.txt?"Hide text":"Show text"}</button><button id="rtstop">■</button></div>
 ${r.d.map(x=>`<div class="line">${spk(x[1])}<div><span class="who">${esc(x[0])}:</span> ${RT.txt?`<span class="vi">${esc(x[1])}</span><div class="en">${esc(x[2])}</div>`:`<span class="tag">· · · (tap ▶ to hear this line)</span>`}</div></div>`).join("")}</div>
 <div class="card"><h3 style="margin-top:0">Did you catch it?</h3>${r.q.map((q,i)=>{const an=RT.a[i]!==null;return `<p style="margin:12px 0 4px"><b>${i+1}. ${esc(q[0])}</b></p><div class="opts">${RT.o[i].map((o,j)=>`<button data-rq="${i}-${j}" ${an?"disabled":""} class="${!an?"":o===q[1][0]?"ok":j===RT.a[i]?"no":""}">${esc(o)}</button>`).join("")}</div>`}).join("")}
 ${all?`<p class="center"><b>${nOk}/3 right.</b> ${nOk===3?"Sharp ears, Dép!":"Tap Show text and listen again."}</p>`:""}</div>
@@ -597,7 +597,7 @@ else{B.combo=0;B.hearts--;sfx.no();render();oops();const a=$("#arena");if(a)a.cl
 if(B.hp<=0){setTimeout(()=>{B.end="win";S.boss[cur]=1;if(!S.done.includes(cur))S.done.push(cur);save();sfx.win();gain(100);render()},700)}
 else if(B.hearts<=0)setTimeout(()=>{B.end="lose";gain(10);render()},700);return}
 switch(b.id){
-case"rtplay":speakLines(L[cur].r.d.map(x=>x[1]),1);break;case"rtslow":speakLines(L[cur].r.d.map(x=>x[1]),.8);break;case"rtstop":stopAll();break;
+case"rtplay":speakLines(L[cur].r.d.map(x=>x[1]),1);break;case"rtslow":speakLines(L[cur].r.d.map(x=>x[1]),.6);break;case"rtstop":stopAll();break;
 case"rttxt":RT.txt=!RT.txt;render();break;
 case"rtfin":if(!S.done.includes(cur)){S.done.push(cur);sfx.lvl();gain(50);toast("Station complete! Boss unlocked.")}sub="chant";render();scrollTo(0,0);break;
 case"tsgo":tsNew();render();break;case"tsplay":tsSay();break;
