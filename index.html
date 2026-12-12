@@ -69,6 +69,10 @@ nav button[aria-current=true]{color:#ff6f97;background:color-mix(in srgb,var(--p
 .pow{position:absolute;left:58%;top:34%;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:34px;color:#fff;-webkit-text-stroke:6px #ff6f97;paint-order:stroke fill;pointer-events:none}
 .stance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stance button{padding:8px 4px;font-size:14px;line-height:1.2;border-radius:20px}.stance svg{width:100%;height:30px;display:block}
 .chant p{margin:6px 0;padding:8px 12px;border-radius:16px}.chant .on{background:var(--lemon);color:#5a4300}
+.flagchip{position:fixed;right:12px;bottom:96px;z-index:40;background:#fff;color:var(--ink);border:2.5px solid #ff8fab;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.note{background:#fff4d6;border-radius:14px;padding:8px 10px;font-size:14px;text-align:left}
+.sbig{font-family:Nunito,sans-serif;font-weight:800;font-size:22px;line-height:1.35;margin:10px 0}
+.srec{display:block;min-width:200px;min-height:64px;font-size:20px;margin:12px auto}
 .stage{position:relative;overflow:hidden;border-radius:28px;padding:14px 14px 16px;margin-bottom:14px;color:#fff;background:radial-gradient(120% 80% at 50% 0,#8a5cc7 0,#4b3380 55%,#2e2152 100%);box-shadow:0 6px 0 #241a40}
 .spot{position:absolute;top:-30px;width:110px;height:300px;background:linear-gradient(rgba(255,236,150,.5),rgba(255,236,150,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0;opacity:.35;pointer-events:none}
 .spot.s1{left:2%;transform:rotate(-18deg)}.spot.s2{left:38%;background:linear-gradient(rgba(255,143,171,.5),rgba(255,143,171,0))}.spot.s3{right:2%;transform:rotate(18deg);background:linear-gradient(rgba(143,220,194,.5),rgba(143,220,194,0))}
@@ -137,7 +141,7 @@ ch:[["Em ơi, cho tôi một bát phở bò","Yo, one bowl of beef phở for me"
 b:["Đầu Bếp Ớt Lửa","The Fire-Chili Chef","#ff9a8a"],
 r:{d:[["Nhân viên","Anh chị đi mấy người ạ? Có đặt bàn trước không ạ?","How many of you? Did you book a table?"],["Dép","Hai người. Bọn anh không đặt trước, vì định đi ăn chỗ khác nhưng hết chỗ rồi.","Two. We didn't book, because we planned to eat somewhere else but it was full."],["Nhân viên","Dạ không sao, anh chị đợi khoảng mười phút nhé.","No problem, please wait about ten minutes."],["Toanh","Anh ơi, hôm nay ăn ramen hay ăn lẩu?","Ramen or hotpot today?"],["Dép","Trời lạnh nên ăn ramen cho ấm bụng. Em gọi giúp anh một bát ít cay nhé.","It's cold, so ramen to warm the belly. Order me one that's less spicy, please."],["Toanh","Em ơi, cho chị hai bát ramen, một bát ít cay, một bát bình thường.","Two ramen please, one less spicy, one normal."],["Nhân viên","Dạ vâng. Anh chị dùng thêm đồ uống gì không ạ?","Sure. Anything to drink?"],["Dép","Cho anh một cốc trà nóng. Cảm ơn em.","A hot tea for me. Thank you."]],
 q:[["Why didn't they book a table?",["They planned to eat somewhere else","The restaurant takes no bookings","They forgot","They wanted takeaway"]],["Why does Dép choose ramen?",["It's cold and ramen warms you up","It's cheaper","Toanh wants it","Hotpot is sold out"]],["What does Dép drink?",["Hot tea","Iced tea","Beer","Coffee"]]],
-g:{h:"Because … so …: vì … nên …",p:"vì gives the reason, nên the result. You can use just one: “Trời lạnh nên ăn ramen.” cho + adjective = so that it's … (cho ấm bụng = to warm the belly).",x:[["Vì hết chỗ nên bọn anh đợi.","Because it was full, we waited."],["Trời mưa nên tôi ở nhà.","It's raining, so I'm staying home."],["Ăn nhiều cho khỏe.","Eat a lot to be strong."]]}}},
+g:{h:"Because … so …: vì … nên …",p:"vì gives the reason, nên the result. You can use just one: “Trời lạnh nên ăn ramen.” cho + adjective = so that it's … (cho ấm bụng = to warm the belly).",x:[["Vì hết chỗ nên bọn anh đợi.","Because it was full, we waited."],["Trời mưa nên tôi ở nhà.","It's raining, so I'm staying home."],["Ăn nhiều cho khỏe.","Eat well to stay healthy."]]}}},
 {t:"Nhà mình",en:"Home & Neighbours",place:"Nhà J&T",
 v:[["em bé Dép","baby Dép (pet name)"],["dốt nhỉ","silly, huh? (playful tease)"],["con heo béo","fat piggy (loving tease)"],["đồ hâm","you nutter (playful)"],["đồ điên","you're crazy! (playful)"],["meo meo","meow meow"],["thích nhỉ","nice, isn't it? / love it"],["đi chơi đi","let's go out!"],["anh yêu em","I love you (husband to wife)"],["em yêu anh","I love you (wife to husband)"],["đói quá","so hungry"],["buồn ngủ","sleepy"]],
 d:[["Toanh","Em bé Dép ơi, đi chơi đi!","Baby Dép, let's go out!"],["Dép","Đi đâu? Anh buồn ngủ quá.","Where? I'm so sleepy."],["Toanh","Đồ hâm! Đi ăn ramen nhé?","You nutter! Shall we go for ramen?"],["Dép","Ramen à? Thích nhỉ! Anh đói quá.","Ramen? Love it! I'm so hungry."],["Toanh","Con heo béo! Meo meo.","Fat piggy! Meow meow."],["Dép","Anh yêu em.","I love you."]],
@@ -259,12 +263,12 @@ r:{d:[["Hàng xóm","Chị nghe bà chủ nhà bảo là anh chị từ Hà Nộ
 q:[["When is the morning market?",["Every Saturday","Every day","Sundays","Once a month"]],["What does Dép want to do?",["Start a small martial arts class for kids","Sell seafood","Open a café","Rent a bigger house"]],["What will the neighbour do?",["Ask the neighbourhood head","Lend her house","Teach with him","Find students online"]]],
 g:{h:"Reported speech: bảo là, nói là",p:"Someone + bảo (là) / nói (là) + what they said. “Để chị …” = let me … for you. “… nào cũng” = every … (thứ bảy nào cũng = every Saturday).",x:[["Bà ấy bảo là anh chị mới chuyển đến.","She said you'd just moved in."],["Chị bảo ông ấy là em dạy miễn phí.","Tell him I'll teach for free."],["Ngày nào cũng có chợ.","There's a market every day."]]}}}];
 const SOON=[];
-const TIPS=["Train your spirits first, then hit the boss.","Play the scene twice without English. Ears first!","Say every word out loud. Your mouth needs training too.","Ten minutes every evening beats one hour on Sunday.","Stuck on tones? Go to the Dojo and build a combo.","Fast Ears in the Dojo trains you for real street speed."];
+const TIPS=["Hear something that sounds off? Tap 🚩 right after it plays. Toanh will fix it.","Train your spirits first, then hit the boss.","Play the scene twice without English. Ears first!","Say every word out loud. Your mouth needs training too.","Ten minutes every evening beats one hour on Sunday.","Stuck on tones? Go to the Dojo and build a combo.","Fast Ears in the Dojo trains you for real street speed."];
 const RK={streak:"day streak",xp:"XP",boss:"bosses beaten"};
 const TONES=[["ngang","Flat Blade","M5 20 L55 20"],["sắc","Rising Tiger","M5 32 L55 6"],["huyền","Falling Leaf","M5 16 L55 32"],["hỏi","Hook Kick","M5 14 Q28 40 55 20"],["ngã","Broken Wave","M5 20 L26 26 M32 16 L55 4"],["nặng","Stone Drop","M5 18 L38 34"]];
 const BELTS=[[0,"White belt","#f4f4f4"],[100,"Yellow belt","#ffd23f"],[250,"Orange belt","#ff9a3c"],[500,"Green belt","#3bbf6a"],[900,"Blue belt","#9fc4ff"],[1500,"Brown belt","#d9b08c"],[2500,"Black belt","#111"]];
 const K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
-const base={cards:{},days:[],done:[],rate:.85,cnt:{},xp:0,boss:{},caught:{},mute:false,dojoBest:0,rewards:null,lvl2:false,free:false};
+const base={cards:{},days:[],done:[],rate:.85,cnt:{},xp:0,boss:{},caught:{},mute:false,dojoBest:0,rewards:null,lvl2:false,free:false,flags:[]};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
 let S=Object.assign({},base,ld());
 if(!S.ver){const M={0:0,2:1,5:2,1:3,6:4},rm=o=>{const n={};for(const k in o){const [a,b]=k.split("-");if(M[a]!==undefined)n[M[a]+"-"+b]=o[k]}return n};S.cards=rm(S.cards||{});S.caught=rm(S.caught||{});S.done=(S.done||[]).filter(x=>M[x]!==undefined).map(x=>M[x]);const nb={};for(const k in (S.boss||{}))if(M[k]!==undefined)nb[M[k]]=1;S.boss=nb;S.ver=2;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -299,15 +303,24 @@ let VV=null;const hasTTS="speechSynthesis" in window;
 function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));VV=vs.find(v=>/google/i.test(v.name))||vs[0]||null}
 if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function utt(t,slow){const u=new SpeechSynthesisUtterance(t);u.lang="vi-VN";if(VV)u.voice=VV;u.rate=slow?.75:S.rate;return u}
-let LOC={},LOCB={},REM={},SR=null,ST={i:0};
+let LOC={},LOCB={},REM={},SR=null,ST={i:0,ph:1,auto:true,fix:false},STREAM=null,SEQ=0,CUR_AU=null,LAST="";
+const normK=t=>t.trim().toLowerCase().replace(/[.!?]+$/,"");
+let FIX={};try{FIX=JSON.parse(localStorage.getItem("vq-fix"))||{}}catch(e){}
+const saveFix=()=>{try{localStorage.setItem("vq-fix",JSON.stringify(FIX))}catch(e){}};
 const hx=w=>[...new TextEncoder().encode(w)].map(b=>b.toString(16).padStart(2,"0")).join("");
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("vq-voice",1);r.onupgradeneeded=()=>r.result.createObjectStore("rec");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function idbPut(k,v){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction("rec","readwrite"),o=tx.objectStore("rec");v===null?o.delete(k):o.put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 async function idbAll(){const d=await idb();return new Promise((res,rej)=>{const out={},c=d.transaction("rec").objectStore("rec").openCursor();c.onsuccess=()=>{const cu=c.result;if(cu){out[cu.key]=cu.value;cu.continue()}else res(out)};c.onerror=()=>rej(c.error)})}
 try{idbAll().then(o=>{LOCB=o;for(const k in o)LOC[k]=URL.createObjectURL(o[k]);if(view==="studio")render()}).catch(()=>{})}catch(e){}
 if(location.protocol==="https:")fetch("audio/index.json").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.words)return;REM=j.words;Object.values(REM).forEach(f=>fetch("audio/"+f).catch(()=>{}))}).catch(()=>{});
-function voiceSrc(t){const k=t.trim().toLowerCase().replace(/[.!?]+$/,"");return LOC[k]||(REM[hx(k)]?"audio/"+REM[hx(k)]:null)}
-function say(t,slow){const src=voiceSrc(t);if(src){if(hasTTS)speechSynthesis.cancel();const a=new Audio(src);if(slow){a.playbackRate=.85;a.preservesPitch=true}a.play().catch(()=>tts(t,slow));return}tts(t,slow)}
+function voiceSrc(t){const k=normK(t);return LOC[k]||(REM[hx(k)]?"audio/"+REM[hx(k)]:null)}
+function say(t,slow){stopSeq();lastSaid(t);const src=voiceSrc(t);if(src){if(hasTTS)speechSynthesis.cancel();const a=new Audio(src);if(slow){a.playbackRate=.85;a.preservesPitch=true}a.play().catch(()=>tts(t,slow));return}tts(t,slow)}
+function ttsOne(t,rate,cb){if(!hasTTS){cb&&cb();return}const u=utt(t);u.rate=rate;u.onend=()=>setTimeout(()=>cb&&cb(),150);u.onerror=()=>cb&&cb();speechSynthesis.speak(u)}
+function stopSeq(){SEQ++;if(CUR_AU){try{CUR_AU.pause()}catch(e){}CUR_AU=null}}
+function playSeq(a,rate=1){stopSeq();if(hasTTS)speechSynthesis.cancel();const my=SEQ;let i=0;
+const next=()=>{if(my!==SEQ||i>=a.length)return;const t=a[i++],src=voiceSrc(t);lastSaid(t);
+if(src){const au=new Audio(src);au.playbackRate=rate<1?.85:rate>1?1.1:1;au.preservesPitch=true;CUR_AU=au;let gone=0;const go_=()=>{if(gone++)return;setTimeout(next,250)};au.onended=go_;au.onerror=()=>{if(!gone){gone=1;ttsOne(t,rate,next)}};au.play().catch(()=>{if(!gone){gone=1;ttsOne(t,rate,next)}})}
+else ttsOne(t,rate,()=>{if(my===SEQ)next()})};next()}
 function tts(t,slow){if(!hasTTS)return;speechSynthesis.cancel();if(!/\s/.test(t.trim())&&!/[.!?]$/.test(t))t=t+".";speechSynthesis.speak(utt(t,slow))}
 const spk=(t,lab="▶",slow)=>`<button data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="Play ${esc(t)}">${lab}</button>`;
 /* progress */
@@ -369,8 +382,8 @@ function oops(){const a=$("#app");a.classList.remove("wob");void a.offsetWidth;a
 /* state */
 let CH=null,RT=null,TS=null,view="map",cur=0,sub="learn",rq=[],rshow=false,B=null,DJ=null,FE=null,BR=null,rec=null,spIdx=0,chantI=-1;
 const open=i=>S.free||i===0||S.done.includes(i-1)||!!S.boss[i-1];
-function go(v){stopAll();view=v;if(v==="train"){rq=shuf(due().map(c=>c.id));rshow=false}if(v==="dojo"){DJ=null;FE=null}if(v==="test")TS=null;render();scrollTo(0,0)}
-function stopAll(){beatOff();BR=null;chantI=-1;if(CH){if(CH.mr&&CH.mr.state==="recording")CH.mr.stop();CH.on=false;$("#stg")&&$("#stg").classList.remove("live")}if(hasTTS)speechSynthesis.cancel()}
+function go(v){stopAll();{const f=document.getElementById("flag");if(f)f.classList.add("hide")}if(v!=="studio"&&STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null}view=v;if(v==="train"){rq=shuf(due().map(c=>c.id));rshow=false}if(v==="dojo"){DJ=null;FE=null}if(v==="test")TS=null;render();scrollTo(0,0)}
+function stopAll(){stopSeq();beatOff();BR=null;chantI=-1;if(CH){if(CH.mr&&CH.mr.state==="recording")CH.mr.stop();CH.on=false;$("#stg")&&$("#stg").classList.remove("live")}if(hasTTS)speechSynthesis.cancel()}
 /* views */
 function map(){const n=L.length+SOON.length,H=n*118+130,pts=[...Array(n)].map((_,i)=>[i%2?250:110,104+i*118+(i>=5?44:0)]);
 let p=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<n;i++){const a=pts[i-1],b=pts[i];p+=` C${a[0]} ${a[1]+74} ${b[0]} ${b[1]-74} ${b[0]} ${b[1]}`}
@@ -419,7 +432,7 @@ return `<div class="arena" id="arena" style="--bc:${l.b[2]}"><svg class="spark" 
 <div class="hp" style="margin:8px 0" aria-label="Boss health"><i style="width:${B.hp/B.max*100}%"></i></div><div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:nowrap"><div style="width:76px">${dep(an?(B.ans===q.ok?"happy":"sad"):"neutral",76)}</div><div class="boss" id="bsp">${spirit(l.b[0],l.b[2],{angry:1})}</div><div style="width:76px"></div></div></div>
 <div class="card center"><p class="tag">${esc(q.prompt)}</p>${q.audio?`<button class="go" data-say="${esc(q.audio)}" ${q.slow?'data-slow="1"':""} style="min-width:150px">▶ Hear it</button>`:`<div class="vi" style="font-size:22px">${esc(q.show)}</div>`}
 ${an?`<p class="vi" style="margin:10px 0 0">${esc(q.reveal)}</p>${react(B.ans===q.ok)}`:""}<div class="opts">${q.opts.map((o,i)=>`<button data-b="${i}" ${an?"disabled":""} class="${!an?"":i===q.ok?"ok":i===B.ans?"no":""}">${esc(o)}</button>`).join("")}</div>${an?`<button class="gold" id="bnext" style="margin-top:12px;width:100%">Next ›</button>`:""}</div>`}
-function speakLines(a,rate){if(!hasTTS)return;speechSynthesis.cancel();a.forEach(x=>{const u=utt(x);u.rate=rate;speechSynthesis.speak(u)})}
+function speakLines(a,rate){playSeq(a,rate)}
 function realV(){const l=L[cur],r=l.r;if(!RT)RT={o:r.q.map(q=>shuf(q[1])),a:r.q.map(()=>null),txt:false};
 const nOk=RT.a.filter((x,i)=>x!==null&&RT.o[i][x]===r.q[i][1][0]).length,all=RT.a.every(x=>x!==null);
 return `<div class="card"><h3 style="margin-top:0">Real talk · ${esc(l.place)}</h3><p class="tag">Natural speed, longer sentences. Listen twice with the text hidden, answer the questions, then check the text.</p><div class="row" style="margin-bottom:6px"><button class="go" id="rtplay">▶ Natural speed</button><button id="rtslow">▶ A bit slower</button><button id="rttxt">${RT.txt?"Hide text":"Show text"}</button><button id="rtstop">■</button></div>
@@ -431,7 +444,7 @@ ${all?`<p class="center"><b>${nOk}/3 right.</b> ${nOk===3?"Sharp ears, Dép!":"T
 function tsNew(){const qs=[];for(let i=0;i<5;i++){const l=L[i],w=pick(l.v),o=shuf([w,...shuf(l.v.filter(x=>x!==w)).slice(0,3)]);qs.push({prompt:"What does this word mean?",audio:w[0],opts:o.map(x=>x[1]),ok:o.indexOf(w),reveal:w[0]+" = "+w[1]});
 const pl=l.r.d,y=pick(pl),p=shuf([y,...shuf(pl.filter(x=>x!==y)).slice(0,3)]);qs.push({prompt:"What did they say? (natural speed)",audio:y[1],opts:p.map(x=>x[2]),ok:p.indexOf(y),reveal:y[1]})}
 TS={qs:shuf(qs),i:0,c:0,ans:null,end:false};setTimeout(()=>tsSay(),300)}
-function tsSay(){const q=TS&&TS.qs[TS.i];if(!q)return;if(q.audio.includes(" ")&&hasTTS){speechSynthesis.cancel();const u=utt(q.audio);u.rate=1;speechSynthesis.speak(u)}else say(q.audio)}
+function tsSay(){const q=TS&&TS.qs[TS.i];if(!q)return;if(q.audio.includes(" "))playSeq([q.audio],1);else say(q.audio)}
 function tsPass(){for(let i=0;i<5;i++){addLesson(i);L[i].v.forEach((w,j)=>{const c=S.cards[i+"-"+j];if(c.b<3){c.b=3;c.due=dn()+4}});if(!S.done.includes(i))S.done.push(i)}S.lvl2=true;save();gain(150)}
 function test(){const pass=7;
 if(!TS)return `<button data-go="map">‹ Map</button><div class="card center pop" style="margin-top:12px"><div class="hero bob" style="justify-content:center">${dep("happy",90)}<span style="margin-left:-14px">${hamster("happy",50)}</span></div><h2>Skip the basics</h2><p>10 listening questions from the Hanoi Line: words and real-speed sentences. Get <b>${pass} or more</b> right and Tuyến Hà Nội opens up, so you can ride straight to Tả Van. Every station then starts on <b>Real talk</b>.</p><p class="tag">The basics stay in each station if you want to review. No pressure: you can retake it any time.</p><button class="gold" id="tsgo" style="min-width:160px">Start test</button></div>`;
@@ -469,7 +482,7 @@ if(s>=total){const fin=CH;fin.on=false;beatOff();if(fin.mr&&fin.mr.state==="reco
 if(fin.mode==="flow"){const exp=l.ch.length*8;fin.m=Math.max(0,exp-fin.p-fin.g);fin.res={p:fin.p,g:fin.g,m:fin.m};gain(5+Math.round((fin.p*2+fin.g)/3));(fin.p>=20?(sfx.win(),confetti()):sfx.lvl())}else gain(fin.mode==="mine"?15:5);
 fin.line=-1;render();return}
 const t=s-16,li=t>>5,k=(t%32)>>1;if(t%2)return;
-if(li!==CH.line){CH.line=li;CH.word=0;if(mode==="listen"&&hasTTS){speechSynthesis.cancel();const u=utt(l.ch[li][0]);u.rate=1.15;speechSynthesis.speak(u)}}
+if(li!==CH.line){CH.line=li;CH.word=0;if(mode==="listen")playSeq([l.ch[li][0]],1.15)}
 else CH.word=k;karaUp()})}
 function flowTap(){if(!CH||CH.mode!=="flow"||!CH.on)return;const lat=AC?((AC.outputLatency||AC.baseLatency||0)*1000):0,t=performance.now()-beatT0-16*beatSt-lat,q=beatSt*4;if(t<-q/2)return;
 const n=Math.round(t/q),err=Math.abs(t-n*q),j=$("#judge");if(CH.hit[n]){if(j)j.textContent="One tap per beat!";return}
@@ -489,7 +502,7 @@ return `<p class="tag">${rq.length} left · power ${"★".repeat(Math.min(s.b,5)
 ${rshow?`<p class="vi" style="font-size:22px;margin:14px 0 4px">${esc(c.en)}</p><p class="tag">Did you know it?</p><div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="no" data-g="0">Missed</button><button class="tl" data-g="1">Got it</button><button class="gold" data-g="2">Easy</button></div>`:`<p class="tag">Say the meaning out loud, then reveal.</p><button class="go" id="show" style="width:100%">Reveal</button>`}</div>`}
 const toneOf=s=>{const n=s.normalize("NFD");return n.includes("́")?1:n.includes("̀")?2:n.includes("̉")?3:n.includes("̃")?4:n.includes("̣")?5:0};
 const DW=[["ma","ghost"],["cơm","rice, meal"],["xe","vehicle"],["đi","to go"],["ăn","to eat"],["anh","older brother"],["em","younger sibling"],["cay","spicy"],["xa","far"],["mua","to buy"],["hai","two"],
-["má","mum, cheek"],["cá","fish"],["đá","to kick, ice"],["gió","wind"],["bánh","cake"],["nước","water"],["sáu","six"],["tối","evening"],["bốn","four"],["cháu","grandchild"],
+["má","cheek (mum in the South)"],["cá","fish"],["đá","to kick, ice"],["gió","wind"],["bánh","cake"],["nước","water"],["sáu","six"],["tối","evening"],["bốn","four"],["cháu","grandchild"],
 ["mà","but"],["bà","grandmother"],["gà","chicken"],["nhà","house"],["làm","to work"],["về","to return"],["mèo","cat"],["trà","tea"],["bàn","table"],["giờ","hour"],
 ["mả","grave"],["phở","phở"],["hỏi","to ask"],["nhỏ","small"],["biển","sea"],["cửa","door"],["ở","to live, at"],["bảy","seven"],["đỏ","red"],["khỏe","healthy"],
 ["mã","horse, code"],["sữa","milk"],["nghĩ","to think"],["bão","storm"],["vẫn","still"],["mỗi","each"],["cũng","also"],["võ","martial arts"],["đã","already (past)"],["sẽ","will"],
@@ -506,7 +519,7 @@ function feView(){const an=FE.ans!==null;
 return `<div class="card center"><h2>Fast Ears</h2><p class="tag">Score ${FE.c}/${FE.n} · ${FE.combo} in a row</p><div class="row" style="justify-content:center"><button class="go" id="fep" style="min-height:56px">▶ Play (fast)</button>${spk(FE.w[1],"Slow replay",1)}</div>
 ${an?`<p class="vi" style="margin:12px 0 0">${esc(FE.w[1])}</p>${react(FE.ans===FE.ok)}`:""}<div class="opts" style="grid-template-columns:minmax(0,1fr)">${FE.opts.map((o,i)=>`<button data-fe="${i}" ${an?"disabled":""} class="${!an?"":i===FE.ok?"ok":i===FE.ans?"no":""}">${esc(o[2])}</button>`).join("")}</div>
 <div class="row" style="justify-content:center;margin-top:12px">${an?`<button class="gold" id="fen">Next ›</button>`:""}<button id="fex">Back to dojo</button></div></div>`}
-function sayFast(t){if(!hasTTS)return;speechSynthesis.cancel();const u=utt(t);u.rate=1.1;speechSynthesis.speak(u)}
+function sayFast(t){playSeq([t],1.1)}
 function feNew(){const pool=L.filter((l,i)=>open(i)).flatMap(l=>l.d),w=pick(pool),o=shuf([w,...shuf(pool.filter(x=>x[2]!==w[2])).slice(0,3)]);
 FE={w,opts:o,ok:o.indexOf(w),ans:null,n:FE?FE.n:0,c:FE?FE.c:0,combo:FE?FE.combo:0};setTimeout(()=>sayFast(w[1]),250)}
 function djNew(){const e=pick(DW),w=e[0];DJ={w,m:e[1],t:toneOf(w),ans:null,combo:DJ?DJ.combo:0};setTimeout(()=>say(w,1),250)}
@@ -520,21 +533,35 @@ ${S.rewards.map((r,i)=>{const p=rwProg(r),ok=p>=r.n;return `<div class="line" st
 <details style="margin-top:10px"><summary>Add a reward (for Toanh)</summary><div class="row" style="margin-top:8px"><input id="rt" placeholder="e.g. Ramen at Ichibanken" style="flex:1 1 200px"><input id="rn" type="number" min="1" value="7" style="width:84px" aria-label="Goal"><select id="rk" aria-label="Goal type"><option value="streak">day streak</option><option value="xp">XP</option><option value="boss">bosses beaten</option></select><button class="go" id="radd">Add</button></div></details></div>
 <div class="card"><h3 style="margin-top:0">Level</h3><p class="tag">Level 2 opens every station on Real talk (natural-speed dialogues, longer sentences, more grammar). Basics stay in each station for review.</p><div class="row"><button id="lv2" class="${S.lvl2?"go":""}">${S.lvl2?"Level 2: on ✓":"Level 2: off"}</button><button id="free" class="${S.free?"go":""}">${S.free?"All stations open ✓":"Open all stations"}</button><button class="tl" data-go="test">Placement test</button></div></div>
 <div class="card"><h3 style="margin-top:0">Sound and speech</h3><p class="tag">${vmsg}</p><div class="row"><label for="rate">Speed</label><select id="rate"><option value="0.6">Slow</option><option value="0.85">Normal</option><option value="1">Natural</option></select>${spk("Xin chào, tôi tên là Jeff.","▶ Test voice")}<button id="mute">${S.mute?"Sound effects: off":"Sound effects: on"}</button></div></div>
-<div class="card"><h3 style="margin-top:0">Voice studio (for Toanh)</h3><p class="tag">Record the Dojo words in a real Northern voice. Recorded words play instead of the robot voice.</p><button class="gold" data-go="studio">Open voice studio</button></div>
+<div class="card"><h3 style="margin-top:0">🚩 Sounds wrong?</h3><p class="tag">Toanh is checking every word and sentence and recording them in her own voice. Until then some lines use a robot voice, which can get tones wrong. If anything you hear sounds strange, tap the <b>🚩 Sounds wrong?</b> button that pops up right after it plays. Then send your list to Toanh here, and she'll get it fixed.</p>${(S.flags||[]).length?`<ul style="margin:6px 0 10px;padding-left:20px">${S.flags.map(f=>`<li class="vi">${esc(f.t)}</li>`).join("")}</ul><div class="row"><button class="go" id="flsend">Send to Toanh</button><button id="flclr">Clear list</button></div>`:"<p class=tag><i>Nothing flagged yet.</i></p>"}<p id="flmsg" class="tag"></p></div>
+<div class="card"><h3 style="margin-top:0">Review & record (for Toanh)</h3><p class="tag">Check every word and sentence and record it in your own Northern voice. Recorded lines play instead of the robot voice everywhere in the app.</p><button class="gold" data-go="studio">Open studio</button></div>
 <div class="card"><details><summary>Progress backup</summary><p class="tag">Progress lives in this browser. Copy the code to keep it safe, paste it back on a new phone.</p><textarea id="bk" rows="3" style="width:100%;font-size:14px"></textarea><div class="row"><button id="bkc">Show my code</button><button id="bkr">Load pasted code</button></div><p id="bkm" class="tag"></p></details></div>`}
-function studio(){const w=DW[ST.i],has=!!LOC[w[0]],n=DW.filter(x=>LOC[x[0]]).length;
-return `<button data-go="me">‹ Back</button><div class="card center" style="margin-top:12px"><h2>Voice studio</h2><p class="tag">For Toanh: record each Dojo word in your own Northern voice. Quiet room, phone about 20 cm away, say the word once, clearly. ${n}/${DW.length} done.</p>
-<div class="big">${esc(w[0])}</div><p class="en">${esc(w[1])} · ${TONES[toneOf(w[0])][0]}</p>
-<div class="row" style="justify-content:center"><button id="srec" class="go" style="min-width:150px;min-height:56px">${SR?"■ Stop":"● Record"}</button><button id="splay" ${has?"":"disabled"}>▶ Play</button><button id="sdel" ${has?"":"disabled"}>Delete</button></div><p id="smsg" class="tag">${has?"Recorded ✓ Happy with it? Tap Next.":"Not recorded yet."}</p>
-<div class="row" style="justify-content:center"><button id="sprev">‹ Prev</button><button class="gold" id="snext" style="min-width:140px">Next ›</button></div></div>
-<div class="card"><div class="row" style="gap:6px">${DW.map((x,i)=>`<button data-si="${i}" style="min-width:48px;padding:4px 8px;${i===ST.i?"outline:3px solid var(--coral);":""}" class="${LOC[x[0]]?"ok":""}">${esc(x[0])}</button>`).join("")}</div></div>
-<div class="card"><h3 style="margin-top:0">Send your voice to Dép</h3><p class="tag">When you're done, save the file, then send it to Claude in the chat. Claude adds it to the app so Dép's phone gets your voice.</p><div class="row"><button class="go" id="sexp" ${n?"":"disabled"}>Save file</button><button id="sshare" ${n?"":"disabled"}>Share file</button></div><p id="semsg" class="tag"></p></div>`}
-async function studioRec(){const w=DW[ST.i][0],m=$("#smsg");if(SR){SR.mr.stop();return}
-try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}),ch=[],mr=new MediaRecorder(st);SR={mr};mr.ondataavailable=e=>ch.push(e.data);
-mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());SR=null;const b=new Blob(ch,{type:mr.mimeType||"audio/webm"});try{await idbPut(w,b)}catch(e){}LOCB[w]=b;if(LOC[w])URL.revokeObjectURL(LOC[w]);LOC[w]=URL.createObjectURL(b);render();new Audio(LOC[w]).play().catch(()=>{})};
-mr.start();render();$("#smsg").textContent="Recording… say “"+w+"” now.";setTimeout(()=>{if(SR&&SR.mr===mr)mr.stop()},3000)}catch(e){SR=null;m.textContent="Microphone blocked. Allow the microphone for this app in Chrome, then try again."}}
+const NOTE={"năm mươi nghìn à? đắt quá, bớt đi liền":"“liền” sounds a bit Southern; Hanoi people say “ngay”. Kept for the rhyme with “tiền”. Fix it if it sounds wrong to you.","một trăm hai mươi nghìn một bó, anh ạ. sen hồ tây thơm nhất hà nội đấy":"The seller calls Dép “anh”, while Dép calls himself “em” with her. Common at markets, but check it sounds natural.","anh nói tiếng việt giỏi thế! anh sống ở hà nội được bao lâu rồi":"Ông Bình calls Dép “anh” and Dép answers as “cháu”. Natural for an old man and a younger foreigner? Fix if not."};
+const IT={};
+function items(ph){if(IT[ph])return IT[ph];const o=[],seen=new Set(),add=(t,en,src)=>{const k=normK(t);if(!k||seen.has(k))return;seen.add(k);o.push([t,en,src,k])};
+if(ph===1)DW.forEach(w=>add(w[0],w[1],"Dojo word"));
+const st=ph===1?[0,1,2,3,4]:[5,6,7,8,9,10,11,12,13];
+st.forEach(i=>{const l=L[i],p="Station "+(i+1)+" · "+l.place;l.v.forEach(x=>add(x[0],x[1],p+" · word"));l.tg.flat().forEach(x=>add(x[0],x[1],p+" · tone move"));l.d.forEach(x=>add(x[1],x[2],p+" · scene"));l.g.x.forEach(x=>add(x[0],x[1],p+" · scroll"));l.r.d.forEach(x=>add(x[1],x[2],p+" · real talk"));l.r.g.x.forEach(x=>add(x[0],x[1],p+" · level-up scroll"));l.ch.forEach(x=>add(x[0],x[1],p+" · rap"))});
+return IT[ph]=o}
+function studio(){const it=items(ST.ph),n=it.length;ST.i=Math.max(0,Math.min(ST.i,n-1));const w=it[ST.i],k=w[3],has=!!LOC[k],done=it.filter(x=>LOC[x[3]]).length,fx=FIX[k],txt=fx||w[0],long=txt.length>14,left=it.filter(x=>!LOC[x[3]]).reduce((a,x)=>a+(x[0].length>14?20:8),0);
+return `<button data-go="me">‹ Back</button>
+<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Review & record</h2><select id="sph" aria-label="Part"><option value="1" ${ST.ph===1?"selected":""}>Part 1 · Hanoi + Dojo</option><option value="2" ${ST.ph===2?"selected":""}>Part 2 · Across Vietnam</option></select></div>
+<p class="tag" style="margin-bottom:4px">For Toanh: <b>${done}/${n}</b> recorded · ${Object.keys(FIX).length} text fixes · about ${Math.ceil(left/60)} min left. Recordings stay on this phone, so stop any time.</p><div class="xpb" style="background:var(--soft);height:10px"><i style="width:${done/n*100}%;background:var(--mint,#8fdcc2)"></i></div></div>
+<div class="card center"><p class="tag">${ST.i+1}/${n} · ${esc(w[2])}</p><div class="${long?"sbig":"big"}">${esc(txt)}</div>${fx?`<p class="tag">Your fix. Was: ${esc(w[0])}</p>`:""}<p class="en">${esc(w[1])}</p>${NOTE[k]?`<p class="note">⚠ Claude's question: ${esc(NOTE[k])}</p>`:""}
+<button id="srec" class="go srec">${SR?"■ Stop":has?"● Record again":"● Record"}</button>
+<div class="row" style="justify-content:center"><button id="splay" ${has?"":"disabled"}>▶ Mine</button><button id="srobot">▶ Robot</button><button id="sfix">✎ Fix text</button><button id="sdel" ${has?"":"disabled"}>Delete</button></div>
+${ST.fix?`<div class="row" style="margin-top:8px"><input id="sfixt" value="${esc(txt)}" style="flex:1 1 220px" aria-label="Correct text"><button class="go" id="sfixok">Save fix</button><button id="sfixx">Cancel</button></div><p class="tag">Type the correct Vietnamese, save, then record the corrected version.</p>`:""}
+<p id="smsg" class="tag">${has?"Recorded ✓":"Text wrong or unnatural? Tap ✎ Fix text first. Otherwise read it once at normal speed."}</p>
+<div class="row" style="justify-content:center"><button id="sprev">‹ Prev</button><button class="gold" id="snext">Next ›</button><button id="sjump">Next unrecorded »</button></div>
+<label class="tag" style="display:block;margin-top:8px"><input type="checkbox" id="sauto" ${ST.auto?"checked":""}> Auto: after Stop, play it back and move to the next line</label></div>
+<div class="card"><h3 style="margin-top:0">Send to Claude</h3><p class="tag">After each session: Save file (or Share), then send it to Claude in the chat. Claude checks your fixes and puts your voice into the app for Dép.</p><div class="row"><button class="go" id="sexp" ${Object.keys(LOCB).length||Object.keys(FIX).length?"":"disabled"}>Save file</button><button id="sshare" ${Object.keys(LOCB).length||Object.keys(FIX).length?"":"disabled"}>Share file</button></div><p id="semsg" class="tag"></p></div>`}
+async function studioRec(){const it=items(ST.ph),w=it[ST.i],k=w[3],m=$("#smsg");if(SR){SR.mr.stop();return}
+try{if(!STREAM||STREAM.getTracks().every(t=>t.readyState==="ended"))STREAM=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});const ch=[],mr=new MediaRecorder(STREAM);SR={mr};mr.ondataavailable=e=>ch.push(e.data);
+mr.onstop=async()=>{SR=null;const b=new Blob(ch,{type:mr.mimeType||"audio/webm"});try{await idbPut(k,b)}catch(e){}LOCB[k]=b;if(LOC[k])URL.revokeObjectURL(LOC[k]);LOC[k]=URL.createObjectURL(b);render();
+const a=new Audio(LOC[k]);a.onended=()=>{if(ST.auto&&view==="studio"&&!SR&&items(ST.ph)[ST.i]&&items(ST.ph)[ST.i][3]===k&&ST.i<it.length-1){ST.i++;ST.fix=false;render()}};a.play().catch(()=>{})};
+mr.start();render();$("#smsg").textContent="Recording… tap Stop when you finish.";const max=(FIX[k]||w[0]).length>14?15000:4000;setTimeout(()=>{if(SR&&SR.mr===mr)mr.stop()},max)}catch(e){SR=null;if(m)m.textContent="Microphone blocked. Allow the microphone for this app in Chrome, then try again."}}
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(b)});
-async function voiceFile(type){const o={app:"viet-quest-voice",v:1,words:{}};for(const x of DW){const b=LOCB[x[0]];if(b)o.words[x[0]]={type:b.type,data:await b64(b)}}return new File([JSON.stringify(o)],type==="text/plain"?"viet-quest-voice.txt":"viet-quest-voice.json",{type})}
+async function voiceFile(type){const o={app:"viet-quest-voice",v:2,words:{},fix:FIX};for(const key in LOCB){const b=LOCB[key];if(b)o.words[key]={type:b.type,data:await b64(b)}}return new File([JSON.stringify(o)],type==="text/plain"?"viet-quest-voice.txt":"viet-quest-voice.json",{type})}
 function render(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===view||(view==="stage"&&b.dataset.v==="map")||(view==="studio"&&b.dataset.v==="me"))));
 app.innerHTML={map,stage,train,dojo,spirits,me,studio,test}[view]();const r=$("#rate");if(r)r.value=String(S.rate);hud()}
 function openStage(i){stopAll();cur=i;view="stage";sub=S.lvl2?"real":"learn";RT=null;CH=null;B=null;rec=null;spIdx=0;render();scrollTo(0,0)}
@@ -546,7 +573,7 @@ if(withVoice&&hasTTS){const u=utt(line[0]);u.onend=()=>setTimeout(nextLine,350);
 setTimeout(nextLine,bar)}
 /* events */
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ac();go(b.dataset.v)}});
-app.addEventListener("change",e=>{if(e.target.id==="rate"){S.rate=+e.target.value;save()}if(e.target.id==="phs"){spIdx=+e.target.value;rec=null;render()}
+app.addEventListener("change",e=>{if(e.target.id==="rate"){S.rate=+e.target.value;save()}if(e.target.id==="phs"){spIdx=+e.target.value;rec=null;render()}if(e.target.id==="sph"){ST.ph=+e.target.value;ST.i=0;ST.fix=false;render()}if(e.target.id==="sauto"){ST.auto=e.target.checked}
 if(e.target.id==="fi"&&e.target.files[0]){const a=$("#au");a.src=URL.createObjectURL(e.target.files[0]);a.classList.remove("hide");a.controls=true;gain(5)}});
 app.addEventListener("pointerdown",e=>{if(e.target.closest("#tap")){e.preventDefault();flowTap()}});
 app.addEventListener("keydown",e=>{const g=e.target.closest("[data-st]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openStage(+g.dataset.st)}});
@@ -558,7 +585,6 @@ if(d.sub){stopAll();sub=d.sub;B=null;render();return}
 if(d.demo!==undefined){say(["ma","má","mà","mả","mã","mạ"][+d.demo],1);return}
 if(d.br!==undefined&&BR&&BR.ans===null){BR.ans=+d.br;const ok=BR.ans===BR.q.ok;if(ok){BR.ok++;sfx.ok();gain(Date.now()-BR.t0<8000?8:4)}else sfx.no();render();ok?confetti():oops();if(hasTTS){speechSynthesis.cancel();speechSynthesis.speak(utt(BR.q.line))}return}
 if(d.fe!==undefined&&FE&&FE.ans===null){FE.ans=+d.fe;FE.n++;const ok=FE.ans===FE.ok;if(ok){FE.c++;FE.combo++;sfx.ok();gain(10)}else{FE.combo=0;sfx.no()}render();ok?confetti():oops();return}
-if(d.si!==undefined){ST.i=+d.si;render();return}
 if(d.rq!==undefined&&RT){const [qi,oi]=d.rq.split("-").map(Number);if(RT.a[qi]!==null)return;RT.a[qi]=oi;const ok=RT.o[qi][oi]===L[cur].r.q[qi][1][0];ok?(sfx.ok(),gain(10)):sfx.no();render();ok?confetti():oops();return}
 if(d.ta!==undefined&&TS&&TS.ans===null){TS.ans=+d.ta;const ok=TS.ans===TS.qs[TS.i].ok;if(ok){TS.c++;sfx.ok()}else sfx.no();render();ok?confetti():oops();return}
 if(d.rg!==undefined){S.rewards[+d.rg].got=1;save();sfx.win();render();return}
@@ -579,7 +605,7 @@ case"lv2":S.lvl2=!S.lvl2;save();render();break;case"free":S.free=!S.free;save();
 case"show":rshow=true;say(allCards().find(x=>x.id===rq[0]).vi);render();break;
 case"fin":if(!S.done.includes(cur)){S.done.push(cur);sfx.lvl();gain(50);toast("Lesson complete! Boss unlocked.")}sub="chant";render();scrollTo(0,0);break;
 case"tgl":document.querySelectorAll(".tr").forEach(x=>x.classList.toggle("hide"));b.textContent=b.textContent.startsWith("Hide")?"Show English":"Hide English";break;
-case"playall":if(hasTTS){speechSynthesis.cancel();L[cur].d.forEach(x=>speechSynthesis.speak(utt(x[1])))}break;
+case"playall":playSeq(L[cur].d.map(x=>x[1]),S.rate);break;
 case"rpl":rapGo("listen");break;case"rmine":rapGo("mine");break;case"rflow":rapGo("flow");break;case"chstop":stopAll();render();break;case"rmy":if(CH&&CH.url)new Audio(CH.url).play().catch(()=>{});break;
 case"fight":B={hp:8,max:8,hearts:3,combo:0,ans:null,end:null};bossQ();render();break;
 case"bnext":if(!B.end&&B.hp>0&&B.hearts>0){bossQ();render()}break;
@@ -587,9 +613,15 @@ case"djgo":case"djn":djNew();render();break;
 case"fego":case"fen":feNew();render();break;case"fep":sayFast(FE.w[1]);break;case"fex":FE=null;render();break;
 case"brgo":stopAll();BR={i:0,ok:0};beatOn(90);brNew();render();break;case"brn":BR.i++;brNew();render();break;case"brx":stopAll();render();break;
 case"srec":await studioRec();break;
-case"splay":{const w=DW[ST.i][0];if(LOC[w])new Audio(LOC[w]).play().catch(()=>{});break}
-case"sdel":{const w=DW[ST.i][0];try{await idbPut(w,null)}catch(e){}delete LOCB[w];if(LOC[w])URL.revokeObjectURL(LOC[w]);delete LOC[w];render();break}
-case"snext":ST.i=(ST.i+1)%DW.length;render();say(DW[ST.i][0]);break;case"sprev":ST.i=(ST.i-1+DW.length)%DW.length;render();break;
+case"splay":{const k=items(ST.ph)[ST.i][3];if(LOC[k])new Audio(LOC[k]).play().catch(()=>{});break}
+case"srobot":{const w=items(ST.ph)[ST.i];tts(FIX[w[3]]||w[0]);break}
+case"sdel":{const k=items(ST.ph)[ST.i][3];try{await idbPut(k,null)}catch(e){}delete LOCB[k];if(LOC[k])URL.revokeObjectURL(LOC[k]);delete LOC[k];render();break}
+case"snext":ST.i=Math.min(ST.i+1,items(ST.ph).length-1);ST.fix=false;render();break;case"sprev":ST.i=Math.max(0,ST.i-1);ST.fix=false;render();break;
+case"sjump":{const it=items(ST.ph),n=it.length;for(let q=1;q<=n;q++){const x=(ST.i+q)%n;if(!LOC[it[x][3]]){ST.i=x;break}}ST.fix=false;render();break}
+case"sfix":ST.fix=!ST.fix;render();break;case"sfixx":ST.fix=false;render();break;
+case"sfixok":{const w=items(ST.ph)[ST.i],v=$("#sfixt").value.trim();if(v&&v!==w[0])FIX[w[3]]=v;else delete FIX[w[3]];saveFix();ST.fix=false;render();break}
+case"flsend":{const txt="Việt Quest · sounds wrong:\n"+(S.flags||[]).map(f=>"• "+f.t).join("\n");try{if(!navigator.share)throw 0;await navigator.share({text:txt})}catch(x){try{await navigator.clipboard.writeText(txt);$("#flmsg").textContent="Copied. Paste it to Toanh in a message."}catch(y){$("#flmsg").textContent=txt}}break}
+case"flclr":S.flags=[];save();render();break;
 case"sexp":{const f=await voiceFile("application/json"),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();$("#semsg").textContent="Saved as "+f.name+" in Downloads. Now send it to Claude in the chat.";break}
 case"sshare":{const f=await voiceFile("text/plain");try{if(!navigator.canShare||!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],title:"Việt Quest voice"})}catch(e){$("#semsg").textContent="Sharing didn't work here. Use Save file instead."}break}
 case"radd":{const t=$("#rt").value.trim(),n=Math.max(1,parseInt($("#rn").value)||1);if(t){S.rewards.push({t,k:$("#rk").value,n});save();render()}break}
@@ -604,6 +636,9 @@ try{if(!navigator.mediaDevices||!window.MediaRecorder)throw 0;const st=await nav
 mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/webm"}));rec={on:false,url};gain(5);render();$("#rmsg").textContent="Recorded. Compare it with the model.";new Audio(url).play().catch(()=>{})};
 mr.start();$("#rec").textContent="■ Stop";m.textContent="Recording… go!";setTimeout(()=>{if(rec&&rec.on&&rec.mr===mr)mr.stop()},10000)}
 catch(err){rec=null;m.textContent="Microphone not available here.";$("#fb").classList.remove("hide")}}
+const FL=document.createElement("button");FL.id="flag";FL.className="flagchip hide";FL.type="button";document.body.appendChild(FL);
+FL.addEventListener("click",()=>{if(!LAST)return;S.flags=S.flags||[];if(!S.flags.some(f=>f.t===LAST))S.flags.push({t:LAST,d:dn()});save();FL.classList.add("hide");toast("Saved for Toanh 🚩 Thanks, Dép!")});
+function lastSaid(t){LAST=t;if(view==="studio")return;FL.textContent=(S.flags||[]).length?"🚩 Sounds wrong?":"🚩 Sounds wrong? Tell Toanh";FL.classList.remove("hide");clearTimeout(FL.h);FL.h=setTimeout(()=>FL.classList.add("hide"),7000)}
 render();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
