@@ -1,0 +1,402 @@
+# Việt Quest Hanoi pack. Format: vi|English|short explanation|example vi=en;;example vi=en|North vs South note
+nhé|okay? / alright? (soft ending)|Friendly particle at the end of a suggestion, promise or reminder. Makes you sound warm, not bossy.|Mai gặp nhé!=See you tomorrow, okay?;;Ăn đi nhé, kẻo nguội.=Go ahead and eat, before it gets cold.|South often says "nha" instead.
+nhỉ|isn't it? / right? (seeking agreement)|End particle when you share a feeling and expect the other person to agree. Very Hanoi.|Hôm nay lạnh nhỉ.=It's cold today, isn't it?;;Phở ở đây ngon nhỉ?=The phở here is good, right?|South says "ha" or "hen".
+à|oh? / is it? (question or surprise)|At the end of a sentence it turns it into a "so it's true that...?" question. At the start it means "oh, by the way".|Anh về rồi à?=Oh, you're back already?;;À, mai em bận.=Oh, by the way, I'm busy tomorrow.|
+ạ|(polite ending)|Add to the end of a sentence to be polite to someone older or a customer. Very important in the North.|Cháu chào bác ạ.=Hello (to an older person).;;Vâng ạ.=Yes (polite).|South uses "dạ" more, "ạ" less.
+ơi|hey (calling someone)|Put after a name or title to get someone's attention.|Em ơi, cho anh xin cốc trà đá.=Excuse me (to a waiter), a glass of iced tea please.;;Mẹ ơi!=Mum!|
+vâng|yes (polite)|The Northern polite "yes". Use with older people, at work, in shops.|Vâng, em hiểu rồi.=Yes, I understand.;;Vâng ạ, cháu cảm ơn bác.=Yes, thank you (to an older person).|South says "dạ" for yes.
+dạ|yes (polite, softer)|Polite answer or response when someone calls you. Hanoians use it too, especially young people and children.|Dạ, con đây.=Yes, I'm here (child to parent).;;Dạ vâng.=Yes, certainly.|The main polite "yes" in the South.
+ừ|yeah (casual)|Casual "yes" to friends, partner, or younger people. Rude to elders.|Ừ, đi thôi.=Yeah, let's go.;;Ừ, anh biết rồi.=Yeah, I know.|
+không|no / not; question tag|Means "no" or "not". At the end of a sentence it makes a yes/no question.|Anh có đói không?=Are you hungry?;;Không, cảm ơn.=No, thank you.|
+chứ|of course / surely|At the end: "of course" or a checking question. Shows you expect the answer.|Đi chứ!=Of course I'll go!;;Anh khỏe chứ?=You're well, I hope?|
+thôi|that's all / let's just...|"Only, just", or "stop it / enough". "Đi thôi" = let's go.|Đi thôi!=Let's go!;;Thôi, đừng khóc nữa.=Come on, stop crying.|
+đấy|there / you know (emphasis)|Northern emphasis particle at the end of a sentence; also "there, that".|Ngon đấy!=It's really good!;;Anh làm gì đấy?=What are you doing (there)?|South says "đó".
+đâu|where; not at all|As a question: where. At the end of a negative: "not at all".|Anh đi đâu đấy?=Where are you going?;;Em không mệt đâu.=I'm not tired at all.|
+mà|but; (emphasis: I told you!)|"But", or at the end of a sentence: "I told you / you know" (a bit insistent).|Em nói rồi mà!=I told you already!;;Ngon mà đắt.=Tasty but pricey.|
+cơ|(Northern emphasis: actually / really)|Very Northern end particle: insisting or correcting. "Thích cơ" = I really want it.|Em thích cái kia cơ!=I want THAT one!;;Đắt thế cơ à?=Really, that expensive?|Typical Hanoi; less used in the South.
+cơ mà|but (Northern, spoken)|Spoken Northern "but / though".|Ngon, cơ mà hơi đắt.=It's good, but a bit pricey.|
+thế|so / like that / then (Northern)|Northern word for "so, like this". "Thế à?" = Really? "Sao thế?" = What's wrong?|Sao thế?=What's wrong?;;Thế à?=Really?|South says "vậy".
+thế nào|how|Northern "how". "Thế nào rồi?" = How's it going?|Món này ăn thế nào?=How do you eat this dish?;;Hôm nay thế nào?=How was today?|South says "sao" / "thế nào" less; "vậy sao".
+sao|why / how come|"Why", or "what's wrong". Also "star".|Sao anh buồn?=Why are you sad?;;Sao rồi?=How did it go?|
+gì|what|Question word "what". Goes at the end in Vietnamese.|Cái gì?=What?;;Anh ăn gì?=What will you eat?|South: "chi" in Central.
+bao nhiêu|how much / how many|Ask price or quantity (any number).|Cái này bao nhiêu tiền?=How much is this?;;Anh bao nhiêu tuổi?=How old are you?|
+mấy|how many (small number)|For small numbers or time. "Mấy giờ rồi?" = What time is it?|Mấy giờ rồi?=What time is it?;;Nhà anh có mấy người?=How many people in your family?|
+ai|who|"Who". Also "anyone".|Ai đấy?=Who's that?;;Ai cũng thích phở.=Everyone likes phở.|
+khi nào|when (future)|At the start: when in the future. At the end: when in the past.|Khi nào anh về?=When will you come back?;;Anh về khi nào?=When did you come back?|South: "chừng nào", "hồi nào".
+bao giờ|when|Northern "when". At the start = future, at the end = past.|Bao giờ mình đi Nha Trang?=When are we going to Nha Trang?;;Anh đến bao giờ?=When did you arrive?|
+ở đâu|where (location)|"Where is / where at".|Nhà vệ sinh ở đâu?=Where is the toilet?;;Anh sống ở đâu?=Where do you live?|
+rồi|already / then|After a verb: already done. Between actions: then.|Ăn rồi.=I've already eaten.;;Xong rồi!=Done!|
+chưa|yet? / not yet|At the end: "...yet?" Answer "chưa" = not yet, "rồi" = already.|Anh ăn cơm chưa?=Have you eaten yet? (also a greeting);;Chưa, em chưa ăn.=Not yet, I haven't eaten.|
+đã|already (past marker); first|Before a verb: past. At the end: "first, before anything else".|Em đã ăn rồi.=I have already eaten.;;Ăn đã!=Let's eat first!|
+đang|(be) -ing|Before a verb: happening right now.|Anh đang làm gì?=What are you doing?;;Em đang đi xe.=I'm on the road.|
+sẽ|will|Before a verb: future.|Mai anh sẽ đi.=I will go tomorrow.|
+sắp|about to|Before a verb: very soon.|Sắp mưa rồi.=It's about to rain.;;Em sắp đến.=I'm almost there.|
+vừa|just (now)|"Just did". Also "fits / medium".|Anh vừa về.=I just got home.;;Áo này vừa.=This shirt fits.|
+lắm|very (after adjective)|Comes AFTER the adjective. Spoken and warm.|Ngon lắm!=Very tasty!;;Mệt lắm.=Very tired.|
+rất|very (before adjective)|Comes BEFORE the adjective, a bit more neutral or formal than "lắm".|Rất vui được gặp anh.=Very nice to meet you.|
+quá|too / so (exclamation)|After an adjective: "so ...!" Before: "too ...".|Đẹp quá!=So beautiful!;;Quá đắt.=Too expensive.|
+cực|extremely (casual)|Casual strong "very".|Cực ngon!=Super tasty!|
+vãi|super / damn (slang intensifier)|Young people's slang after an adjective, like "damn" or "insanely". A bit rude; not with elders.|Ngon vãi!=Damn, that's good!;;Đông vãi.=It's insanely crowded.|Slang everywhere; "vãi" is mild-vulgar.
+hơi|a bit|Before an adjective: "a little".|Hơi cay.=A bit spicy.;;Hơi xa.=A bit far.|
+cũng|also; quite|"Also". "Cũng được" = it's okay, fine.|Em cũng thế.=Me too.;;Cũng được.=That's fine / okay-ish.|
+được|okay / can / get|"Okay", "can", or "receive". "Được không?" = Is that okay?|Được không?=Is that okay?;;Được rồi.=All right.|
+không sao|no problem / it's fine|Reply to sorry or thank you.|Không sao đâu.=It's fine, no worries.|
+cảm ơn|thank you|Add the person: "cảm ơn anh / chị / em / bác".|Cảm ơn chị nhé.=Thanks (to a woman), alright.;;Cảm ơn nhiều.=Thanks a lot.|South often writes "cám ơn".
+xin lỗi|sorry / excuse me|Apology or "excuse me" to get attention.|Xin lỗi, anh đến muộn.=Sorry, I'm late.|
+xin chào|hello (formal)|Formal hello. In daily life people say "chào + person" instead.|Xin chào các bạn!=Hello everyone!|
+chào|hi / bye|Say it with a person word: "Chào anh", "Chào bác". Works for hello and goodbye.|Chào em!=Hi! / Bye! (to someone younger);;Cháu chào bà ạ.=Hello, grandma (polite).|
+tạm biệt|goodbye (formal)|Formal goodbye; in daily life "chào" or "về nhé" is more natural.|Tạm biệt!=Goodbye!|
+anh|older brother; you/I (man)|Used for a slightly older man, or a husband/boyfriend. Also "I" when a man speaks to someone younger or his wife.|Anh ơi!=Excuse me (to a man).;;Anh yêu em.=I love you (man to woman).|
+chị|older sister; you (woman)|For a slightly older woman, or to be polite to female staff.|Chị ơi, tính tiền!=Excuse me (to a woman), the bill please!|
+em|younger sibling; you/I (younger)|For someone younger, waiters, or a wife/girlfriend. Also "I" when speaking to someone older.|Em ơi, cho anh cốc cà phê.=Excuse me (to a younger waiter), a coffee please.;;Em đói.=I'm hungry (younger speaker).|
+bác|uncle/aunt (older than parents)|Polite way to address an older man or woman, about your parents' age or older. Very Northern.|Cháu chào bác ạ.=Hello, sir/madam.|In the South "bác" is used less; "chú/cô" more.
+chú|uncle (younger than father); you (older man)|Older man younger than your parents; also for male drivers, guards.|Chú ơi, cho cháu xuống đây.=Sir, let me off here please (to a driver).|
+cô|aunt; Miss; teacher (female)|Woman around your parents' age, or a female teacher.|Cô giáo=female teacher;;Cô ơi, cái này bao nhiêu?=Ma'am, how much is this?|
+ông|grandfather; Mr (old man)|Old man, or "grandpa".|Ông ơi!=Grandpa!|
+bà|grandmother; Mrs (old woman)|Old woman, or "grandma".|Bà bán rau=the old lady selling vegetables|
+cháu|grandchild; niece/nephew; I (to elders)|Use "cháu" as "I" when talking to people your grandparents' or parents' age.|Cháu cảm ơn bác.=Thank you (to an older person).|
+con|child; I (to parents)|"Child", or "I" when talking to your parents. Also classifier for animals.|Con chào mẹ.=Hi mum (child speaking).;;con mèo=a cat|
+mình|I / we / us (friendly)|Friendly "I" among friends, or "we, us" (couple talk). "Mình ơi" = darling (older couples).|Mình đi ăn đi!=Let's go eat!;;Nhà mình=our home|
+tớ|I (to friends, Northern)|Casual Northern "I" among friends; pairs with "cậu" (you).|Tớ đói quá.=I'm so hungry.|South: "tui".
+cậu|you (to friends, Northern)|Casual Northern "you" among friends; also "uncle (mum's brother)".|Cậu đi đâu đấy?=Where are you going?|
+tao|I (very casual/rude)|Very casual "I" with close friends only; rude otherwise. Pairs with "mày".|Tao biết rồi.=I know already.|
+mày|you (very casual/rude)|Very casual "you" with close friends; rude to strangers.|Mày đâu rồi?=Where are you?|
+chúng tôi|we (not including you)|Formal "we" that excludes the listener.|Chúng tôi là người Hà Lan.=We are Dutch.|
+chúng ta|we (including you)|"We, all of us including you".|Chúng ta đi thôi.=Let's go (all of us).|
+họ|they|"They / them".|Họ đến rồi.=They've arrived.|
+vợ|wife|Wife.|Vợ anh là người Hà Nội.=My wife is from Hanoi.|
+chồng|husband|Husband.|Chồng em là người Hà Lan.=My husband is Dutch.|
+bố|dad (Northern)|Northern word for father.|Bố ơi!=Dad!|South says "ba" / "tía".
+mẹ|mum|Mother.|Mẹ em nấu ăn ngon lắm.=My mum cooks really well.|South also "má".
+bát|bowl (Northern)|Bowl for rice or soup. Classifier for a bowl of food.|Cho anh một bát phở bò.=One bowl of beef phở please.;;Rửa bát=wash the dishes|South says "chén" for a rice bowl, "tô" for a big bowl.
+cốc|glass / cup (Northern)|Drinking glass or cup.|Một cốc trà đá.=One glass of iced tea.|South says "ly".
+thìa|spoon (Northern)|Spoon.|Cho em xin cái thìa.=Can I have a spoon please?|South says "muỗng".
+đũa|chopsticks|Chopsticks; "đôi đũa" = a pair.|Anh dùng đũa giỏi đấy!=You use chopsticks well!|
+dĩa|fork (Northern)|Fork in the North. (In the South "dĩa" means plate!)|Cho anh xin cái dĩa.=Can I have a fork please.|South: "nĩa" = fork, "dĩa" = plate.
+đĩa|plate|Plate or disc.|Một đĩa rau muống xào tỏi.=A plate of stir-fried morning glory with garlic.|South often says "dĩa" for plate.
+ngã tư|crossroads|Four-way intersection. Used a lot when giving directions.|Đến ngã tư thì rẽ trái.=Turn left at the crossroads.|
+rẽ|turn (Northern)|Turn left/right: rẽ trái / rẽ phải.|Rẽ phải ở đây anh nhé.=Turn right here, please.|South says "quẹo".
+đi thẳng|go straight|Keep going straight.|Cứ đi thẳng.=Just go straight.|
+xe máy|motorbike|Motorbike / scooter. Hanoi lives on them.|Anh đi xe máy à?=Are you going by motorbike?|South also says "xe".
+xe ôm|motorbike taxi|Motorbike taxi; today usually Grab bike.|Đi xe ôm cho nhanh.=Take a motorbike taxi, it's faster.|
+đặt xe|book a ride|Book a Grab/taxi.|Em đặt xe rồi.=I booked a ride.|
+tắc đường|traffic jam (Northern)|Traffic jam. "Tắc" = blocked.|Tắc đường quá!=The traffic is terrible!|South says "kẹt xe".
+đèn đỏ|red light|Traffic light (red).|Dừng đèn đỏ đi anh.=Stop at the red light.|
+mũ bảo hiểm|helmet|Helmet (required on motorbikes). Often just "mũ".|Đội mũ vào!=Put your helmet on!|South: "nón bảo hiểm".
+mũ|hat (Northern)|Hat or helmet.|Mũ của em đâu?=Where's my hat?|South says "nón".
+ô|umbrella (Northern)|Umbrella.|Mang ô đi, trời sắp mưa.=Take an umbrella, it's going to rain.|South says "dù".
+áo mưa|raincoat / rain poncho|Rain poncho for the motorbike.|Mặc áo mưa vào.=Put on the rain poncho.|
+lạnh|cold|Cold (weather, drinks).|Hà Nội mùa đông lạnh lắm.=Hanoi is very cold in winter.|
+rét|bitterly cold (Northern)|Northern word for very cold winter weather.|Rét quá!=It's freezing!|Not used in the South.
+nóng|hot|Hot (weather, food).|Nóng quá, bật điều hòa đi.=It's so hot, turn on the AC.|
+oi|humid and stuffy|Hot, humid, no wind. Hanoi summer.|Hôm nay oi quá.=It's so stuffy today.|
+nồm|damp, wet season (Northern)|Hanoi spring humidity when walls and floors get wet. Very Northern word.|Trời nồm, sàn nhà ướt hết.=It's the damp season, the floor is all wet.|Southerners don't have this weather or word.
+mưa phùn|drizzle|Light, misty rain, typical Hanoi spring.|Mưa phùn cả ngày.=Drizzle all day.|
+điều hòa|air conditioner (Northern)|Air conditioner.|Bật điều hòa lên.=Turn on the air con.|South says "máy lạnh".
+trà đá|iced tea (street)|Cheap iced green tea on the street, a Hanoi institution.|Ngồi trà đá không?=Want to sit for an iced tea?|
+cà phê|coffee|Coffee. "Cà phê nâu" = with milk (Hanoi), "cà phê đen" = black.|Cho em một cà phê nâu đá.=An iced milk coffee please.|South: "cà phê sữa" for milk coffee.
+nâu|brown; milk coffee (Hanoi)|"Brown". In Hanoi cafés "nâu" = coffee with condensed milk.|Nâu đá=iced milk coffee|South says "sữa đá".
+bạc xỉu|white coffee (lots of milk)|Mostly milk, a little coffee.|Một bạc xỉu ít đường.=A white coffee, less sugar.|Originally Southern, now everywhere.
+cà phê trứng|egg coffee|Hanoi speciality: coffee topped with whipped egg yolk cream.|Đi uống cà phê trứng đi!=Let's go have egg coffee!|
+bia hơi|fresh draft beer|Cheap fresh beer, drunk on small plastic stools.|Tối nay đi bia hơi không?=Going for draft beer tonight?|
+nhậu|drink and eat with friends|Drinking session with food.|Cuối tuần đi nhậu.=Going out drinking this weekend.|
+dô|cheers!|What people shout when clinking glasses. "Một, hai, ba, dô!"|Một, hai, ba, dô!=One, two, three, cheers!|North also says "zô"; same thing.
+phở|phở noodle soup|Rice noodle soup. "Phở bò" = beef, "phở gà" = chicken. Hanoi phở is clearer and less sweet, no basil plate.|Một bát phở bò tái.=A bowl of rare beef phở.|Southern phở comes with herbs and bean sprouts.
+tái|rare (beef)|Rare, lightly cooked beef.|Phở tái=phở with rare beef|
+chín|cooked/well done; ripe; nine|Cooked, well done, ripe. Also the number nine.|Phở chín=phở with well-done beef;;Chuối chín rồi.=The banana is ripe.|
+bún chả|grilled pork with noodles|Hanoi classic: grilled pork in sweet-sour fish sauce with rice noodles.|Trưa nay ăn bún chả nhé.=Let's eat bún chả for lunch.|
+bún|rice vermicelli|Thin round rice noodles; many dishes start with "bún".|Bún bò Huế=spicy beef noodle soup from Huế|
+nem rán|fried spring roll (Northern)|Fried spring rolls.|Cho thêm đĩa nem rán.=Add a plate of fried spring rolls.|South says "chả giò".
+xôi|sticky rice|Steamed sticky rice, common breakfast.|Sáng ăn xôi.=Sticky rice for breakfast.|
+bánh mì|bread / Vietnamese sandwich|Baguette or the sandwich.|Một bánh mì pate.=One pâté sandwich.|
+cơm|cooked rice; meal|Cooked rice, and also "a meal".|Ăn cơm chưa?=Have you eaten?;;Cơm rang=fried rice|
+cơm rang|fried rice (Northern)|Fried rice.|Một đĩa cơm rang dưa bò.=A plate of fried rice with pickles and beef.|South says "cơm chiên".
+rau|vegetables / herbs|Greens, herbs.|Ăn nhiều rau vào.=Eat more vegetables.|
+lạc|peanut (Northern)|Peanut.|Muối vừng lạc=salt with sesame and peanuts|South says "đậu phộng".
+vừng|sesame (Northern)|Sesame.|Bánh vừng=sesame cake|South says "mè".
+dứa|pineapple (Northern)|Pineapple.|Nước dứa=pineapple juice|South says "thơm" or "khóm".
+na|custard apple (Northern)|Custard apple / sugar apple.|Na ngọt lắm.=Custard apples are very sweet.|South says "mãng cầu".
+roi|rose apple (Northern)|Rose apple (water apple).|Một cân roi.=One kilo of rose apples.|South says "mận" (which in the North means plum!).
+mận|plum (North); rose apple (South)|In the North: plum.|Mận Mộc Châu chua chua ngọt ngọt.=Mộc Châu plums are sweet and sour.|In the South "mận" = rose apple.
+ngô|corn (Northern)|Corn / maize.|Ngô nướng=grilled corn|South says "bắp".
+lợn|pig (Northern)|Pig. "Thịt lợn" = pork.|Thịt lợn=pork|South says "heo".
+heo|pig (Southern)|Southern word for pig; in the North used in cute phrases like "con heo béo".|Con heo béo!=You fat little piggy! (teasing)|North normally says "lợn".
+thịt bò|beef|Beef.|Phở bò=beef phở|
+thịt gà|chicken meat|Chicken meat.|Cơm gà=chicken rice|
+cá|fish|Fish.|Chả cá Lã Vọng=Hanoi turmeric fish with dill|
+tôm|shrimp|Shrimp, prawn.|Bánh tôm Hồ Tây=West Lake shrimp fritters|
+trứng|egg|Egg.|Trứng rán=fried egg (North)|South: "trứng chiên".
+rán|fry (Northern)|To fry.|Rán trứng=fry an egg|South says "chiên".
+luộc|boil|To boil.|Rau muống luộc=boiled morning glory|
+nướng|grill|To grill, roast, BBQ.|Thịt nướng=grilled meat|
+xào|stir-fry|To stir-fry.|Mì xào bò=fried noodles with beef|
+cay|spicy|Spicy hot.|Em ăn cay được không?=Can you eat spicy food?|
+ngọt|sweet|Sweet. Also "sweet-talking".|Ít ngọt thôi.=Not too sweet.|
+mặn|salty|Salty.|Hơi mặn.=A bit salty.|
+chua|sour|Sour.|Canh chua=sour soup|
+đắng|bitter|Bitter.|Cà phê đắng quá.=The coffee is too bitter.|
+ngon|delicious|Tasty, delicious. Also "good, nice" in slang.|Ngon quá!=So delicious!|
+no|full (after eating)|Full, satisfied.|Anh no rồi.=I'm full.|
+đói|hungry|Hungry.|Em đói quá!=I'm starving!|
+khát|thirsty|Thirsty.|Khát nước quá.=So thirsty.|
+tính tiền|the bill, please / pay|Ask to pay in a restaurant.|Em ơi, tính tiền!=Excuse me, the bill please!|South also: "tính tiền", "thanh toán".
+thanh toán|pay|To pay (more formal).|Anh thanh toán bằng thẻ được không?=Can I pay by card?|
+chuyển khoản|bank transfer|Pay by bank transfer / QR, very common in Vietnam now.|Em chuyển khoản nhé?=Can I pay by transfer?|
+tiền mặt|cash|Cash.|Chỉ nhận tiền mặt.=Cash only.|
+đắt|expensive (Northern)|Expensive.|Đắt quá, bớt đi chị.=Too expensive, lower it please.|South says "mắc".
+rẻ|cheap|Cheap.|Rẻ thế!=That's cheap!|
+bớt|reduce (price)|"Give a discount". Used when bargaining.|Bớt cho em đi.=Give me a discount please.|
+nghìn|thousand (Northern)|Thousand. People drop it: "năm mươi" = 50,000 đ.|Năm mươi nghìn.=Fifty thousand.|South says "ngàn".
+cân|kilogram; scale (Northern)|Kilo, or to weigh.|Một cân cam.=One kilo of oranges.|South says "ký".
+lạng|100 grams (Northern)|100 grams (one tenth of a kilo).|Hai lạng thịt bò.=200 g of beef.|South says "lạng" too but uses "trăm gram" more.
+chợ|market|Market.|Đi chợ=go to the market|
+siêu thị|supermarket|Supermarket.|Siêu thị gần nhà=the supermarket near home|
+cửa hàng|shop|Shop.|Cửa hàng tiện lợi=convenience store|
+quán|small restaurant / café / stall|Small eatery or café.|Quán này ngon.=This place is good.|
+vỉa hè|sidewalk|Sidewalk, where Hanoi eats and drinks.|Ngồi vỉa hè uống trà đá.=Sit on the sidewalk drinking iced tea.|
+ngõ|lane, small alley (Hanoi)|Hanoi alley off a main street; addresses like "ngõ 15".|Nhà em ở trong ngõ.=My house is in the alley.|South says "hẻm".
+phố|street (Hanoi); town|Street in the city. "Phố cổ" = Old Quarter.|Đi phố=go into town|
+đường|road; sugar|Road / street. Also "sugar".|Đường này đi đâu?=Where does this road go?;;Không đường=no sugar|
+nhà vệ sinh|toilet|Toilet, restroom.|Nhà vệ sinh ở đâu ạ?=Where's the toilet please?|
+gần|near|Close, near.|Gần đây có ATM không?=Is there an ATM near here?|
+xa|far|Far.|Xa không?=Is it far?|
+bên trái|on the left|Left side.|Ở bên trái.=It's on the left.|
+bên phải|on the right|Right side.|Ở bên phải.=It's on the right.|
+đây|here; this|"Here", "this one".|Đây là vợ tôi.=This is my wife.;;Ở đây.=Here.|
+kia|there; that (far)|"That one over there".|Cái kia đẹp hơn.=That one is prettier.|
+này|this; hey!|"This" (after a noun), or "hey" at the start.|Cái này.=This one.;;Này, đi đâu đấy?=Hey, where are you going?|
+đi|go; (softener: let's / go ahead)|"To go". At the end of a sentence it means "go ahead / let's".|Đi chơi đi!=Let's go out!;;Ăn đi!=Go ahead and eat!|
+về|return / go home; about|"Go back, go home". Also "about (a topic)".|Anh về chưa?=Are you home yet?;;Phim về võ thuật=a film about martial arts|
+đến|arrive; to (a place)|"Arrive", "come to".|Em đến rồi.=I've arrived.|
+ăn|eat|To eat.|Ăn gì bây giờ?=What shall we eat now?|
+uống|drink|To drink.|Uống gì không?=Want something to drink?|
+ngủ|sleep|To sleep.|Đi ngủ thôi.=Let's go to sleep.;;Ngủ ngon nhé!=Sleep well!|
+dậy|get up|Wake up / get up.|Dậy đi, muộn rồi!=Get up, it's late!|
+làm|do; work; make|To do, to work, to make.|Anh làm nghề gì?=What do you do for work?|
+học|study / learn|To study.|Anh đang học tiếng Việt.=I'm learning Vietnamese.|
+nói|speak / say|To speak, to say.|Anh nói chậm thôi.=Please speak slowly.|
+nghe|listen / hear|To listen.|Em nghe không rõ.=I can't hear clearly.|
+hiểu|understand|To understand.|Anh hiểu không?=Do you understand?;;Em không hiểu.=I don't understand.|
+biết|know|Know (a fact or how to).|Anh biết nói tiếng Việt không?=Do you know how to speak Vietnamese?|
+muốn|want|To want.|Em muốn đi biển.=I want to go to the beach.|
+thích|like|To like. "Thích nhỉ" = nice, huh?|Anh thích phở.=I like phở.;;Thích nhỉ!=Nice, isn't it!|
+yêu|love|To love (romantic, family).|Anh yêu em.=I love you.|
+nhớ|miss; remember|Both "to miss someone" and "to remember".|Anh nhớ em.=I miss you.;;Nhớ mang ô nhé.=Remember to bring an umbrella.|
+quên|forget|To forget.|Em quên mất rồi.=I totally forgot.|
+chờ|wait|To wait. Northern also says "đợi".|Chờ em một chút.=Wait for me a moment.|
+đợi|wait (Northern)|To wait.|Đợi tí nhé!=Wait a sec!|
+tí|a little bit (Northern)|Tiny amount, "a sec". Very common in Hanoi.|Đợi tí.=Wait a sec.;;Thêm tí nước.=A bit more water.|South says "chút", "xíu".
+chút|a little|A little, a moment.|Một chút thôi.=Just a little.|
+mua|buy|To buy.|Mua gì đấy?=What are you buying?|
+bán|sell|To sell.|Bán cho em hai cái.=Sell me two of them.|
+cho|give; let; for|"Give", "let (me)", "for". "Cho em..." = Can I have...|Cho em xin cốc nước.=Can I have a glass of water please?;;Cho anh xuống đây.=Let me off here.|
+xin|ask for (politely)|Polite "may I have".|Cho em xin số điện thoại.=Can I have your phone number?|
+gọi|call; order (food)|Phone someone, or order food.|Gọi cho em nhé.=Call me, okay?;;Gọi món đi.=Let's order.|
+nhắn tin|text / message|Send a message.|Nhắn tin cho anh nhé.=Text me, okay?|
+giúp|help|To help.|Anh giúp em với!=Help me please!|
+mở|open; turn on|Open, turn on.|Mở cửa ra.=Open the door.|
+đóng|close|Close, shut.|Đóng cửa vào.=Close the door.|
+bật|switch on|Turn on (lights, TV, AC).|Bật đèn lên.=Turn on the light.|
+tắt|switch off|Turn off.|Tắt điện đi.=Turn off the light.|
+điện|electricity; light (Northern)|Electricity; in the North also "the light".|Mất điện rồi.=The power's out.|
+đánh|hit; play (sport); brush|Hit, beat; also play sports, brush teeth.|Đánh răng=brush teeth;;Đánh cầu lông=play badminton|
+chơi|play; hang out|To play, to hang out.|Đi chơi không?=Want to go out?|
+tập|practice / train|To practice, exercise.|Anh đi tập võ.=I'm going to martial arts training.|
+võ|martial arts|Martial arts. "Võ sư" = master; "võ đường" = dojo.|Anh tập võ Wushu.=I train Wushu.|
+thắng|win|To win.|Anh thắng rồi!=I won!|
+thua|lose|To lose (a game).|Thua rồi.=Lost.|
+mệt|tired|Tired.|Hôm nay mệt quá.=So tired today.|
+buồn ngủ|sleepy|Sleepy.|Anh buồn ngủ rồi.=I'm sleepy.|
+ốm|sick (Northern)|Ill, sick. ("Bị ốm").|Em bị ốm.=I'm sick.|In the South "ốm" means thin; sick = "bệnh".
+gầy|thin (Northern)|Thin, skinny.|Dạo này anh gầy đi.=You've lost weight lately.|South says "ốm" for thin.
+béo|fat (Northern)|Fat, chubby. Used in teasing at home.|Con heo béo!=Fat little piggy! (affectionate teasing)|South says "mập".
+đau|hurt / pain|Pain, sore.|Đau đầu=headache;;Đau bụng=stomach ache|
+khỏe|healthy / well|Healthy, strong. "Khỏe không?" = How are you?|Anh khỏe không?=How are you?;;Khỏe, cảm ơn.=Fine, thanks.|
+vui|happy / fun|Happy, fun.|Vui quá!=So fun!|
+buồn|sad|Sad, also bored.|Sao buồn thế?=Why so sad?|
+chán|bored; boring; fed up|Bored, boring, fed up.|Chán quá!=So boring! / I'm fed up!|
+giận|angry (at someone)|Upset or angry with someone (often in relationships).|Em giận anh à?=Are you mad at me?|
+dỗi|sulk (cute, Northern)|To sulk, act hurt to get attention. Very common between couples.|Lại dỗi rồi.=Sulking again.|South: "giận dỗi", "lẫy".
+sợ|afraid|Afraid, scared.|Em sợ ma.=I'm scared of ghosts.|
+ngại|shy; can't be bothered|Feel awkward/shy, or reluctant to do something.|Ngại quá!=How embarrassing! / I don't feel like it.|
+lười|lazy|Lazy.|Hôm nay lười quá.=So lazy today.|
+hâm|crazy, nutty (Northern slang)|Northern slang for silly or a bit crazy, often affectionate. "Đồ hâm!" = you nutter!|Đồ hâm!=You nutter!;;Hâm à?=Are you crazy?|Literally "reheat" (hâm nóng). South says "khùng".
+dở hơi|weird, silly (Northern)|Northern: acting silly or weird.|Dở hơi thế!=That's so silly!|South says "khùng", "tưng".
+đồ điên|you're crazy!|Teasing "you're crazy" (can be affectionate or angry, depends on tone).|Đồ điên!=You crazy!|
+dốt|stupid, dumb|Bad at learning, dumb. "Dốt nhỉ" teasing at home.|Dốt nhỉ!=Dumb, huh! (teasing)|
+ngốc|silly, foolish (cute)|Silly, foolish; often cute.|Ngốc ạ!=You silly!|
+xinh|pretty|Pretty (people, things).|Xinh quá!=So pretty!|
+đẹp|beautiful / handsome|Beautiful, good-looking, nice.|Đẹp trai=handsome;;Trời đẹp quá.=Beautiful weather.|
+đẹp trai|handsome|Handsome (man).|Chồng em đẹp trai nhỉ!=Your husband is handsome, isn't he!|
+dễ thương|cute|Cute, lovely (common everywhere, a bit Southern in feel).|Con mèo dễ thương quá.=The cat is so cute.|North also says "đáng yêu".
+đáng yêu|lovely, adorable|Adorable.|Em bé đáng yêu quá!=The baby is so adorable!|
+xịn|high-quality, legit (slang)|Slang: real, top-quality, fancy.|Xe xịn thế!=What a fancy bike!|
+chất|cool, stylish (slang)|Slang: has real style or quality. Also "substance".|Bài rap này chất quá!=This rap is so cool!|
+đỉnh|awesome, top (slang)|"Peak": excellent.|Đỉnh thật!=Awesome!|
+phê|high, buzzed, blissful (slang)|Feeling great, buzzed (from coffee, beer, music).|Uống xong phê quá.=Feeling buzzed after that drink.|
+ổn|okay, fine|Fine, stable.|Ổn không?=Are you okay?;;Ổn rồi.=It's fine now.|
+tuyệt|great|Great, excellent.|Tuyệt vời!=Wonderful!|
+kém|weak, poor; minus|Poor, not good. In time: "kém mười" = ten to.|Tiếng Việt anh còn kém.=My Vietnamese is still weak.;;Tám giờ kém mười.=Ten to eight.|
+giỏi|good at, clever|Good at something.|Anh nói tiếng Việt giỏi quá!=You speak Vietnamese so well!|
+dễ|easy|Easy.|Dễ thôi.=It's easy.|
+khó|difficult|Hard, difficult.|Tiếng Việt khó quá!=Vietnamese is so hard!|
+nhanh|fast|Fast, quick.|Nhanh lên!=Hurry up!|
+chậm|slow|Slow.|Nói chậm thôi.=Speak slowly please.|
+muộn|late (Northern)|Late.|Muộn rồi, về thôi.=It's late, let's go home.|South says "trễ".
+sớm|early|Early.|Mai dậy sớm nhé.=Get up early tomorrow, okay.|
+ngay|right away|Immediately.|Em đến ngay.=I'm coming right away.|
+luôn|always; right away|"Always", or at the end: "right now, straight away".|Đi luôn!=Let's go right now!|
+hay|often; interesting; or|"Often", "interesting/good" (film, book), or "or" in questions.|Phim hay lắm.=The film is really good.;;Trà hay cà phê?=Tea or coffee?|
+hoặc|or|"Or" in statements.|Hôm nay hoặc mai.=Today or tomorrow.|
+nhưng|but|But.|Ngon nhưng đắt.=Tasty but expensive.|
+vì|because|Because.|Vì mưa nên ở nhà.=Staying home because of the rain.|
+nên|so; should|"So, therefore", or "should".|Anh nên nghỉ đi.=You should rest.|
+nếu|if|If.|Nếu mưa thì ở nhà.=If it rains, stay home.|
+thì|then (topic marker)|Links "if/when ... then". Also marks a topic.|Em thì thích phở.=As for me, I like phở.|
+với|with; (please, softener)|"With". At the end: makes a request softer and urgent.|Đi với em.=Come with me.;;Giúp em với!=Help me please!|
+của|of / belonging to|Possession: "của anh" = yours.|Cái này của ai?=Whose is this?|
+hôm nay|today|Today.|Hôm nay thứ mấy?=What day is it today?|
+mai|tomorrow|Tomorrow ("ngày mai").|Mai gặp nhé.=See you tomorrow.|
+hôm qua|yesterday|Yesterday.|Hôm qua anh đi đâu?=Where did you go yesterday?|
+bây giờ|now|Now. Spoken: "bây giờ" or "giờ".|Giờ đi đâu?=Where to now?|
+lúc nãy|a moment ago|Just a little while ago.|Lúc nãy em gọi anh.=I called you a moment ago.|
+tí nữa|in a bit (Northern)|In a little while.|Tí nữa em về.=I'll be home in a bit.|South says "chút nữa", "lát nữa".
+sáng|morning; bright|Morning. Also bright.|Sáng mai=tomorrow morning|
+trưa|noon|Midday, lunch time.|Ăn trưa=have lunch|
+chiều|afternoon|Afternoon.|Chiều nay=this afternoon|
+tối|evening; dark|Evening; dark.|Tối nay đi đâu?=Where are we going tonight?|
+đêm|night|Late night.|Nửa đêm=midnight|
+cuối tuần|weekend|Weekend.|Cuối tuần này đi Ninh Bình nhé.=Let's go to Ninh Bình this weekend.|
+Tết|Lunar New Year|Vietnam's biggest holiday.|Tết này về quê không?=Going back to the hometown this Tết?|
+quê|hometown, countryside|Home village / countryside.|Quê em ở Nam Định.=My hometown is in Nam Định.|
+nhà|house, home|House, home. "Nhà mình" = our home.|Về nhà thôi.=Let's go home.|
+phòng|room|Room.|Phòng ngủ=bedroom|
+cửa|door|Door.|Khóa cửa chưa?=Did you lock the door?|
+chìa khóa|key|Key.|Chìa khóa xe đâu?=Where are the bike keys?|
+điện thoại|phone|Phone.|Hết pin điện thoại rồi.=The phone battery is dead.|
+pin|battery|Battery.|Sạc pin=charge the battery|
+sạc|charge; charger|Charger, to charge.|Cho anh mượn cái sạc.=Lend me your charger.|
+mạng|internet; network|Internet connection.|Mất mạng rồi.=The internet is down.|
+mật khẩu|password|Password (e.g. wifi).|Mật khẩu wifi là gì?=What's the wifi password?|
+tiền|money|Money.|Hết tiền rồi.=Out of money.|
+việc|work, task|Work, job, task.|Anh bận việc.=I'm busy with work.|
+bận|busy|Busy.|Em đang bận.=I'm busy.|
+rảnh|free (time)|Free, not busy.|Tối nay rảnh không?=Free tonight?|
+nghỉ|rest; day off|To rest, take a break, day off.|Nghỉ một tí đi.=Take a little break.|
+đi làm|go to work|Go to work.|Mai anh đi làm sớm.=I go to work early tomorrow.|
+tan làm|finish work|Leave work for the day.|Mấy giờ tan làm?=What time do you finish work?|
+bạn|friend; you|Friend, or "you" between peers.|Bạn thân=best friend|
+hàng xóm|neighbour|Neighbour.|Bác hàng xóm=the older neighbour|
+người nước ngoài|foreigner|Foreigner. Kids may shout "Tây!" (Westerner).|Anh là người nước ngoài à?=Are you a foreigner?|
+Tây|Western; Westerner (slang)|"West". "Ông Tây" = a Western man, casual.|Anh Tây nói tiếng Việt giỏi quá!=The Western guy speaks Vietnamese so well!|
+tiếng Việt|Vietnamese (language)|Vietnamese language.|Anh đang học tiếng Việt.=I'm learning Vietnamese.|
+tiếng Anh|English (language)|English language.|Em nói tiếng Anh được không?=Can you speak English?|
+Hà Lan|the Netherlands|The Netherlands. "Người Hà Lan" = Dutch person.|Anh là người Hà Lan.=I'm Dutch.|
+thế à|really? / is that so?|Reaction when hearing news. Very Hanoi.|Thế à? Hay nhỉ.=Really? Interesting.|South: "vậy hả".
+thật à|really?|Surprised "really?"|Thật à? Em không biết.=Really? I didn't know.|
+thật không|for real?|"For real?"|Anh nói thật không?=Are you serious?|
+đúng rồi|that's right|Correct, exactly.|Đúng rồi!=Exactly!|
+sai rồi|that's wrong|Wrong.|Sai rồi, làm lại đi.=That's wrong, do it again.|
+chắc|probably; surely|Before a verb: probably. "Chắc chắn" = definitely.|Chắc mai mưa.=It'll probably rain tomorrow.|
+có lẽ|maybe|Maybe, perhaps.|Có lẽ thế.=Maybe so.|
+không biết|I don't know; I wonder|"Don't know", or "I wonder if".|Không biết nữa.=I don't know.|
+kệ|never mind, let it be|"Whatever, ignore it". "Kệ nó" = forget it.|Kệ đi!=Forget it!|
+thôi được|oh well, okay|Reluctant agreement.|Thôi được, đi thì đi.=Oh well, if we go, we go.|
+tùy|up to you|"Up to you." "Tùy anh" = your call.|Tùy em.=Up to you.|
+sao cũng được|whatever is fine|Whatever, I don't mind.|Ăn gì cũng được.=Anything is fine to eat.|
+chết|die; oh no!|"To die". As an exclamation "Chết rồi!" = oh no!|Chết, quên ví rồi!=Oh no, I forgot my wallet!|
+trời ơi|oh my god|Exclamation of surprise or frustration.|Trời ơi, đẹp quá!=Oh my god, so beautiful!|
+ôi|oh!|Exclamation.|Ôi, ngon thế!=Oh, so tasty!|
+ơ|huh? eh?|Surprised "huh?". Very common in Hanoi speech.|Ơ, sao lại thế?=Huh, how come?|
+ừ nhỉ|oh right! (just remembered)|"Oh yeah, true!" when realising something.|Ừ nhỉ, mai thứ bảy.=Oh right, tomorrow's Saturday.|
+hả|huh? / eh? (casual question)|Casual "what?" or question ending. Slightly rough with elders.|Hả? Anh nói gì?=Huh? What did you say?|South uses "hả" a lot as a question tag.
+nhá|okay? (Northern, playful)|Northern variant of "nhé", more playful.|Thế nhá!=Deal, okay!|
+nha|okay? (Southern)|Southern "nhé". Young Hanoians use it too, influenced by the South.|Đi nha!=Let's go, okay!|Mainly Southern.
+hen|right? (Southern)|Southern "nhỉ".|Vui hen!=Fun, right?|Southern; Hanoians say "nhỉ".
+vậy|so / like that (Southern)|Southern for "thế".|Sao vậy?=What's wrong?|North says "thế".
+ly|glass (Southern)|Southern word for glass.|Một ly cà phê sữa đá.=One iced milk coffee.|North: "cốc".
+chén|small bowl (Southern); small cup (Northern)|In the South a rice bowl; in the North a small teacup or a shot of liquor.|Uống chén rượu.=Have a shot of rice wine (North).|North: "bát" = bowl.
+muỗng|spoon (Southern)|Southern for spoon.|Cho tôi cái muỗng.=Give me a spoon.|North: "thìa".
+kẹt xe|traffic jam (Southern)|Southern for traffic jam.|Kẹt xe quá.=Terrible traffic.|North: "tắc đường".
+mắc|expensive (Southern)|Southern for expensive. Also "stuck" / "need to (toilet)".|Mắc quá!=Too expensive!|North: "đắt".
+trễ|late (Southern)|Southern for late.|Trễ rồi.=It's late.|North: "muộn".
+quẹo|turn (Southern)|Southern for turn.|Quẹo trái.=Turn left.|North: "rẽ".
+ba|dad (Southern); three|"Three". In the South also "dad".|Ba mẹ=parents (South)|North: "bố" for dad.
+má|cheek; mum (Southern)|"Cheek". In the South "mum".|Má em=my mum (South)|North: "mẹ".
+mập|fat (Southern)|Southern for fat.|Mập quá!=So chubby!|North: "béo".
+heo quay|roast pork|Crispy roast pork.|Bánh mì heo quay=roast pork sandwich|North also "lợn quay".
+chả giò|spring roll (Southern)|Southern name for fried spring rolls.|Chả giò=fried spring rolls|North: "nem rán".
+bắp|corn (Southern)|Southern for corn.|Bắp xào=stir-fried corn|North: "ngô".
+dù|umbrella (Southern)|Southern for umbrella.|Mang dù theo.=Bring an umbrella.|North: "ô".
+nón|hat (Southern)|Southern for hat; "nón lá" = conical hat (everywhere).|Nón lá=conical hat|North: "mũ" for normal hats.
+máy lạnh|air conditioner (Southern)|Southern for AC.|Mở máy lạnh.=Turn on the AC.|North: "điều hòa".
+hẻm|alley (Southern)|Southern for alley.|Hẻm 20=alley 20|North: "ngõ".
+ngàn|thousand (Southern)|Southern for thousand.|Hai chục ngàn.=Twenty thousand.|North: "nghìn".
+ký|kilogram (Southern)|Southern for kilo.|Một ký xoài.=One kilo of mangoes.|North: "cân".
+trái|fruit (Southern); left|"Left". In the South also "fruit" (trái cây).|Trái cây=fruit (South)|North: "quả", "hoa quả".
+quả|fruit; classifier for round things (Northern)|Classifier for fruit and round things.|Một quả táo.=One apple.;;Hoa quả=fruit (North)|South says "trái".
+hoa quả|fruit (Northern)|Fruit in general.|Ăn hoa quả không?=Want some fruit?|South: "trái cây".
+tui|I (Southern, casual)|Southern casual "I".|Tui hổng biết.=I dunno (South).|North: "tôi", "tớ".
+hổng|not (Southern)|Southern for "không".|Hổng có.=There isn't any.|North: "không".
+được rồi|all right / that's enough|"Okay, fine", or "that's enough".|Được rồi, đi thôi.=All right, let's go.|
+có|have; yes; there is|"Have", "there is", or "yes" to a có...không question.|Có, anh có.=Yes, I do.;;Có wifi không?=Is there wifi?|
+là|is / am / are|Links nouns: "A là B" = A is B. Not used before adjectives.|Anh là Jeff.=I'm Jeff.|
+cái|thing; classifier|General classifier for objects: "cái bàn" = a table.|Cái này là cái gì?=What is this thing?|
+con|classifier for animals|Classifier for animals and some objects.|Con mèo=the cat;;Con dao=the knife|
+chiếc|classifier for vehicles, single items|Classifier for vehicles and one of a pair.|Chiếc xe máy=the motorbike|
+người|person, people|Person; classifier for people.|Người Hà Nội=Hanoians|
+một|one|One.|Một cốc.=One glass.|
+hai|two|Two.|Hai người.=Two people.|
+ba|three|Three.|Ba nghìn.=Three thousand.|
+bốn|four|Four. Northern also "tư" in some combos.|Bốn mươi=forty|
+năm|five; year|"Five" or "year".|Năm nay=this year;;Năm người=five people|
+sáu|six|Six.|Sáu giờ=six o'clock|
+bảy|seven|Seven.|Thứ bảy=Saturday|
+tám|eight|Eight.|Tám giờ=eight o'clock|
+mười|ten|Ten. "Mươi" in tens: hai mươi = 20.|Mười nghìn=10,000|
+trăm|hundred|Hundred.|Một trăm nghìn=100,000 đ|
+triệu|million|Million. "Một triệu" ≈ 1,000,000 đ.|Hai triệu=two million|
+linh|and zero (Northern, in numbers)|Northern way to say zero inside a number: 105 = một trăm linh năm.|Một trăm linh năm=105|South says "lẻ".
+giờ|hour; o'clock; now|Hour, o'clock, or "now".|Mấy giờ rồi?=What time is it?|
+phút|minute|Minute.|Năm phút nữa.=In five minutes.|
+rưỡi|and a half|Half: "hai giờ rưỡi" = 2:30.|Hai giờ rưỡi=half past two|
+thứ hai|Monday|Monday ("second day").|Thứ hai đi làm.=Back to work on Monday.|
+chủ nhật|Sunday|Sunday.|Chủ nhật nghỉ.=Day off on Sunday.|
+tuần|week|Week.|Tuần sau=next week|
+tháng|month|Month.|Tháng sau=next month|
+năm nay|this year|This year.|Năm nay anh bao nhiêu tuổi?=How old are you this year?|
+tuổi|age; years old|Age.|Em ba mươi tuổi.=I'm thirty.|
+mèo|cat|Cat. "Meo meo" = meow.|Con mèo dễ thương.=The cat is cute.|
+chó|dog|Dog.|Con chó nhà hàng xóm=the neighbour's dog|
+chuột hamster|hamster|Hamster ("mouse hamster").|Anh thích chuột hamster.=I like hamsters.|
+biển|sea, beach; sign|Sea, beach. Also a sign/plate.|Đi biển=go to the beach|
+hồ|lake|Lake. "Hồ Tây" = West Lake, "Hồ Gươm" = Sword Lake.|Đi dạo Hồ Gươm.=Walk around Sword Lake.|
+núi|mountain|Mountain.|Leo núi=climb mountains|
+du lịch|travel|Travel, tourism.|Đi du lịch Đà Lạt.=Travel to Đà Lạt.|
+vé|ticket|Ticket.|Mua vé tàu=buy train tickets|
+tàu|train; ship|Train (tàu hỏa) or ship.|Đi tàu vào Huế.=Take the train to Huế.|
+máy bay|plane|Airplane.|Đi máy bay vào Nha Trang.=Fly to Nha Trang.|
+sân bay|airport|Airport. Hanoi's is Nội Bài.|Ra sân bay=go to the airport|
+khách sạn|hotel|Hotel.|Đặt khách sạn=book a hotel|
+bệnh viện|hospital|Hospital.|Đi bệnh viện=go to hospital|
+hiệu thuốc|pharmacy (Northern)|Pharmacy.|Hiệu thuốc gần nhất ở đâu?=Where's the nearest pharmacy?|South: "nhà thuốc".
+thuốc|medicine; cigarettes|Medicine. "Thuốc lá" = cigarettes.|Uống thuốc chưa?=Have you taken your medicine?|
+bác sĩ|doctor|Doctor.|Đi khám bác sĩ.=Go see the doctor.|
+cứu|help! / rescue|"Cứu!" = Help! (emergency).|Cứu với!=Help!|
+cẩn thận|be careful|Be careful.|Cẩn thận nhé!=Be careful!|
+từ từ|slowly / take it easy|"Slow down, easy".|Từ từ thôi!=Take it easy!|
+nhanh lên|hurry up|Hurry up.|Nhanh lên, muộn rồi!=Hurry up, we're late!|
+mời|invite; please (have)|Invite, or "please go ahead".|Mời anh vào.=Please come in.;;Mời cả nhà ăn cơm.=Everyone, please eat (said before a family meal).|
+ăn cơm chưa|have you eaten? (greeting)|A friendly greeting, like "how are you". Answer "Rồi" or "Chưa".|Bác ăn cơm chưa ạ?=Have you eaten yet? (polite greeting)|
+đi đâu đấy|where are you off to? (greeting)|Neighbours ask this as small talk; you don't need a real answer: "Đi chợ ạ" is fine.|Đi đâu đấy?=Where are you off to?|
+lâu rồi không gặp|long time no see|Long time no see.|Lâu rồi không gặp, khỏe không?=Long time no see, how are you?|
+chúc mừng|congratulations|Congratulations.|Chúc mừng năm mới!=Happy New Year!;;Chúc mừng sinh nhật!=Happy birthday!|
+chúc ngủ ngon|good night|Good night.|Chúc em ngủ ngon.=Good night (to her).|
+trời|sky; weather; God|"Sky" or "the weather". "Trời ơi!" = oh my God! Weather talk starts with "trời": trời mưa = it's raining.|Hôm nay trời đẹp nhỉ.=Nice weather today, isn't it?;;Trời mưa to quá.=It's pouring.|
+mưa|rain|Rain; "trời mưa" = it's raining.|Mưa rồi, mang áo mưa đi.=It's raining, take your rain poncho.|
+nắng|sunny; sunshine|Sunny, sunshine.|Nắng quá, đội mũ vào.=So sunny, put on a hat.|
+gió|wind|Wind.|Gió mùa về rồi.=The cold monsoon wind is here (Hanoi winter).|
+ấy|that; he/she (with anh/chị)|"Anh ấy" = he, "chị ấy" = she. After a noun: "that".|Anh ấy là bạn em.=He's my friend.;;Hôm ấy=that day|South says "ảnh", "chỉ" for he/she.
+nữa|more; again; also|"More", "any more", "again".|Thêm một bát nữa.=One more bowl.;;Không ăn nữa.=I won't eat any more.|
+hết|finished, all gone|Used up, finished. "Hết rồi" = sold out / all gone.|Hết phở rồi anh ơi.=We're out of phở.|
+còn|still have; and what about|"Still", "remaining", or "and (what about)".|Còn anh?=And you?;;Còn bàn không?=Any tables left?|
