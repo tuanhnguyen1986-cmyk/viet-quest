@@ -106,6 +106,19 @@ select,textarea,input{font:inherit;font-size:16px;border-radius:14px;padding:6px
 .cf{position:fixed;width:12px;height:12px;pointer-events:none;z-index:40;border-radius:3px}
 .tmr{display:block;height:100%;background:var(--pink);animation:tm 8s linear forwards}@keyframes tm{from{width:100%}to{width:0}}
 .hide{display:none!important}
+.dxcard{position:relative}.dxhw{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:34px;line-height:1.1}.dxen{font-weight:800;font-size:19px;color:#ff6f97}
+.dxtones{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dxt{border-radius:999px;padding:2px 10px;font-weight:800;color:#4b3a55;font-size:15px}.dxt small{font-weight:700;opacity:.75}
+.dxex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:2px dotted var(--soft)}.dxex button{min-height:40px;padding:4px 12px}
+.dxex2{font-size:14px;margin:2px 0 4px}.dxpos{font-weight:800;color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.5px;margin-top:8px}.dxol{margin:4px 0 8px;padding-left:22px}.dxol li{margin:3px 0}
+.dxseg{display:flex;flex-wrap:wrap;gap:8px}.dxchip{display:flex;flex-direction:column;align-items:flex-start;min-height:0;padding:6px 12px;border-radius:16px;text-align:left;box-shadow:0 3px 0 var(--sh);font-size:16px;max-width:100%}
+.dxchip span{font-weight:600;font-size:13px;color:var(--mut)}
+.dxbd{display:flex;flex-wrap:wrap;gap:8px}.dxpiece{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:0;padding:8px 12px;border-radius:16px;background:color-mix(in srgb,var(--lav) 30%,var(--card));box-shadow:0 3px 0 color-mix(in srgb,var(--lav) 60%,var(--sh));max-width:100%}
+.dxpiece b{font-size:18px}.dxpiece span{font-weight:700;font-size:14px}.dxpiece i{font-weight:600;font-size:13px;color:var(--mut)}
+.dxbig{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:clamp(22px,6vw,28px);line-height:1.25;margin:6px 0 8px}
+.dxai{border:3px solid color-mix(in srgb,var(--lav) 70%,transparent)}.dxreg{background:var(--lemon);color:#5a4300;border-radius:999px;padding:1px 10px;font-weight:800;font-size:13px}
+.dxstar{min-height:38px;padding:4px 14px;font-size:15px}.dxstar.on{background:var(--lemon);color:#5a4300;box-shadow:0 4px 0 #e5bd45}.dxlink{min-height:0;padding:0 8px;font-size:15px}
+nav button{max-width:96px}
+
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.9)}to{transform:none}}
 .boss,.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
 .shake{animation:sh .4s!important}@keyframes sh{20%{transform:translateX(-10px) rotate(-4deg)}50%{transform:translateX(10px) rotate(4deg)}80%{transform:translateX(-4px)}}
@@ -118,7 +131,7 @@ select,textarea,input{font:inherit;font-size:16px;border-radius:14px;padding:6px
 <body>
 <div class="hud"><svg class="clouds" viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".85"><ellipse cx="60" cy="96" rx="46" ry="16"/><ellipse cx="88" cy="88" rx="26" ry="18"/><ellipse cx="300" cy="22" rx="34" ry="11"/><ellipse cx="322" cy="16" rx="18" ry="12"/><ellipse cx="380" cy="100" rx="40" ry="14"/></g><g fill="#fff"><path d="M180 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M240 92l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg><div class="wrap" id="hud"></div><div class="wrap"><div class="xpb"><i id="xpbar"></i></div></div></div>
 <main><div class="wrap" id="app"><p>Loading…</p></div></main>
-<nav id="nav"><button data-v="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></button><button data-v="train"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="14" rx="3"/><path d="M8 4h9a3 3 0 0 1 3 3v11"/></svg><span>Train</span></button><button data-v="dojo"><svg viewBox="0 0 24 24"><path d="M3 10h18M3 14h18M10 12l-3 8M14 12l3 8"/><circle cx="12" cy="12" r="2.6"/></svg><span>Dojo</span></button><button data-v="spirits"><svg viewBox="0 0 24 24"><path d="M5 15c0-6 3-10 7-10s7 4 7 10c0 3-3 5-7 5s-7-2-7-5z"/><path d="M9.5 12h.01M14.5 12h.01"/></svg><span>Spirits</span></button><button data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2 2 5 2 7 0M9 10h.01M15 10h.01"/></svg><span>Me</span></button></nav>
+<nav id="nav"><button data-v="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></button><button data-v="train"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="14" rx="3"/><path d="M8 4h9a3 3 0 0 1 3 3v11"/></svg><span>Train</span></button><button data-v="dojo"><svg viewBox="0 0 24 24"><path d="M3 10h18M3 14h18M10 12l-3 8M14 12l3 8"/><circle cx="12" cy="12" r="2.6"/></svg><span>Dojo</span></button><button data-v="spirits"><svg viewBox="0 0 24 24"><path d="M5 15c0-6 3-10 7-10s7 4 7 10c0 3-3 5-7 5s-7-2-7-5z"/><path d="M9.5 12h.01M14.5 12h.01"/></svg><span>Spirits</span></button><button data-v="dict"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg><span>Dict</span></button><button data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2 2 5 2 7 0M9 10h.01M15 10h.01"/></svg><span>Me</span></button></nav>
 <div id="toast" class="toast hide" role="status"></div>
 <script>
 {
@@ -268,8 +281,8 @@ const TIPS=["Hear something that sounds off? Tap 🚩 right after it plays. Toan
 const RK={streak:"day streak",xp:"XP",boss:"bosses beaten"};
 const TONES=[["ngang","Flat Blade","M5 20 L55 20"],["sắc","Rising Tiger","M5 32 L55 6"],["huyền","Falling Leaf","M5 16 L55 32"],["hỏi","Hook Kick","M5 14 Q28 40 55 20"],["ngã","Broken Wave","M5 20 L26 26 M32 16 L55 4"],["nặng","Stone Drop","M5 18 L38 34"]];
 const BELTS=[[0,"White belt","#f4f4f4"],[100,"Yellow belt","#ffd23f"],[250,"Orange belt","#ff9a3c"],[500,"Green belt","#3bbf6a"],[900,"Blue belt","#9fc4ff"],[1500,"Brown belt","#d9b08c"],[2500,"Black belt","#111"]];
-const APPV="v14 · 12 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
-const base={cards:{},days:[],done:[],rate:.85,cnt:{},xp:0,boss:{},caught:{},mute:false,dojoBest:0,rewards:null,lvl2:false,free:false,flags:[]};
+const APPV="v15 · 13 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
+const base={cards:{},days:[],done:[],rate:.85,cnt:{},xp:0,boss:{},caught:{},mute:false,dojoBest:0,rewards:null,lvl2:false,free:false,flags:[],dict:{}};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
 let S=Object.assign({},base,ld());
 if(!S.ver){const M={0:0,2:1,5:2,1:3,6:4},rm=o=>{const n={};for(const k in o){const [a,b]=k.split("-");if(M[a]!==undefined)n[M[a]+"-"+b]=o[k]}return n};S.cards=rm(S.cards||{});S.caught=rm(S.caught||{});S.done=(S.done||[]).filter(x=>M[x]!==undefined).map(x=>M[x]);const nb={};for(const k in (S.boss||{}))if(M[k]!==undefined)nb[M[k]]=1;S.boss=nb;S.ver=2;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -347,7 +360,7 @@ function hud(){const b=belt(S.xp),nx=BELTS[b+1],lo=BELTS[b][0];
 $("#hud").innerHTML=`<div class="av">${dep("happy")}</div><div class="logo">Việt Quest</div><div class="hstat"><span class="pill" title="Rank"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${BELTS[b][2]};box-shadow:0 0 0 2px #fff,0 0 0 3px #cbb8ff;vertical-align:-1px"></span> ${BELTS[b][1]}</span><span class="pill">🔥 ${streak()}</span><span class="pill">★ ${S.xp}</span></div>`;
 $("#xpbar").style.width=(nx?Math.min(100,(S.xp-lo)/(nx[0]-lo)*100):100)+"%"}
 /* cards */
-const allCards=()=>L.flatMap((l,i)=>l.v.map((w,j)=>({id:i+"-"+j,vi:w[0],en:w[1],li:i})));
+const allCards=()=>L.flatMap((l,i)=>l.v.map((w,j)=>({id:i+"-"+j,vi:w[0],en:w[1],li:i}))).concat(Object.entries(S.dict||{}).map(([k,w])=>({id:"d-"+k,vi:w.vi,en:w.en,li:"d"})));
 function addLesson(i){L[i].v.forEach((w,j)=>{const id=i+"-"+j;if(!S.cards[id])S.cards[id]={b:0,due:dn()}});save()}
 {let fx=0;for(const id in S.cards)if(S.cards[id].b>=2&&!S.caught[id]){S.caught[id]=dn();fx=1}if(fx)save()}
 const due=()=>allCards().filter(c=>S.cards[c.id]&&S.cards[c.id].due<=dn());
@@ -539,7 +552,7 @@ function feNew(){const pool=L.filter((l,i)=>open(i)).flatMap(l=>l.d),w=pick(pool
 FE={w,opts:o,ok:o.indexOf(w),ans:null,n:FE?FE.n:0,c:FE?FE.c:0,combo:FE?FE.combo:0};setTimeout(()=>sayFast(w[1]),250)}
 function djNew(){const e=pick(DW),w=e[0];DJ={w,m:e[1],t:toneOf(w),ans:null,combo:DJ?DJ.combo:0};setTimeout(()=>say(w,1),250)}
 function spirits(){const cs=allCards(),n=Object.keys(S.caught).length;
-return `<div class="card"><h2>Spirit book</h2><p>${n} of ${cs.length} word spirits caught. Train a word until it reaches two stars to catch it.</p></div>${L.map((l,i)=>`<h3>${esc(l.place)}</h3><div class="spgrid">${cs.filter(c=>c.li===i).map(c=>{const got=S.caught[c.id];return `<button class="sp" ${got?`data-say="${esc(c.vi)}"`:"disabled"} style="box-shadow:none;padding:6px">${spirit(c.vi,null,{locked:!got})}<b>${got?esc(c.vi):"???"}</b>${got?`<br><span class="tag">${esc(c.en)}</span>`:""}</button>`}).join("")}</div>`).join("")}`}
+return `<div class="card"><h2>Spirit book</h2><p>${n} of ${cs.length} word spirits caught. Train a word until it reaches two stars to catch it.</p></div>${L.map((l,i)=>`<h3>${esc(l.place)}</h3><div class="spgrid">${cs.filter(c=>c.li===i).map(c=>{const got=S.caught[c.id];return `<button class="sp" ${got?`data-say="${esc(c.vi)}"`:"disabled"} style="box-shadow:none;padding:6px">${spirit(c.vi,null,{locked:!got})}<b>${got?esc(c.vi):"???"}</b>${got?`<br><span class="tag">${esc(c.en)}</span>`:""}</button>`}).join("")}</div>`).join("")}${cs.some(c=>c.li==="d")?`<h3>⭐ From your Dict</h3><p class="tag">Words you saved in Dict. Train them until two stars to catch them.</p><div class="spgrid">${cs.filter(c=>c.li==="d").map(c=>{const got=S.caught[c.id];return `<button class="sp" data-say="${esc(c.vi)}" style="box-shadow:none;padding:6px">${spirit(c.vi,null,{locked:!got})}<b>${esc(c.vi)}</b><br><span class="tag">${esc(c.en)}</span></button>`}).join("")}</div>`:""}`}
 function me(){const b=belt(S.xp),t=dn();
 const vmsg=!hasTTS?"This browser has no speech. Use Chrome.":(VV?"Voice: "+esc(VV.name)+". ":"<b>No Vietnamese voice found.</b> ")+"If words sound wrong: Android Settings › search “Text-to-speech” › Preferred engine: Speech Services by Google › Language: Vietnamese › download the voice. Then close and reopen the app.";
 return `<div class="card"><h2>Dép</h2><p><b>${BELTS[b][1]}</b> · ${S.xp} XP${BELTS[b+1]?` · ${BELTS[b+1][0]-S.xp} XP to ${BELTS[b+1][1]}`:" · top rank"}</p><p class="tag">Daily streak: ${streak()} day${streak()===1?"":"s"}. Last 14 days:</p><div class="dots">${[...Array(14)].map((_,i)=>`<i class="${S.days.includes(t-13+i)?"f":""}" title="${i===13?"today":""}"></i>`).join("")}</div><p class="tag">Stages cleared: ${Object.keys(S.boss).length}/${L.length} · Spirits: ${Object.keys(S.caught).length}</p></div>
@@ -579,7 +592,7 @@ mr.start();render();$("#smsg").textContent="Recording… tap Stop when you finis
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(b)});
 async function voiceFile(type){const o={app:"viet-quest-voice",v:2,words:{},fix:FIX};for(const key in LOCB){const b=LOCB[key];if(b)o.words[key]={type:b.type,data:await b64(b)}}return new File([JSON.stringify(o)],type==="text/plain"?"viet-quest-voice.txt":"viet-quest-voice.json",{type})}
 function render(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===view||(view==="stage"&&b.dataset.v==="map")||(view==="studio"&&b.dataset.v==="me"))));
-app.innerHTML={map,stage,train,dojo,spirits,me,studio,test}[view]();const r=$("#rate");if(r)r.value=String(S.rate);hud();if(PQ&&PQ.hl)pqHL(PQ.i)}
+app.innerHTML={map,stage,train,dojo,spirits,me,studio,test,dict}[view]();const r=$("#rate");if(r)r.value=String(S.rate);hud();if(PQ&&PQ.hl)pqHL(PQ.i)}
 function openStage(i){stopAll();cur=i;view="stage";sub=S.lvl2?"real":"learn";RT=null;CH=null;B=null;rec=null;spIdx=0;render();scrollTo(0,0)}
 /* chant */
 function chant(withVoice){stopAll();const l=L[cur];beatOn(90);let i=0;const bar=60/90*4*1000;
@@ -655,6 +668,189 @@ mr.start();$("#rec").textContent="■ Stop";m.textContent="Recording… go!";set
 catch(err){rec=null;m.textContent="Microphone not available here.";$("#fb").classList.remove("hide")}}
 const FL=document.createElement("button");FL.id="flag";FL.className="flagchip hide";FL.type="button";document.body.appendChild(FL);
 FL.addEventListener("click",()=>{if(!LAST)return;S.flags=S.flags||[];if(!S.flags.some(f=>f.t===LAST))S.flags.push({t:LAST,d:dn()});save();FL.classList.add("hide");toast("Saved for Toanh 🚩 Thanks, Dép!")});
+/* ===== Dict: Vietnamese ⇄ English, Hanoi style =====
+   Layers: 1) Hanoi pack (dict/hanoi.txt, hand-written, Northern examples)
+           2) words and lines from the app's own lessons
+           3) OVDP Việt–Anh dictionary (dict/vi-en.txt, 42k entries, offline)
+           4) online: Gemini (key kept only on this phone) or free machine translation */
+const DX={q:"",res:"",busy:0,seq:0};let DXT=null;
+const VIRE=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const noAcc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[đĐ]/g,"d").toLowerCase();
+const dk=s=>s.normalize("NFC").toLowerCase().replace(/[“”"«»]/g,"").replace(/[.!?…,;:]+$/,"").replace(/\s+/g," ").trim();
+const lsj=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let DH=lsj("vq-dict-h",[]),AIC=lsj("vq-dict-ai",{}),GK=localStorage.getItem("vq-gem-key")||"",GM=localStorage.getItem("vq-gem-model")||"";
+if(!S.dict)S.dict={};
+let HN=null,VE=null,APW=null,NA=null,EI=null,DXL=null;
+/* --- data --- */
+function appWords(){if(APW)return APW;APW=new Map();const add=(vi,en,src)=>{const k=dk(vi);if(!k||!en)return;if(!APW.has(k))APW.set(k,{vi,en,src})};
+L.forEach((l,i)=>{const s="Station "+(i+1)+" · "+l.place;(l.v||[]).forEach(w=>add(w[0],w[1],s));(l.d||[]).forEach(x=>add(x[1],x[2],s));if(l.r)(l.r.d||[]).forEach(x=>add(x[1],x[2],s+" · Real talk"));if(l.g)(l.g.x||[]).forEach(x=>add(x[0],x[1],s));(l.ch||[]).forEach(x=>add(x[0],x[1],s+" · Rap"))});
+DW.forEach(w=>add(w[0],w[1],"Tone Dojo"));return APW}
+function dxLoad(){if(DXL)return DXL;DXL=Promise.all([fetch("dict/hanoi.txt").then(r=>r.ok?r.text():"").catch(()=>""),fetch("dict/vi-en.txt").then(r=>r.ok?r.text():"").catch(()=>"")]).then(([h,v])=>{
+HN=new Map();h.split("\n").forEach(ln=>{if(!ln||ln[0]==="#")return;const f=ln.split("|");if(f.length<5)return;const e={vi:f[0].trim(),en:f[1].trim(),ex:f[2].trim(),xs:f[3]?f[3].split(";;").map(x=>x.split("=")).filter(x=>x[0]&&x[1]):[],ns:f[4].trim()},k=dk(e.vi);if(!HN.has(k))HN.set(k,[]);HN.get(k).push(e)});
+VE=new Map();v.split("\n").forEach(ln=>{const i=ln.indexOf("\t");if(i<1)return;const k=dk(ln.slice(0,i));const d=ln.slice(i+1);if(VE.has(k))VE.set(k,VE.get(k)+" * "+d);else VE.set(k,d)});
+NA=new Map();const na=k=>{const n=noAcc(k);if(!NA.has(n))NA.set(n,[]);const a=NA.get(n);if(!a.includes(k))a.push(k)};
+HN.forEach((_,k)=>na(k));appWords().forEach((_,k)=>{if(k.split(" ").length<=4)na(k)});VE.forEach((_,k)=>na(k));
+if(!h&&!v)DXL=null}).catch(()=>{DXL=null});return DXL}
+/* OVDP format: "* noun - Bowl =bát sứ+china bowl -Pint * number -Eight" */
+function parseOV(d){return d.split(/\s*\*\s*/).filter(x=>x.trim()).map(g=>{let pos="",rest=g.trim();const m=rest.match(/^([^-=]{1,30}?)\s+-\s*/);if(m&&!/^-/.test(rest)){pos=m[1].trim();rest=rest.slice(m[0].length)}else rest=rest.replace(/^-\s*/,"");
+const senses=rest.split(/(?:^|\s)-\s*(?=\S)/).map(s=>{const p=s.split(/\s=/);return{t:p[0].trim(),ex:p.slice(1).map(x=>{const j=x.indexOf("+");return j<0?[x.trim(),""]:[x.slice(0,j).trim(),x.slice(j+1).trim()]}).filter(x=>x[0])}}).filter(s=>s.t||s.ex.length);return{pos:posEN(pos),senses}}).filter(g=>g.senses.length)}
+const POS={"danh từ":"noun","động từ":"verb","tính từ":"adjective","phó từ":"adverb","từ đệm":"particle","giới từ":"preposition","liên từ":"conjunction","đại từ":"pronoun","thán từ":"exclamation","excl":"exclamation","adj":"adjective","adv":"adverb","number":"number"};
+const posEN=p=>POS[p.toLowerCase()]||p;
+function ovShort(k){const d=VE&&VE.get(k);if(!d)return "";const g=parseOV(d);for(const x of g)for(const s of x.senses){let t=s.t.replace(/^xem\s+/i,"see ");if(t)return t.length>70?t.slice(0,68)+"…":t}return ""}
+function glossOf(k){const h=HN&&HN.get(k);if(h)return h[0].en;const a=appWords().get(k);if(a)return a.en;return ovShort(k)}
+const hasK=k=>(HN&&HN.has(k))||appWords().has(k)||(VE&&VE.has(k));
+/* split Vietnamese into dictionary chunks, longest match first */
+function segment(t){const toks=t.normalize("NFC").match(/[\p{L}\p{M}\p{N}]+|[^\s\p{L}\p{M}\p{N}]+/gu)||[],out=[];let i=0;
+while(i<toks.length){if(!/[\p{L}\p{N}]/u.test(toks[i])){i++;continue}let n=Math.min(5,toks.length-i),got=null;
+for(;n>=1;n--){const ws=toks.slice(i,i+n);if(ws.some(w=>!/[\p{L}\p{N}]/u.test(w)))continue;const k=dk(ws.join(" "));if(hasK(k)){got={vi:ws.join(" "),k};break}}
+if(!got){got={vi:toks[i],k:dk(toks[i])};n=1}got.en=glossOf(got.k);out.push(got);i+=n}return out}
+/* English -> Vietnamese reverse index */
+const ek=s=>s.toLowerCase().replace(/\([^)]*\)/g," ").replace(/[“”"!?.…]/g," ").replace(/^\s*(to|a|an|the)\s+/,"").replace(/\s+/g," ").trim();
+function enIndex(){if(EI)return EI;EI=new Map();const put=(key,vi,r)=>{key=ek(key);if(!key||key.length>40||key.split(" ").length>5)return;if(!EI.has(key))EI.set(key,[]);const a=EI.get(key);const o=a.find(x=>x.vi===vi);if(o)o.r=Math.min(o.r,r);else a.push({vi,r})};
+HN.forEach(es=>es.forEach(e=>e.en.split(/[\/;,]| or /).forEach(p=>put(p,e.vi,0))));
+appWords().forEach(a=>{if(a.vi.split(" ").length<=3)a.en.split(/[\/;,]| or /).forEach(p=>put(p,a.vi,1))});
+VE.forEach((d,k)=>{if(/^[A-ZĐ]/.test(k))return;let si=0;const syl=k.split(" ").length;parseOV(d).forEach(g=>g.senses.forEach(s=>{if(/^xem /i.test(s.t)||!s.t)return;s.t.split(/[;,]/).forEach(p=>put(p,k,2+Math.min(si,6)+(syl>2?2:0)));si++}))});
+EI.forEach(a=>a.sort((x,y)=>x.r-y.r||x.vi.length-y.vi.length));return EI}
+function enLook(q){const I=enIndex(),k=ek(q),tries=[k,k.replace(/ies$/,"y"),k.replace(/es$/,""),k.replace(/s$/,""),k.replace(/ed$/,""),k.replace(/ed$/,"e"),k.replace(/ing$/,""),k.replace(/ing$/,"e")];for(const t of tries)if(t&&I.has(t))return I.get(t).slice(0,10);return []}
+/* tones */
+const TN=[["ngang","level","#9fd3ff"],["sắc","rising","#ffb3c8"],["huyền","falling","#cbb8ff"],["hỏi","dipping","#ffe27a"],["ngã","broken","#ffb89a"],["nặng","heavy","#8fdcc2"]];
+const toneChips=t=>t.split(/\s+/).filter(w=>/\p{L}/u.test(w)).slice(0,8).map(w=>{const x=TN[toneOf(w)];return `<span class="dxt" style="background:${x[2]}">${esc(w.replace(/[^\p{L}]/gu,""))} <small>${x[0]} · ${x[1]}</small></span>`}).join("");
+/* --- online --- */
+const GEM="https://generativelanguage.googleapis.com/v1beta/";
+const SYS=`You are a friendly Hanoi Vietnamese tutor inside a learning app. The learner is Jeff, a Dutch man who lives in Hanoi with his Vietnamese wife. He learns Vietnamese through English and is at pre-intermediate level.
+Always use Northern (Hanoi) Vietnamese: Northern vocabulary (bát, cốc, thìa, ô, mũ, rẽ, muộn, đắt, lợn, ngô, nghìn, ốm = sick, tắc đường, điều hòa...), Northern particles (nhé, nhỉ, à, ạ, đấy, thế, cơ, chứ) and the natural spoken style a Hanoian really uses today. Never give a Southern-only word as the main answer; mention it only in north_south.
+Return ONLY one JSON object with exactly these keys:
+{"dir":"vi-en"|"en-vi","kind":"word"|"phrase"|"sentence","fixed":"","translation":"","natural":[{"vi":"","en":"","when":""}],"breakdown":[{"vi":"","en":"","note":""}],"explain":"","examples":[{"vi":"","en":""}],"north_south":"","register":"neutral"|"casual"|"polite"|"slang"|"rude"|"formal"}
+Rules:
+- vi-en: "translation" is the natural English meaning of the whole input in context, not word by word. If the input has typos or is missing diacritics, interpret it and put the corrected Vietnamese in "fixed" (else "").
+- en-vi: "translation" is the most natural thing a Hanoian would say in everyday speech. "natural" gives 1-3 alternatives (casual / polite / to an older person) and "when" says when to use each. Default pronouns: Jeff is "anh", his wife "em"; say in "when" if pronouns should change for other people.
+- vi-en: "natural" may give 0-2 more natural or more polite ways to say the same thing in Hanoi.
+- "breakdown": split the Vietnamese (the input for vi-en, your translation for en-vi) into meaningful chunks in order. Compound words and set phrases stay together; particles like nhé, nhỉ, ạ, à, đấy, thế get their own chunk. "en" is the meaning in this context; "note" is a short tip (grammar, tone, politeness) or "".
+- "explain": 1-3 short sentences in simple English about meaning, nuance, politeness or culture. For a single word also list its main other meanings.
+- "examples": for a word or short phrase, exactly 2 short everyday Hanoi examples (market, food, Grab, family, friends, work); for a full sentence, [].
+- "north_south": if Southern Vietnam uses a different word or meaning, explain briefly (e.g. "South says chén, not bát"); else "".
+Use simple English (B1). Keep all Vietnamese with correct diacritics.`;
+const tmo=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+async function gemModels(key){const r=await fetch(GEM+"models?pageSize=200",{headers:{"x-goog-api-key":key},signal:tmo(15000)});const j=await r.json().catch(()=>({}));
+if(!r.ok)throw new Error(r.status===400||r.status===403?"key":"net");
+const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace(/^models\//,"")).filter(n=>/flash/i.test(n)&&!/image|tts|audio|live|embed|vision|robot|computer|native/i.test(n));
+const ver=n=>{const m=n.match(/(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0};
+const sc=n=>(/flash-latest$/.test(n)?100:0)+ver(n)*10-(/lite/.test(n)?6:0)-(/preview|exp/.test(n)?3:0)-(/\d{3}$/.test(n)?1:0);
+return ms.sort((a,b)=>sc(b)-sc(a)).slice(0,5)}
+async function gemAsk(text,dir){if(!GK)throw new Error("nokey");let list=lsj("vq-gem-list",null);if(!list||!list.length){list=await gemModels(GK);lss("vq-gem-list",list)}
+if(GM)list=[GM,...list.filter(x=>x!==GM)];let last="none";
+for(const m of list){let r;try{r=await fetch(GEM+"models/"+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GK},signal:tmo(30000),
+body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{role:"user",parts:[{text:JSON.stringify({input:text,direction:dir})}]}],generationConfig:{responseMimeType:"application/json",maxOutputTokens:8192}})})}catch(e){last="net";continue}
+const j=await r.json().catch(()=>({}));
+if(!r.ok){last=r.status===429?"quota":r.status===400&&/key/i.test(JSON.stringify(j))?"key":"model";if(last==="key")break;continue}
+const c=j.candidates&&j.candidates[0],t=c&&c.content&&(c.content.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
+if(!t){last="empty";continue}
+try{const o=JSON.parse(t.replace(/^```(json)?|```$/g,"").trim());if(m!==GM){GM=m;localStorage.setItem("vq-gem-model",m)}return o}catch(e){last="json";continue}}
+throw new Error(last)}
+async function freeMT(text,sl,tl){try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+sl+"&tl="+tl+"&dt=t&q="+encodeURIComponent(text),{signal:tmo(10000)});if(!r.ok)throw 0;const j=await r.json(),t=(j[0]||[]).map(x=>x[0]).join("");if(t)return t;throw 0}
+catch(e){const r=await fetch("https://api.mymemory.translated.net/get?langpair="+sl+"|"+tl+"&q="+encodeURIComponent(text.slice(0,480)),{signal:tmo(10000)});const j=await r.json();const t=j&&j.responseData&&j.responseData.translatedText;if(!t||j.responseStatus!=200)throw 0;return t}}
+/* --- lookup --- */
+const isVi=q=>VIRE.test(q);
+const isSentence=q=>q.trim().split(/\s+/).length>4||/[.!?…]\s*\S/.test(q.trim())||/[.?!]$/.test(q.trim())&&q.trim().split(/\s+/).length>2;
+function dirOf(q){if(isVi(q))return "vi";const k=dk(q);if(NA&&NA.has(noAcc(k))&&!(EI&&EI.has(ek(q))))return "vi?";return "en"}
+function hist(q){q=q.trim();if(!q)return;DH=[q,...DH.filter(x=>x!==q)].slice(0,40);lss("vq-dict-h",DH)}
+async function dxRun(q,ai){clearTimeout(DXT);q=(q||"").trim();DX.q=q;const id=++DX.seq;const box=$("#dxres");if(!box)return;if(!q){box.innerHTML=dxEmpty();return}
+if(!HN){box.innerHTML=`<div class="card"><p class="tag">Opening the dictionary…</p></div>`;await dxLoad();if(id!==DX.seq)return}
+if(!HN){box.innerHTML=`<div class="card"><p>The dictionary file couldn't load. Connect to the internet once, then it works offline.</p></div>`;return}
+let dir=dirOf(q),sent=isSentence(q);
+let h=dir==="en"?enHTML(q,sent,ai||AIC[(dir==="en"?"en|":"vi|")+dk(q)]):viHTML(q,sent,dir==="vi?");
+const online=navigator.onLine,ck=(dir==="en"?"en|":"vi|")+dk(q),cached=AIC[ck];
+let aiH="";if(cached)aiH=aiHTML(cached,true);else if(ai)aiH=`<div class="card dxai" id="dxai"><p class="tag">✨ ${GK&&online?"Asking AI for the Hanoi way to say it…":"Translating…"}</p></div>`;
+else if(online&&(sent||dir==="en"||!GK))aiH="";
+box.innerHTML=aiH+h+(!cached&&!ai?aiOffer(dir,sent):"");
+if(ai&&!cached){hist(q);await dxAI(q,dir==="en"?"en-vi":"vi-en",id,ck,sent)}}
+function aiOffer(dir,sent){if(!navigator.onLine)return `<p class="tag center">Offline: showing the built-in dictionary only.</p>`;return `<div class="center" style="margin:-4px 0 14px"><button class="go" data-dx="ai">✨ ${GK?"Smart translate (Hanoi context)":sent?"Translate the whole sentence":"Translate online"}</button></div>`}
+async function dxAI(q,dir,id,ck,sent){const el=()=>$("#dxai");
+if(GK&&navigator.onLine){try{const o=await gemAsk(q,dir);o._q=q;AIC[ck]=o;const ks=Object.keys(AIC);if(ks.length>150)delete AIC[ks[0]];lss("vq-dict-ai",AIC);if(id===DX.seq&&el())el().outerHTML=aiHTML(o);return}
+catch(e){const m=e.message;if(id!==DX.seq||!el())return;
+const msg=m==="key"?"The AI key doesn't work. Check it in ⚙ Smart mode below.":m==="quota"?"Today's free AI limit is used up. Showing machine translation instead.":m==="net"?"No connection to the AI. Showing machine translation.":"The AI didn't answer properly. Showing machine translation.";
+el().innerHTML=`<p class="note">${msg}</p>`}}
+try{const sl=dir==="en-vi"?"en":"vi",tl=dir==="en-vi"?"vi":"en",t=await freeMT(q,sl,tl);if(id!==DX.seq||!el())return;
+const vi=dir==="en-vi"?t:q,seg=segment(vi);
+el().innerHTML=`${el().innerHTML.includes("note")?el().innerHTML:""}<h3 style="margin-top:0">Machine translation</h3><div class="dxbig">${esc(t)} ${dir==="en-vi"?spk(t,"🔊"):""}</div><p class="tag">Plain machine translation, not checked for Hanoi style.${GK?"":" Turn on ✨ Smart mode below for natural Hanoi Vietnamese with explanations."}</p>${segHTML(seg)}`}
+catch(e){if(id===DX.seq&&el())el().innerHTML+=`<p class="tag">Couldn't reach the translator. The dictionary below works offline.</p>`}}
+/* --- render pieces --- */
+const star=(vi,en)=>{const on=!!S.dict[dk(vi)];return `<button class="dxstar${on?" on":""}" data-dxs="${esc(vi)}" data-dxe="${esc(en)}" aria-label="${on?"Saved":"Save"} ${esc(vi)} to Spirits">${on?"★ Saved":"☆ Save"}</button>`};
+const exRow=(v,e)=>`<div class="dxex">${spk(v,"🔊")}<div><b class="vi">${esc(v)}</b><div class="en">${esc(e)}</div></div></div>`;
+function hnCard(e){return `<div class="card pop dxcard"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div><div class="dxhw">${esc(e.vi)}</div><div class="dxen">${esc(e.en)}</div></div><div class="row" style="flex-wrap:nowrap">${spk(e.vi,"🔊")}${spk(e.vi,"🐢",1)}</div></div>
+<div class="dxtones">${toneChips(e.vi)}</div><p style="margin:8px 0">${esc(e.ex)}</p>${e.xs.length?`<div class="tag" style="font-weight:800">How Hanoians say it</div>${e.xs.map(x=>exRow(x[0],x[1])).join("")}`:""}
+${e.ns?`<p class="note" style="margin-top:8px">🧭 <b>North vs South:</b> ${esc(e.ns)}</p>`:""}<div class="row" style="margin-top:8px">${star(e.vi,e.en)}<span class="tag">Hanoi pack</span></div></div>`}
+function ovCard(k,vi){const d=VE.get(k);if(!d)return "";const g=parseOV(d);let ptr="";
+const body=g.map(x=>`${x.pos?`<div class="dxpos">${esc(x.pos)}</div>`:""}<ol class="dxol">${x.senses.map(s=>{const m=s.t.match(/^xem\s+(.+)$/i);if(m)ptr=m[1].split(/[;,]/)[0].trim();return `<li>${m?`see <button class="dxlink" data-dxq="${esc(ptr)}">${esc(ptr)}</button>`:esc(s.t)}${s.ex.slice(0,2).map(x=>`<div class="dxex2"><b>${esc(x[0])}</b>${x[1]?` · <span class="en">${esc(x[1])}</span>`:""}</div>`).join("")}</li>`}).join("")}</ol>`).join("");
+const first=(g[0]&&g[0].senses[0]&&g[0].senses[0].t)||"";
+return `<div class="card dxcard"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div class="dxhw" style="font-size:26px">${esc(vi)}</div>${spk(vi,"🔊")}</div><div class="dxtones">${toneChips(vi)}</div>${body}<div class="row">${star(vi,first.replace(/^xem .*/i,""))}<span class="tag">Dictionary (OVDP)</span></div></div>`}
+function apCard(a){return `<div class="card dxcard"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><b class="vi">${esc(a.vi)}</b><div class="en">${esc(a.en)}</div></div>${spk(a.vi,"🔊")}</div><p class="tag" style="margin:6px 0 0">📍 In your lessons: ${esc(a.src)}</p></div>`}
+function segHTML(seg){if(!seg.length)return "";return `<div class="tag" style="font-weight:800;margin-top:10px">Word by word</div><div class="dxseg">${seg.map(s=>`<button class="dxchip" data-dxq="${esc(s.vi)}"><b>${esc(s.vi)}</b><span>${esc(s.en||"?")}</span></button>`).join("")}</div><p class="tag">Tap a chunk to open it.</p>`}
+function viHTML(q,sent,noacc){const k=dk(q);let h="";
+const hn=HN.get(k)||[],ap=appWords().get(k),ov=VE.has(k);
+hn.forEach(e=>h+=hnCard(e));if(ap&&!hn.some(e=>dk(e.vi)===k&&e.en===ap.en))h+=apCard(ap);if(ov)h+=ovCard(k,q.trim());
+if(!h||sent){const seg=segment(q);if(seg.length>1||!h)h+=`<div class="card dxcard">${noacc?"":""}${segHTML(seg)}</div>`}
+const n=noAcc(k),sug=(NA.get(n)||[]).filter(x=>x!==k).slice(0,8);
+const found=!!(hn.length||ap||ov);if(sug.length){const sh=`<div class="card dxcard"><div class="tag" style="font-weight:800">${noacc||!found?"Did you mean…":"Same letters, other tones"}</div><div class="dxseg">${sug.slice(0,noacc||!found?8:6).map(s=>`<button class="dxchip" data-dxq="${esc(s)}"><b>${esc(s)}</b><span>${esc(glossOf(s))}</span></button>`).join("")}</div></div>`;h=noacc||!found?sh+h:h+sh}
+if(!hn.length&&!ap&&!ov&&!sent){const pre=[];for(const kk of HN.keys())if(kk.startsWith(k)&&pre.length<6)pre.push(kk);
+if(pre.length)h+=`<div class="card dxcard"><div class="tag" style="font-weight:800">Starts with “${esc(q)}”</div><div class="dxseg">${pre.map(s=>`<button class="dxchip" data-dxq="${esc(s)}"><b>${esc(s)}</b><span>${esc(glossOf(s))}</span></button>`).join("")}</div></div>`}
+return h}
+function enHTML(q,sent,hasAI){if(sent)return hasAI?"":`<div class="card dxcard"><p class="tag" style="margin:0">English sentence: tap the button for the Vietnamese.</p></div>`;
+const r=enLook(q);if(!r.length)return hasAI?"":`<div class="card dxcard"><p style="margin:0">No offline match for “${esc(q)}”.${navigator.onLine?" Try the translate button.":""}</p></div>`;
+const top=r.filter(x=>HN.has(dk(x.vi)));let h="";top.slice(0,2).forEach(x=>HN.get(dk(x.vi)).slice(0,1).forEach(e=>h+=hnCard(e)));
+const rest=r.filter(x=>!top.slice(0,2).includes(x));
+if(rest.length)h+=`<div class="card dxcard"><div class="tag" style="font-weight:800">${h?"Other words":"Vietnamese words for “"+esc(q)+"”"}</div><div class="dxseg">${rest.map(x=>`<button class="dxchip" data-dxq="${esc(x.vi)}"><b>${esc(x.vi)}</b><span>${esc(glossOf(dk(x.vi)))}</span></button>`).join("")}</div><p class="tag">Tap a word for meaning, examples and sound.</p></div>`;
+return h}
+function aiHTML(o,cached){const vi2en=o.dir!=="en-vi",tr=o.translation||"",reg=o.register&&o.register!=="neutral"?`<span class="dxreg">${esc(o.register)}</span>`:"";
+const nat=(o.natural||[]).filter(x=>x&&x.vi);const ex=(o.examples||[]).filter(x=>x&&x.vi);const bd=(o.breakdown||[]).filter(x=>x&&x.vi);
+const mainVi=vi2en?(o.fixed||o._q||""):tr;
+return `<div class="card pop dxcard dxai" id="dxai"><div class="row" style="justify-content:space-between"><span class="tag" style="font-weight:800">✨ Smart translate${cached?" · saved":""}</span>${reg}</div>
+${vi2en&&o.fixed&&dk(o.fixed)!==dk(o._q||"")?`<p class="tag" style="margin:4px 0">Did you mean: <b class="vi">${esc(o.fixed)}</b></p>`:""}
+<div class="dxbig">${esc(tr)}</div>${!vi2en?`<div class="row">${spk(tr,"🔊 Listen")}${spk(tr,"🐢 Slow",1)}${star(tr,o._q||"")}</div>`:`<div class="row">${spk(mainVi,"🔊 Listen")}${spk(mainVi,"🐢 Slow",1)}${(o.kind!=="sentence")?star(mainVi,tr):""}</div>`}
+${o.explain?`<p style="margin:10px 0 6px">${esc(o.explain)}</p>`:""}
+${nat.length?`<div class="tag" style="font-weight:800;margin-top:8px">${vi2en?"Other natural ways (Hanoi)":"Other ways to say it"}</div>${nat.map(x=>`<div class="dxex">${spk(x.vi,"🔊")}<div><b class="vi">${esc(x.vi)}</b>${x.en?`<div class="en">${esc(x.en)}</div>`:""}${x.when?`<div class="tag">${esc(x.when)}</div>`:""}</div></div>`).join("")}`:""}
+${bd.length?`<div class="tag" style="font-weight:800;margin-top:10px">Piece by piece</div><div class="dxbd">${bd.map(x=>`<button class="dxpiece" data-dxq="${esc(x.vi)}"><b>${esc(x.vi)}</b><span>${esc(x.en||"")}</span>${x.note?`<i>${esc(x.note)}</i>`:""}</button>`).join("")}</div>`:""}
+${ex.length?`<div class="tag" style="font-weight:800;margin-top:10px">How Hanoians say it</div>${ex.map(x=>exRow(x.vi,x.en||"")).join("")}`:""}
+${o.north_south?`<p class="note" style="margin-top:8px">🧭 <b>North vs South:</b> ${esc(o.north_south)}</p>`:""}</div>`}
+function dxEmpty(){const sv=Object.values(S.dict).length;return `${DH.length?`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Recent</h3><button data-dx="hclr" style="min-height:36px;font-size:14px">Clear</button></div><div class="dxseg" style="margin-top:8px">${DH.slice(0,24).map(q=>`<button class="dxchip" data-dxq="${esc(q)}"><b>${esc(q.length>40?q.slice(0,38)+"…":q)}</b></button>`).join("")}</div></div>`:""}
+<div class="card"><h3 style="margin-top:0">Try it</h3><div class="dxseg">${["nhỉ","bát","đắt quá","hâm","How much is this?","I'm running late","an com chua"].map(q=>`<button class="dxchip" data-dxq="${esc(q)}"><b>${esc(q)}</b></button>`).join("")}</div><p class="tag">Tip: in any app, select text › <b>Share</b> › <b>Việt Quest</b> to look it up here.${sv?` You saved ${sv} word${sv>1?"s":""}: they are in Train and Spirits.`:""}</p></div>`}
+function dict(){setTimeout(()=>{const t=$("#dxq");if(t&&DX.q){t.value=DX.q;dxGrow(t)}dxRun(DX.q,DX.auto);DX.auto=0},0);dxLoad();
+return `<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Dict</h2><span class="tag">Vietnamese ⇄ English · Hanoi style</span></div>
+<textarea id="dxq" rows="2" placeholder="Paste or type Vietnamese or English…" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;margin:10px 0 8px;font-size:18px;resize:none"></textarea>
+<div class="row"><button class="go" id="dxpaste" style="flex:1 1 140px;min-height:54px;font-size:18px">📋 Paste</button><button class="gold" id="dxgo" style="flex:1 1 120px;min-height:54px">✨ Translate</button><button id="dxclr" aria-label="Clear">✕</button></div>
+<p class="tag" id="dxst" style="margin:8px 0 0">${GK?"✨ Smart mode on (Gemini). ":"Smart mode off: machine translation + offline dictionary. "}${navigator.onLine?"":"<b>Offline</b>: built-in dictionary only."}</p></div>
+<div id="dxres"></div>
+<div class="card"><details${GK?"":""}><summary><b>⚙ Smart mode (AI)</b> ${GK?"· on":"· off"}</summary>
+<p class="tag">Smart mode uses Google's free Gemini AI to translate whole sentences the way people in Hanoi really talk, with a piece-by-piece explanation. The key stays only on this phone.</p>
+<ol class="tag" style="padding-left:20px;margin:6px 0"><li>On a computer or phone, open <b>aistudio.google.com/apikey</b> and sign in with a Google account.</li><li>Tap <b>Create API key</b>, then copy it.</li><li>Paste it here and tap Save.</li></ol>
+<div class="row"><input id="dxkey" type="password" placeholder="${GK?"Key saved ✓ (paste to replace)":"Paste the key here"}" autocomplete="off" style="flex:1 1 200px"><button class="go" id="dxksave">Save</button>${GK?`<button id="dxkdel">Remove</button>`:""}</div>
+<p class="tag" id="dxkm">${GK&&GM?"Model: "+esc(GM):""}</p><p class="tag">Free plan: a daily limit, and Google may use what you type to improve its AI. Don't paste private things (bank, passwords).</p></details></div>
+<p class="tag center">Offline dictionary: Việt Quest Hanoi pack, plus the Vietnamese–English dictionary of the Open Vietnamese Dictionary Project (GPL).</p>`}
+function dxGrow(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight+4,220)+"px"}
+function dxSave(vi,en){const k=dk(vi);if(S.dict[k]){delete S.dict[k];delete S.cards["d-"+k];save();toast("Removed from Spirits");return false}
+S.dict[k]={vi:vi.trim(),en:(en||"").trim()||glossOf(k)||"?",t:dn()};S.cards["d-"+k]={b:0,due:dn()};save();sfx.ok();toast("Saved! It's a new spirit to train ⭐");return true}
+app.addEventListener("input",e=>{if(e.target.id!=="dxq")return;dxGrow(e.target);clearTimeout(DXT);const v=e.target.value;DXT=setTimeout(()=>dxRun(v,0),300)});
+app.addEventListener("keydown",e=>{if(e.target.id==="dxq"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();dxRun(e.target.value,1)}});
+app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||view!=="dict")return;const d=b.dataset;
+const setQ=(q,ai)=>{const t=$("#dxq");if(t){t.value=q;dxGrow(t)}dxRun(q,ai);scrollTo({top:0,behavior:"smooth"})};
+if(d.dxq!==undefined){hist(d.dxq);setQ(d.dxq,0);return}
+if(d.dxs!==undefined){const on=dxSave(d.dxs,d.dxe);document.querySelectorAll(".dxstar").forEach(x=>{if(dk(x.dataset.dxs)===dk(d.dxs)){x.classList.toggle("on",on);x.textContent=on?"★ Saved":"☆ Save"}});return}
+if(d.dx==="ai"){dxRun($("#dxq").value,1);return}
+if(d.dx==="hclr"){DH=[];lss("vq-dict-h",DH);dxRun("",0);return}
+switch(b.id){
+case"dxpaste":{let t="";try{t=await navigator.clipboard.readText()}catch(x){}if(t&&t.trim()){setQ(t.trim(),1)}else{const q=$("#dxq");q.focus();toast("Long-press the box and choose Paste")}break}
+case"dxgo":dxRun($("#dxq").value,1);break;
+case"dxclr":{const q=$("#dxq");q.value="";dxGrow(q);DX.q="";dxRun("",0);q.focus();break}
+case"dxksave":{const v=$("#dxkey").value.trim(),m=$("#dxkm");if(!v){m.textContent="Paste the key first.";break}m.textContent="Checking the key…";
+try{const list=await gemModels(v);if(!list.length)throw new Error("model");GK=v;localStorage.setItem("vq-gem-key",v);lss("vq-gem-list",list);GM="";localStorage.removeItem("vq-gem-model");AIC={};lss("vq-dict-ai",AIC);
+try{await gemAsk("nhỉ","vi-en");m.textContent="Key works ✓ Model: "+GM}catch(x){m.textContent=x.message==="quota"?"Key saved. The free limit is used up right now; try again later.":"Key saved, but a test lookup failed ("+x.message+"). Try a lookup."}
+sfx.ok();const st=$("#dxst");if(st)st.textContent="✨ Smart mode on (Gemini)."}
+catch(x){m.textContent=x.message==="key"?"That key was not accepted. Copy it again from AI Studio.":navigator.onLine?"Couldn't check the key ("+x.message+"). Try again.":"You're offline. Connect and try again."}break}
+case"dxkdel":GK="";GM="";localStorage.removeItem("vq-gem-key");localStorage.removeItem("vq-gem-model");localStorage.removeItem("vq-gem-list");render();break}});
+/* Share target / ?q= link */
+{const p=new URLSearchParams(location.search),t=[p.get("text"),p.get("title"),p.get("q")].find(x=>x&&x.trim());if(t){DX.q=t.trim().replace(/^"|"$/g,"").slice(0,600);DX.auto=1;view="dict";hist(DX.q);history.replaceState(null,"",location.pathname)}}
+
 function lastSaid(t){LAST=t;if(view==="studio")return;FL.textContent=(S.flags||[]).length?"🚩 Sounds wrong?":"🚩 Sounds wrong? Tell Toanh";FL.classList.remove("hide");clearTimeout(FL.h);FL.h=setTimeout(()=>FL.classList.add("hide"),7000)}
 render();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});
