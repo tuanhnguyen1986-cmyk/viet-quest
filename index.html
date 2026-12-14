@@ -281,7 +281,7 @@ const TIPS=["Hear something that sounds off? Tap 🚩 right after it plays. Toan
 const RK={streak:"day streak",xp:"XP",boss:"bosses beaten"};
 const TONES=[["ngang","Flat Blade","M5 20 L55 20"],["sắc","Rising Tiger","M5 32 L55 6"],["huyền","Falling Leaf","M5 16 L55 32"],["hỏi","Hook Kick","M5 14 Q28 40 55 20"],["ngã","Broken Wave","M5 20 L26 26 M32 16 L55 4"],["nặng","Stone Drop","M5 18 L38 34"]];
 const BELTS=[[0,"White belt","#f4f4f4"],[100,"Yellow belt","#ffd23f"],[250,"Orange belt","#ff9a3c"],[500,"Green belt","#3bbf6a"],[900,"Blue belt","#9fc4ff"],[1500,"Brown belt","#d9b08c"],[2500,"Black belt","#111"]];
-const APPV="v15 · 13 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
+const APPV="v16 · 14 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
 const base={cards:{},days:[],done:[],rate:.85,cnt:{},xp:0,boss:{},caught:{},mute:false,dojoBest:0,rewards:null,lvl2:false,free:false,flags:[],dict:{}};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
 let S=Object.assign({},base,ld());
@@ -732,21 +732,26 @@ Rules:
 - "north_south": if Southern Vietnam uses a different word or meaning, explain briefly (e.g. "South says chén, not bát"); else "".
 Use simple English (B1). Keep all Vietnamese with correct diacritics.`;
 const tmo=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
-async function gemModels(key){const r=await fetch(GEM+"models?pageSize=200",{headers:{"x-goog-api-key":key},signal:tmo(15000)});const j=await r.json().catch(()=>({}));
-if(!r.ok)throw new Error(r.status===400||r.status===403?"key":"net");
+let GERR="";
+const gErr=(r,j)=>{const e=(j&&j.error)||{},rs=(e.details||[]).map(d=>d.reason).filter(Boolean).join(",");return "HTTP "+r.status+(e.status?" "+e.status:"")+(rs?" "+rs:"")+(e.message?": "+String(e.message).slice(0,160):"")};
+const gKeyErr=(r,j)=>r.status===401||r.status===403||(r.status===400&&/API_KEY|api key/i.test(JSON.stringify(j)));
+async function gemModels(key){let r;try{r=await fetch(GEM+"models?pageSize=200",{headers:{"x-goog-api-key":key},signal:tmo(12000)})}catch(e){GERR=e.name==="AbortError"?"timed out":String(e.message||e);throw new Error("net")}
+const j=await r.json().catch(()=>({}));
+if(!r.ok){GERR=gErr(r,j);throw new Error(gKeyErr(r,j)?"key":"net")}
 const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace(/^models\//,"")).filter(n=>/flash/i.test(n)&&!/image|tts|audio|live|embed|vision|robot|computer|native/i.test(n));
 const ver=n=>{const m=n.match(/(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0};
 const sc=n=>(/flash-latest$/.test(n)?100:0)+ver(n)*10-(/lite/.test(n)?6:0)-(/preview|exp/.test(n)?3:0)-(/\d{3}$/.test(n)?1:0);
-return ms.sort((a,b)=>sc(b)-sc(a)).slice(0,5)}
-async function gemAsk(text,dir){if(!GK)throw new Error("nokey");let list=lsj("vq-gem-list",null);if(!list||!list.length){list=await gemModels(GK);lss("vq-gem-list",list)}
-if(GM)list=[GM,...list.filter(x=>x!==GM)];let last="none";
-for(const m of list){let r;try{r=await fetch(GEM+"models/"+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GK},signal:tmo(30000),
-body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{role:"user",parts:[{text:JSON.stringify({input:text,direction:dir})}]}],generationConfig:{responseMimeType:"application/json",maxOutputTokens:8192}})})}catch(e){last="net";continue}
-const j=await r.json().catch(()=>({}));
-if(!r.ok){last=r.status===429?"quota":r.status===400&&/key/i.test(JSON.stringify(j))?"key":"model";if(last==="key")break;continue}
+return ms.sort((a,b)=>sc(b)-sc(a)).slice(0,4)}
+async function gemAsk(text,dir,tick){if(!GK)throw new Error("nokey");let list=lsj("vq-gem-list",null);if(!list||!list.length){try{list=await gemModels(GK)}catch(e){if(e.message==="key")throw e;list=[]}if(list.length)lss("vq-gem-list",list)}
+if(!list.length)list=["gemini-flash-latest","gemini-flash-lite-latest"];
+if(GM)list=[GM,...list.filter(x=>x!==GM)];list=list.slice(0,3);let last="none";
+const call=(m,think)=>fetch(GEM+"models/"+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GK},signal:tmo(40000),
+body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{role:"user",parts:[{text:JSON.stringify({input:text,direction:dir})}]}],generationConfig:Object.assign({responseMimeType:"application/json",maxOutputTokens:8192},think?{thinkingConfig:{thinkingLevel:"low"}}:{})})});
+for(const m of list){let r,j;tick&&tick(m);try{r=await call(m,1);j=await r.json().catch(()=>({}));if(r.status===400&&/think/i.test(JSON.stringify(j))){r=await call(m,0);j=await r.json().catch(()=>({}))}}catch(e){GERR=e.name==="AbortError"?"no answer after 40 s":String(e.message||e);last="net";continue}
+if(!r.ok){GERR=m+": "+gErr(r,j);last=r.status===429?"quota":gKeyErr(r,j)?"key":"model";if(last==="key")break;continue}
 const c=j.candidates&&j.candidates[0],t=c&&c.content&&(c.content.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
-if(!t){last="empty";continue}
-try{const o=JSON.parse(t.replace(/^```(json)?|```$/g,"").trim());if(m!==GM){GM=m;localStorage.setItem("vq-gem-model",m)}return o}catch(e){last="json";continue}}
+if(!t){GERR=m+": empty answer"+(c&&c.finishReason?" ("+c.finishReason+")":"");last="empty";continue}
+try{const o=JSON.parse(t.replace(/^```(json)?|```$/g,"").trim());if(m!==GM){GM=m;localStorage.setItem("vq-gem-model",m)}GERR="";return o}catch(e){GERR=m+": answer was not JSON";last="json";continue}}
 throw new Error(last)}
 async function freeMT(text,sl,tl){try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+sl+"&tl="+tl+"&dt=t&q="+encodeURIComponent(text),{signal:tmo(10000)});if(!r.ok)throw 0;const j=await r.json(),t=(j[0]||[]).map(x=>x[0]).join("");if(t)return t;throw 0}
 catch(e){const r=await fetch("https://api.mymemory.translated.net/get?langpair="+sl+"|"+tl+"&q="+encodeURIComponent(text.slice(0,480)),{signal:tmo(10000)});const j=await r.json();const t=j&&j.responseData&&j.responseData.translatedText;if(!t||j.responseStatus!=200)throw 0;return t}}
@@ -767,9 +772,9 @@ box.innerHTML=aiH+h+(!cached&&!ai?aiOffer(dir,sent):"");
 if(ai&&!cached){hist(q);await dxAI(q,dir==="en"?"en-vi":"vi-en",id,ck,sent)}}
 function aiOffer(dir,sent){if(!navigator.onLine)return `<p class="tag center">Offline: showing the built-in dictionary only.</p>`;return `<div class="center" style="margin:-4px 0 14px"><button class="go" data-dx="ai">✨ ${GK?"Smart translate (Hanoi context)":sent?"Translate the whole sentence":"Translate online"}</button></div>`}
 async function dxAI(q,dir,id,ck,sent){const el=()=>$("#dxai");
-if(GK&&navigator.onLine){try{const o=await gemAsk(q,dir);o._q=q;AIC[ck]=o;const ks=Object.keys(AIC);if(ks.length>150)delete AIC[ks[0]];lss("vq-dict-ai",AIC);if(id===DX.seq&&el())el().outerHTML=aiHTML(o);return}
+if(GK&&navigator.onLine){try{const t0=Date.now(),iv=setInterval(()=>{const e=el();if(e&&!e.querySelector(".dxbig"))e.innerHTML=`<p class="tag">✨ Asking AI for the Hanoi way to say it… ${Math.round((Date.now()-t0)/1000)} s</p>`;else clearInterval(iv)},1000);let o;try{o=await gemAsk(q,dir)}finally{clearInterval(iv)}o._q=q;AIC[ck]=o;const ks=Object.keys(AIC);if(ks.length>150)delete AIC[ks[0]];lss("vq-dict-ai",AIC);if(id===DX.seq&&el())el().outerHTML=aiHTML(o);return}
 catch(e){const m=e.message;if(id!==DX.seq||!el())return;
-const msg=m==="key"?"The AI key doesn't work. Check it in ⚙ Smart mode below.":m==="quota"?"Today's free AI limit is used up. Showing machine translation instead.":m==="net"?"No connection to the AI. Showing machine translation.":"The AI didn't answer properly. Showing machine translation.";
+const msg=(m==="key"?"The AI key doesn't work. Check it in ⚙ Smart mode below.":m==="quota"?"Today's free AI limit is used up. Showing machine translation instead.":m==="net"?"No connection to the AI. Showing machine translation.":"The AI didn't answer properly. Showing machine translation.")+(GERR?` <small>(${esc(GERR)})</small>`:"");
 el().innerHTML=`<p class="note">${msg}</p>`}}
 try{const sl=dir==="en-vi"?"en":"vi",tl=dir==="en-vi"?"vi":"en",t=await freeMT(q,sl,tl);if(id!==DX.seq||!el())return;
 const vi=dir==="en-vi"?t:q,seg=segment(vi);
@@ -842,11 +847,14 @@ switch(b.id){
 case"dxpaste":{let t="";try{t=await navigator.clipboard.readText()}catch(x){}if(t&&t.trim()){setQ(t.trim(),1)}else{const q=$("#dxq");q.focus();toast("Long-press the box and choose Paste")}break}
 case"dxgo":dxRun($("#dxq").value,1);break;
 case"dxclr":{const q=$("#dxq");q.value="";dxGrow(q);DX.q="";dxRun("",0);q.focus();break}
-case"dxksave":{const v=$("#dxkey").value.trim(),m=$("#dxkm");if(!v){m.textContent="Paste the key first.";break}m.textContent="Checking the key…";
-try{const list=await gemModels(v);if(!list.length)throw new Error("model");GK=v;localStorage.setItem("vq-gem-key",v);lss("vq-gem-list",list);GM="";localStorage.removeItem("vq-gem-model");AIC={};lss("vq-dict-ai",AIC);
-try{await gemAsk("nhỉ","vi-en");m.textContent="Key works ✓ Model: "+GM}catch(x){m.textContent=x.message==="quota"?"Key saved. The free limit is used up right now; try again later.":"Key saved, but a test lookup failed ("+x.message+"). Try a lookup."}
-sfx.ok();const st=$("#dxst");if(st)st.textContent="✨ Smart mode on (Gemini)."}
-catch(x){m.textContent=x.message==="key"?"That key was not accepted. Copy it again from AI Studio.":navigator.onLine?"Couldn't check the key ("+x.message+"). Try again.":"You're offline. Connect and try again."}break}
+case"dxksave":{const v=$("#dxkey").value.trim().replace(/\s+/g,""),m=$("#dxkm");if(!v){m.textContent="Paste the key first.";break}
+GK=v;localStorage.setItem("vq-gem-key",v);GM="";localStorage.removeItem("vq-gem-model");localStorage.removeItem("vq-gem-list");AIC={};lss("vq-dict-ai",AIC);$("#dxkey").value="";
+const st=$("#dxst");if(st)st.textContent="✨ Smart mode on (Gemini).";m.textContent="Key saved ✓ Now testing it with Google… (up to 1 minute)";
+if(!navigator.onLine){m.textContent="Key saved ✓ You're offline, it will be used when you're online.";break}
+const t0=Date.now(),iv=setInterval(()=>{const e=$("#dxkm");if(e&&e.dataset.t!=="done")e.textContent="Key saved ✓ Testing with Google… "+Math.round((Date.now()-t0)/1000)+" s"},1000);
+let out;try{const list=await gemModels(v);if(list.length)lss("vq-gem-list",list);await gemAsk("nhỉ","vi-en");out="✅ Key works! Model: "+GM+". Try a sentence above."}
+catch(x){out=x.message==="key"?"❌ Google refused this key. ("+GERR+") Make a new key in AI Studio and paste it again.":x.message==="quota"?"Key saved. The free limit is used up right now ("+GERR+"). Try later.":"Key saved, but the test didn't finish: "+(GERR||x.message)+". Try a lookup; if it fails, send this screen to Claude."}
+clearInterval(iv);const e2=$("#dxkm");if(e2){e2.dataset.t="done";e2.textContent=out}break}
 case"dxkdel":GK="";GM="";localStorage.removeItem("vq-gem-key");localStorage.removeItem("vq-gem-model");localStorage.removeItem("vq-gem-list");render();break}});
 /* Share target / ?q= link */
 {const p=new URLSearchParams(location.search),t=[p.get("text"),p.get("title"),p.get("q")].find(x=>x&&x.trim());if(t){DX.q=t.trim().replace(/^"|"$/g,"").slice(0,600);DX.auto=1;view="dict";hist(DX.q);history.replaceState(null,"",location.pathname)}}
