@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Việt Quest</title>
-<meta name="claude:search" content="Việt Quest is a cute game-like adventure for learning everyday Vietnamese with a Northern accent. Players ride a metro-style line of stations across Vietnam, catch chubby word spirits with spaced-repetition flashcards, beat cute bosses in quiz battles, train the six tones in a dojo and rap along to a beat. Soft pastel colours, rounded candy buttons and friendly mascots, like a city transit poster; a language-learning game.">
+<title>Dép Quest</title>
+<meta name="claude:search" content="Dép Quest is a cute game-like adventure for learning everyday Vietnamese with a Northern accent. Players ride a metro-style line of stations across Vietnam, catch chubby word spirits with spaced-repetition flashcards, beat cute bosses in quiz battles, train the six tones in a dojo and rap along to a beat. Soft pastel colours, rounded candy buttons and friendly mascots, like a city transit poster; a language-learning game.">
 <meta name="theme-color" content="#a8dcff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-v19-192.png">
@@ -286,7 +286,7 @@ const TIPS=["Train your spirits first, then hit the boss.","Play the scene twice
 const RK={streak:"day streak",xp:"XP",boss:"bosses beaten"};
 const TONES=[["ngang","Flat Blade","M5 20 L55 20"],["sắc","Rising Tiger","M5 32 L55 6"],["huyền","Falling Leaf","M5 16 L55 32"],["hỏi","Hook Kick","M5 14 Q28 40 55 20"],["ngã","Broken Wave","M5 20 L26 26 M32 16 L55 4"],["nặng","Stone Drop","M5 18 L38 34"]];
 const BELTS=[[0,"White belt","#f4f4f4"],[100,"Yellow belt","#ffd23f"],[250,"Orange belt","#ff9a3c"],[500,"Green belt","#3bbf6a"],[900,"Blue belt","#9fc4ff"],[1500,"Brown belt","#d9b08c"],[2500,"Black belt","#111"]];
-const APPV="v19 · 24 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
+const APPV="v20 · 24 Dec",K="hvn1",DAY=864e5,IV=[0,1,2,4,8,16,32,64];
 const base={cards:{},days:[],done:[],rate:.85,cnt:{},xp:0,boss:{},caught:{},mute:false,dojoBest:0,rewards:null,lvl2:false,free:false,flags:[],dict:{},suit:"wushu",suitSeen:[]};
 const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
 let S=Object.assign({},base,ld());
@@ -362,7 +362,7 @@ function rwProg(r){const v=r.k==="streak"?streak():r.k==="xp"?S.xp:Object.keys(S
 function rwCheck(){S.rewards.forEach(r=>{if(!r.hit&&rwProg(r)>=r.n){r.hit=1;save();setTimeout(()=>{sfx.win();toast("Reward unlocked: "+r.t+"! Show Toanh.")},900)}})}
 function streak(){const set=new Set(S.days);let t=dn();if(!set.has(t))t--;let n=0;while(set.has(t)){n++;t--}return n}
 function hud(){const b=belt(S.xp),nx=BELTS[b+1],lo=BELTS[b][0];
-$("#hud").innerHTML=`<button class="av" data-go="suits" aria-label="Dép's wardrobe">${Art.dep({suit:suitOn(),crop:"42 4 156 156"})}</button><div class="logo">Việt Quest</div><div class="hstat"><span class="pill" title="Rank"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${BELTS[b][2]};box-shadow:0 0 0 2px #fff,0 0 0 3px #cbb8ff;vertical-align:-1px"></span> ${BELTS[b][1]}</span><span class="pill">🔥 ${streak()}</span><span class="pill">★ ${S.xp}</span></div>`;
+$("#hud").innerHTML=`<button class="av" data-go="suits" aria-label="Dép's wardrobe">${Art.dep({suit:suitOn(),crop:"42 4 156 156"})}</button><div class="logo">Dép Quest</div><div class="hstat"><span class="pill" title="Rank"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${BELTS[b][2]};box-shadow:0 0 0 2px #fff,0 0 0 3px #cbb8ff;vertical-align:-1px"></span> ${BELTS[b][1]}</span><span class="pill">🔥 ${streak()}</span><span class="pill">★ ${S.xp}</span></div>`;
 $("#xpbar").style.width=(nx?Math.min(100,(S.xp-lo)/(nx[0]-lo)*100):100)+"%"}
 /* cards */
 const allCards=()=>L.flatMap((l,i)=>l.v.map((w,j)=>({id:i+"-"+j,vi:w[0],en:w[1],li:i}))).concat(Object.entries(S.dict||{}).map(([k,w])=>({id:"d-"+k,vi:w.vi,en:w.en,li:"d"})));
@@ -385,7 +385,7 @@ s+=`<ellipse cx="50" cy="${cy+10}" rx="${rx*.5}" ry="${ry*.4}" fill="#fff" opaci
 if(o.angry)s+=`<path d="M34 47 L45 51 M66 47 L55 51" stroke-width="3"/><circle cx="40" cy="57" r="3.6" fill="${INK}" stroke="none"/><circle cx="60" cy="57" r="3.6" fill="${INK}" stroke="none"/><path d="M44 70 Q50 65 56 70" fill="none"/><path d="M70 36 l4 0 M72 34 l0 4" stroke="#ff6f97" stroke-width="2.5"/>`;
 else s+=`<ellipse cx="40" cy="57" rx="3.6" ry="4.6" fill="${INK}" stroke="none"/><ellipse cx="60" cy="57" rx="3.6" ry="4.6" fill="${INK}" stroke="none"/><circle cx="41.3" cy="55.3" r="1.4" fill="#fff" stroke="none"/><circle cx="61.3" cy="55.3" r="1.4" fill="#fff" stroke="none"/><path d="M45 65 Q47.5 68 50 65 Q52.5 68 55 65" fill="none" stroke-width="2"/>`;
 return s+`<ellipse cx="31" cy="64" rx="5.5" ry="3.2" fill="#ff8fab" stroke="none" opacity=".55"/><ellipse cx="69" cy="64" rx="5.5" ry="3.2" fill="#ff8fab" stroke="none" opacity=".55"/></g></svg>`}
-// Việt Quest character art. Pure SVG strings, no dependencies.
+// Character art. Pure SVG strings, no dependencies.
 // dep({suit,mood}), hamsterJ({mood}), meo({mood})
 // moods: happy | cheer | sad | wow | sleepy
 const Art=(()=>{
@@ -802,11 +802,11 @@ case"snext":ST.i=Math.min(ST.i+1,items(ST.ph).length-1);ST.fix=false;render();br
 case"sjump":{const it=items(ST.ph),n=it.length;for(let q=1;q<=n;q++){const x=(ST.i+q)%n;if(!LOC[it[x][3]]){ST.i=x;break}}ST.fix=false;render();break}
 case"sfix":ST.fix=!ST.fix;render();break;case"sfixx":ST.fix=false;render();break;
 case"sfixok":{const w=items(ST.ph)[ST.i],v=$("#sfixt").value.trim();if(v&&v!==w[0])FIX[w[3]]=v;else delete FIX[w[3]];saveFix();ST.fix=false;render();break}
-case"flsend":{const txt="Việt Quest · sounds wrong:\n"+(S.flags||[]).map(f=>"• "+f.t).join("\n");try{if(!navigator.share)throw 0;await navigator.share({text:txt})}catch(x){try{await navigator.clipboard.writeText(txt);$("#flmsg").textContent="Copied. Paste it to Toanh in a message."}catch(y){$("#flmsg").textContent=txt}}break}
+case"flsend":{const txt="Dép Quest · sounds wrong:\n"+(S.flags||[]).map(f=>"• "+f.t).join("\n");try{if(!navigator.share)throw 0;await navigator.share({text:txt})}catch(x){try{await navigator.clipboard.writeText(txt);$("#flmsg").textContent="Copied. Paste it to Toanh in a message."}catch(y){$("#flmsg").textContent=txt}}break}
 case"upd":{if(!navigator.onLine){$("#updm").textContent="You are offline. Connect to the internet and try again.";break}$("#updm").textContent="Checking…";try{const rs=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];await Promise.all(rs.map(r=>r.update().catch(()=>{})));if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(x){}location.replace(location.pathname+"?v="+Date.now());break}
 case"flclr":S.flags=[];save();render();break;
 case"sexp":{const f=await voiceFile("application/json"),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();$("#semsg").textContent="Saved as "+f.name+" in Downloads. Now send it to Claude in the chat.";break}
-case"sshare":{const f=await voiceFile("text/plain");try{if(!navigator.canShare||!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],title:"Việt Quest voice"})}catch(e){$("#semsg").textContent="Sharing didn't work here. Use Save file instead."}break}
+case"sshare":{const f=await voiceFile("text/plain");try{if(!navigator.canShare||!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],title:"Dép Quest voice"})}catch(e){$("#semsg").textContent="Sharing didn't work here. Use Save file instead."}break}
 case"radd":{const t=$("#rt").value.trim(),n=Math.max(1,parseInt($("#rn").value)||1);if(t){S.rewards.push({t,k:$("#rk").value,n});save();render()}break}
 case"pv":spIdx=Math.max(0,spIdx-1);rec=null;render();break;case"nx":spIdx++;rec=null;render();break;
 case"pm":if(rec&&rec.url)new Audio(rec.url).play().catch(()=>{});break;
@@ -972,7 +972,7 @@ ${bd.length?`<div class="tag" style="font-weight:800;margin-top:10px">Piece by p
 ${ex.length?`<div class="tag" style="font-weight:800;margin-top:10px">How Hanoians say it</div>${ex.map(x=>exRow(x.vi,x.en||"")).join("")}`:""}
 ${o.north_south?`<p class="note" style="margin-top:8px">🧭 <b>North vs South:</b> ${esc(o.north_south)}</p>`:""}</div>`}
 function dxEmpty(){const sv=Object.values(S.dict).length;return `${DH.length?`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Recent</h3><button data-dx="hclr" style="min-height:36px;font-size:14px">Clear</button></div><div class="dxseg" style="margin-top:8px">${DH.slice(0,24).map(q=>`<button class="dxchip" data-dxq="${esc(q)}"><b>${esc(q.length>40?q.slice(0,38)+"…":q)}</b></button>`).join("")}</div></div>`:""}
-<div class="card"><h3 style="margin-top:0">Try it</h3><div class="dxseg">${["nhỉ","bát","đắt quá","hâm","How much is this?","I'm running late","an com chua"].map(q=>`<button class="dxchip" data-dxq="${esc(q)}"><b>${esc(q)}</b></button>`).join("")}</div><p class="tag">Tip: in any app, select text › <b>Share</b> › <b>Việt Quest</b> to look it up here.${sv?` You saved ${sv} word${sv>1?"s":""}: they are in Train and Spirits.`:""}</p></div>`}
+<div class="card"><h3 style="margin-top:0">Try it</h3><div class="dxseg">${["nhỉ","bát","đắt quá","hâm","How much is this?","I'm running late","an com chua"].map(q=>`<button class="dxchip" data-dxq="${esc(q)}"><b>${esc(q)}</b></button>`).join("")}</div><p class="tag">Tip: in any app, select text › <b>Share</b> › <b>Dép Quest</b> to look it up here.${sv?` You saved ${sv} word${sv>1?"s":""}: they are in Train and Spirits.`:""}</p></div>`}
 function dict(){setTimeout(()=>{const t=$("#dxq");if(t&&DX.q){t.value=DX.q;dxGrow(t)}dxRun(DX.q,DX.auto);DX.auto=0},0);dxLoad();
 return `<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Dict</h2><span class="tag">Vietnamese ⇄ English · Hanoi style</span></div>
 <textarea id="dxq" rows="2" placeholder="Paste or type Vietnamese or English…" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;margin:10px 0 8px;font-size:18px;resize:none"></textarea>
@@ -984,7 +984,7 @@ return `<div class="card"><div class="row" style="justify-content:space-between;
 <ol class="tag" style="padding-left:20px;margin:6px 0"><li>On a computer or phone, open <b>aistudio.google.com/apikey</b> and sign in with a Google account.</li><li>Tap <b>Create API key</b>, then copy it.</li><li>Paste it here and tap Save.</li></ol>
 <div class="row"><input id="dxkey" type="password" placeholder="${GK?"Key saved ✓ (paste to replace)":"Paste the key here"}" autocomplete="off" style="flex:1 1 200px"><button class="go" id="dxksave">Save</button>${GK?`<button id="dxkdel">Remove</button>`:""}</div>
 <p class="tag" id="dxkm">${GK&&GM?"Model: "+esc(GM):""}</p><p class="tag">Free plan: a daily limit, and Google may use what you type to improve its AI. Don't paste private things (bank, passwords).</p></details></div>
-<p class="tag center">Offline dictionary: Việt Quest Hanoi pack, plus the Vietnamese–English dictionary of the Open Vietnamese Dictionary Project (GPL).</p>`}
+<p class="tag center">Offline dictionary: Dép Quest Hanoi pack, plus the Vietnamese–English dictionary of the Open Vietnamese Dictionary Project (GPL).</p>`}
 function dxGrow(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight+4,220)+"px"}
 function dxSave(vi,en){const k=dk(vi);if(S.dict[k]){delete S.dict[k];delete S.cards["d-"+k];save();toast("Removed from Spirits");return false}
 S.dict[k]={vi:vi.trim(),en:(en||"").trim()||glossOf(k)||"?",t:dn()};S.cards["d-"+k]={b:0,due:dn()};save();sfx.ok();toast("Saved! It's a new spirit to train ⭐");return true}
