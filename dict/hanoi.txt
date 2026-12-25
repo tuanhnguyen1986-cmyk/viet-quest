@@ -202,7 +202,7 @@ tắt|switch off|Turn off.|Tắt điện đi.=Turn off the light.|
 đánh|hit; play (sport); brush|Hit, beat; also play sports, brush teeth.|Đánh răng=brush teeth;;Đánh cầu lông=play badminton|
 chơi|play; hang out|To play, to hang out.|Đi chơi không?=Want to go out?|
 tập|practice / train|To practice, exercise.|Anh đi tập võ.=I'm going to martial arts training.|
-võ|martial arts|Martial arts. "Võ sư" = master; "võ đường" = dojo.|Anh tập võ Wushu.=I train Wushu.|
+võ|martial arts|Martial arts. "Võ sư" = master; "võ đường" = martial arts school.|Anh tập võ kungfu.=I train kung fu.|
 thắng|win|To win.|Anh thắng rồi!=I won!|
 thua|lose|To lose (a game).|Thua rồi.=Lost.|
 mệt|tired|Tired.|Hôm nay mệt quá.=So tired today.|
